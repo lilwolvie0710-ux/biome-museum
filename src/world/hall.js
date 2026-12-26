@@ -12,6 +12,9 @@ const _v = V3();
 /** Растения, которые узнаются по типу дерева/карточки. */
 const PLANT_OF = { oak: 'p_oak', broad: 'p_beech', maple: 'p_maple', birch: 'p_birch', acacia: 'p_acacia', euca: 'p_euca', kapok: 'p_kapok', mangrove: 'p_mangrove', willow: 'p_willow', baobab: 'p_baobab', spruce: 'p_spruce', fir: 'p_fir', larch: 'p_larch', pine: 'p_pine', palm: 'p_palm', coconut: 'p_palm', date: 'p_date', treefern: 'p_treefern', cycad: 'p_cycad', banana: 'p_banana', monstera: 'p_monstera', bamboo: 'p_bamboo', fern: 'p_fern', bigfern: 'p_fern' };
 
+/** Камни из Poly Haven вместо нарисованных: какие модели и в какой тон. */
+const PH_ROCKS = { rock: { m: ['mossrocks1', 'mossrocks2'], c: '#ffffff' }, rock_red: { m: ['boulder3', 'boulder4', 'boulder6'], c: '#ffd2b0' }, rock_dark: { m: ['mossrocks1', 'mossrocks2'], c: '#8c949c' } };
+
 export class Hall {
   constructor(game, def) {
     this.g = game; this.def = def; this.id = def.id; this.A = game.assets; this.q = game.gfx.q; this.scene = new THREE.Scene(); this.R = def.R || 36; this.r = rng(def.seed || 5);
@@ -121,7 +124,30 @@ export class Hall {
     for (let i = 0; i < far; i++) { const a = this.r() * TAU, q = lerp(this.R + 1, this.R + 28, this.r()); sp.push([Math.sin(a) * q, Math.cos(a) * q, 0, 1]); }
     for (let v = 0; v < 2; v++) { const l = sp.filter((_, i) => i % 2 === v); if (!l.length) continue; this.add(instanced(g[v], m, l.map(([x, z, , f]) => { const s = lerp(...scale, this.r()); if (solid && !f) this.circle(x, z, size * s * solid); if (poi && !f) this.mark(poi, x, this.h(x, z), z, size * s * .8, size * s, { plant: 1 }); return M(x, this.h(x, z) - .05, z, 0, this.r() * TAU, 0, s); }), { shadow: true })); }
   }
-  async rocks(texName, { n = 14, r0 = 6, r1 = this.R + 14, size = [.4, 1.6], variants = 3, pad = .8, min = 1.2, test, at, opt = {}, color, solid = .8, sink = .2, caus, rough = 1, tilt = .25, shadow = true, env } = {}) {
+  // ---------------------------------------------------------------- модели Poly Haven
+  ph(n) { this.use('m:' + n); return this.A.model(n); }
+  /** Одна вещь на своём месте. o: { y, yaw, s, col (радиус препятствия), top, tilt: [x, z], tint, only, shadow, dyn } */
+  async prop(n, x, z, o = {}) {
+    const T = await this.ph(n), g = T.scene.clone(), s = o.s ?? 1; if (o.only) for (const c of [...g.children]) if (!o.only.test(c.name)) g.remove(c); const y = o.y ?? this.h(x, z); g.position.set(x, y, z); g.rotation.set(o.tilt?.[0] || 0, o.yaw || 0, o.tilt?.[1] || 0, 'YXZ'); g.scale.setScalar(s);
+    g.traverse(q => { if (!q.isMesh) return; if (o.shadow === false) q.castShadow = false; if (o.tint) { const k = q.material.uuid; q.material = (g.userData.mt ||= {})[k] ||= this.tinted(q.material, o.tint); } if (!o.dyn) q.matrixAutoUpdate = true; }); if (o.col) this.circle(x, z, o.col, o.top ? y + o.top : 99); g.userData.dyn = 1; this.add(g); if (!o.dyn) { g.updateMatrixWorld(true); g.traverse(q => { q.matrixAutoUpdate = false; q.matrixWorldAutoUpdate = true; }); } return g;
+  }
+  tinted(m, c) { const q = m.clone(); q.color.set(c); q.onBeforeCompile = m.onBeforeCompile; q.customProgramCacheKey = m.customProgramCacheKey; return q; }
+  /** Россыпь моделей. at: [[x, z, масштаб, курс, y]]; pick — отбор вариантов; norm — привести к радиусу 1 (камни). */
+  async phs(names, o = {}) {
+    const { n = 10, r0 = 5, r1 = this.R + 6, size, scale = [.8, 1.2], pad = .7, min = 1, test, at, pick, norm, sink = .02, tilt = 0, solid = 0, shadow = true, tint, poi, dist = 12, max, flat = [1, 1, 1], far = 0, moss } = o;
+    const its = (await Promise.all([names].flat().map(q => this.ph(q)))).flatMap(T => T.items).filter(i => !pick || pick.test(i.name)), sp = (at || this.spots(n, { r0, r1, pad, min, test })).slice(); for (let i = 0; i < far; i++) { const a = this.r() * TAU, q = lerp(this.R + 1, this.R + 26, this.r()); sp.push([Math.sin(a) * q, Math.cos(a) * q]); }
+    const mc = new Map(), mt = m => { if (!tint && !moss) return m; if (!mc.has(m)) { const q = this.tinted(m, tint || '#ffffff'); moss?.(q); mc.set(m, q); } return mc.get(m); };
+    its.forEach((it, v) => {
+      const L = sp.filter((_, i) => i % its.length === v); if (!L.length) return; const k = norm ? 1 / it.r : 1;
+      const ms = L.map(([x, z, s0, yw, y0]) => { const s = s0 || (size ? lerp(...size, Math.pow(this.r(), 1.8)) : lerp(...scale, this.r())), y = y0 ?? this.h(x, z), S = s * k; if (solid && Math.hypot(x, z) < this.R + 2) this.circle(x, z, it.r * S * solid * Math.max(flat[0], flat[2]), y + it.h * S * flat[1] * (1 - sink)); if (poi && Math.hypot(x, z) < this.R) this.mark(poi, x, y, z, Math.max(.25, it.r * S), Math.max(.3, it.h * S), { plant: 1 }); return M(x, y - sink * it.h * S * flat[1], z, (this.r() - .5) * tilt, yw ?? this.r() * TAU, (this.r() - .5) * tilt, S * flat[0], S * flat[1], S * flat[2]); });
+      for (const p of it.parts) this.lodSet(p.far ? [p.geo, p.far] : [p.geo], mt(p.mat), ms, { dist: dist * Math.max(1, it.r * k), max, shadow: shadow && p.shadow });
+    }); return its;
+  }
+  async rocks(texName, o = {}) {
+    const P = o.ph === undefined ? PH_ROCKS[texName] : o.ph; if (!P || o.caus || o.opt?.cut) return this.rocks0(texName, o);
+    const q = o.opt || {}; return this.phs(P.m, { n: 14, r0: 6, r1: this.R + 14, size: [.4, 1.6], pad: .8, min: 1.2, solid: .8, ...o, tilt: (o.tilt ?? .25) * .45, norm: 1, sink: (o.sink ?? .2) * .8 + .06, flat: [q.sx || 1, (q.sy ?? .7) / .7, q.sz || 1], tint: new THREE.Color(P.c).multiply(new THREE.Color(o.color || '#ffffff')) });
+  }
+  async rocks0(texName, { n = 14, r0 = 6, r1 = this.R + 14, size = [.4, 1.6], variants = 3, pad = .8, min = 1.2, test, at, opt = {}, color, solid = .8, sink = .2, caus, rough = 1, tilt = .25, shadow = true, env } = {}) {
     const t = await this.tex(texName), m = surfMat(t, { color, caus, rough, id: 'rock', env }); const sp = at || this.spots(n, { r0, r1, pad, min, test });
     for (let v = 0; v < variants; v++) { const l = sp.filter((_, i) => i % variants === v); if (!l.length) continue; this.add(instanced(rockGeo(11 + v * 5 + (opt.seed || 0), { ...opt }), m, l.map(([x, z, s0, y]) => { const s = s0 || lerp(...size, Math.pow(this.r(), 1.8)); if (solid && Math.hypot(x, z) < this.R + 2) this.circle(x, z, s * solid * Math.max(opt.sx || 1, opt.sz || 1) * .9, (y ?? this.h(x, z)) + s * (opt.sy ?? .7)); return M(x, (y ?? this.h(x, z)) - sink * s, z, (this.r() - .5) * tilt, this.r() * TAU, (this.r() - .5) * tilt, s); }), { shadow })); }
   }

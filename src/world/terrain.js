@@ -33,7 +33,7 @@ export function makeTerrain({ R = 95, seg = 170, height, weights, layers, caus =
       vec4 hh = vec4(0.); ${seq.map(i => `hh[${i}] = dot(c${i}, vec3(.4));`).join('')}
       vec4 q = blendW(vW, hh); vec3 c = vec3(0.), nn = vec3(0.); float rg = 0.;
       ${seq.map(i => `c += c${i} * q[${i}]; nn += vec3((n${i}.xy * 2. - 1.) * ${bb[i]}, n${i}.z * ${rr[i]}) * q[${i}];`).join('')}
-      nn.xy *= 1. - mv * .6; gTN = mix(vec3(nn.x, 0., -nn.y), sx ? vec3(0., nn.y, nn.x) : vec3(nn.x, nn.y, 0.), st); gTR = nn.z; diffuseColor.rgb *= c; }`,
+      nn.xy *= 1. - mv * .6; gTN = mix(vec3(nn.x, 0., nn.y), sx ? vec3(0., nn.y, nn.x) : vec3(nn.x, nn.y, 0.), st); gTR = nn.z; diffuseColor.rgb *= c; }`,
     fRough: `roughnessFactor = clamp(gTR * ${rough.toFixed(2)}, .04, 1.);`,
     fNormal: `{ vec3 wn = inverseTransformDirection(normal, viewMatrix); wn = normalize(wn + gTN * .9); normal = normalize((viewMatrix * vec4(wn, 0.)).xyz); }`,
   });

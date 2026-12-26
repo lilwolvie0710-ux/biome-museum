@@ -47,7 +47,7 @@ export class Assets {
     });
   }
   model(name) {
-    return this.get('m:' + name, async () => { const g = await this.gl.loadAsync(`${BASE}models/${name}.glb`); return g.scene; });
+    return this.get('m:' + name, async () => { const g = await this.gl.loadAsync(`${BASE}models/${name}.glb`); await SIM.ready; return prepModel(name, g.scene, this.gfx); });
   }
   free(keys) {
     for (const k of keys) {
@@ -55,7 +55,7 @@ export class Assets {
       const v = e.v;
       if (v.isTexture) v.dispose();
       else if (v.a && v.a.isTexture) { v.a.dispose(); v.n.dispose(); }
-      else { v.lod?.slice(1).forEach(g => g.dispose()); (v.scene || v).traverse?.(o => { if (o.geometry) o.geometry.dispose(); const m = o.material; if (m) { for (const x of ['map', 'normalMap']) m[x]?.dispose(); m.dispose(); } }); }
+      else { v.lod?.slice(1).forEach(g => g.dispose()); v.items?.forEach(i => i.parts.forEach(p => { p.geo.dispose(); p.far?.dispose(); p.mat.dispose(); })); (v.scene || v).traverse?.(o => { if (o.geometry) o.geometry.dispose(); const m = o.material; if (m) { for (const x of ['map', 'normalMap']) m[x]?.dispose(); m.dispose(); } }); }
       this.cache.delete(k);
     }
   }
@@ -106,6 +106,30 @@ function prepAnimal(name, scene, gfx) {
     for (const k of ['map', 'normalMap']) if (o.material[k]) { o.material[k].anisotropy = gfx.q.aniso; gfx.r.initTexture(o.material[k]); }
   });
   return { name, scene, meta, mat: bodyMat, lod };
+}
+/** Модели Poly Haven (CC0). items — предметы с запечённой геометрией (для россыпей), scene — исходные узлы (часы, крышки, стрелки). */
+function prepModel(name, scene, gfx) {
+  scene.updateMatrixWorld(true); const done = new Map(), items = [], _m = new THREE.Matrix4();
+  const conv = (m, plant) => {
+    const k = m.uuid + (plant ? 'p' : ''); if (done.has(k)) return done.get(k); const u = m.userData, glass = !m.map && m.transparent, flame = !m.map && m.emissive?.r > .5; let q = plant && ![...done.values()].includes(m) ? m : plant ? m.clone() : m;
+    if (flame) q = new THREE.MeshBasicMaterial({ color: new THREE.Color(5.2, 2.7, .9), name: 'flame' }); else if (glass) { q.depthWrite = false; q.envMapIntensity = 1.3; q.opacity = .2; }
+    else { const cut = m.alphaTest > 0 ? m.map.image.width : 0; if (cut) { q.transparent = false; q.alphaToCoverage = true; q.side = THREE.DoubleSide; } q.envMapIntensity = u.pk ? .55 : 1;
+      patch(q, { id: 'ph' + (u.pk || 0) + (plant ? 'p' : '') + (cut ? 'c' : ''), wind: plant ? 'tree' : undefined, foliage: plant && cut ? .55 : undefined, cut: cut || undefined, fRough: u.pk ? 'roughnessFactor *= texture2D(normalMap, vNormalMapUv).b;' : undefined }); }
+    if (flame || glass) patch(q, { id: flame ? 'phf' : 'phg' }); for (const x of ['map', 'normalMap']) if (q[x]) { q[x].anisotropy = gfx.q.aniso; gfx.r.initTexture(q[x]); } done.set(k, q); return q;
+  };
+  for (const nd of scene.children) {
+    const it = { name: nd.name, parts: [], lo: new THREE.Vector3(1e9, 1e9, 1e9), hi: new THREE.Vector3(-1e9, -1e9, -1e9) }; const pl = !!nd.userData.plant; const L = []; nd.traverse(o => { if (o.isMesh) L.push(o); });
+    for (const o of L) {
+      const s = o.geometry, n = s.attributes.position.count, g = new THREE.BufferGeometry(), P = new Float32Array(n * 3), N = new Float32Array(n * 3), uv = new Float32Array(n * 2), v = new THREE.Vector3(), A = s.attributes; const nm = new THREE.Matrix3().getNormalMatrix(_m.copy(o.matrixWorld));
+      for (let i = 0; i < n; i++) { v.fromBufferAttribute(A.position, i).applyMatrix4(o.matrixWorld); it.lo.min(v); it.hi.max(v); v.toArray(P, i * 3); v.fromBufferAttribute(A.normal, i).applyMatrix3(nm).normalize().toArray(N, i * 3); uv[i * 2] = A.uv.getX(i); uv[i * 2 + 1] = A.uv.getY(i); }
+      g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setIndex(s.index.clone()); g.computeBoundingSphere(); it.parts.push({ geo: g, src: o, mat0: o.material });
+    }
+    const H = Math.max(it.hi.y, .01); for (const p of it.parts) { const plant = pl && (it.parts.length < 2 || p.mat0.alphaTest > 0 || /lea(f|ves)/.test(p.mat0.name)); p.mat = conv(p.mat0, plant); p.src.material = p.mat; p.src.castShadow = p.src.receiveShadow = p.mat.name !== 'flame' && !p.mat.transparent;
+      if (plant) { const n = p.geo.attributes.position.count, w = new Float32Array(n * 2), Q = p.geo.attributes.position; for (let i = 0; i < n; i++) { const y = Math.max(0, Q.getY(i) / H); w[i * 2] = Math.pow(y, 1.4) * Math.min(1, H * .55); w[i * 2 + 1] = .2 + (i % 7) * .1; } p.geo.setAttribute('aWind', new THREE.BufferAttribute(w, 2)); p.src.geometry = p.src.geometry.clone(); p.src.geometry.setAttribute('aWind', p.geo.attributes.aWind); }
+      else if (p.geo.index.count > 1500) p.far = lodChain(p.geo, [.28])[1]; p.shadow = p.src.castShadow; delete p.src; delete p.mat0; }
+    it.h = it.hi.y - it.lo.y; it.r = Math.max(it.hi.x - it.lo.x, it.hi.z - it.lo.z) / 2; items.push(it);
+  }
+  return { name, scene, items };
 }
 export const cloneAnimal = tpl => skClone(tpl.scene);
 
