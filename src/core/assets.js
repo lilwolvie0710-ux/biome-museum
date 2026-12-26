@@ -5,8 +5,14 @@ import { clone as skClone } from 'three/addons/utils/SkeletonUtils.js';
 import { MeshoptSimplifier as SIM } from 'meshoptimizer/simplifier';
 import INDEX from '../data/animals.json';
 import { patch, U } from './mat.js';
+import { OFFLINE } from './gfx.js';
+import HDL from '../data/hd.json';
 
 export const BASE = (import.meta.env?.BASE_URL || './') + 'assets/';
+/** Файл ресурса. В версии с диска браузер не даёт читать соседние файлы, поэтому там они лежат скриптами с base64. */
+const PK = globalThis.__pk = globalThis.__pk || {}, HD = new Set(HDL);
+const raw = p => new Promise((ok, no) => { PK[p] = s => { delete PK[p]; const b = atob(s), a = new Uint8Array(b.length); for (let i = 0; i < a.length; i++) a[i] = b.charCodeAt(i); ok(a.buffer); }; const s = document.createElement('script'); s.src = `${BASE}${p}.js`; s.onload = () => s.remove(); s.onerror = () => no(new Error('нет файла ' + p)); document.head.append(s); });
+const TYPE = { webp: 'image/webp', jpg: 'image/jpeg', png: 'image/png' };
 export { INDEX };
 
 /** Загрузчик с кэшем и подсчётом ссылок: у каждого зала своя «корзина» ресурсов. */
@@ -28,7 +34,7 @@ export class Assets {
   progress() { return this.pending ? this.done / this.pending : 1; }
   texture(url, { srgb = false, repeat = true, aniso = 0, mip = true } = {}) {
     return this.get('t:' + url, async () => {
-      const t = await this.tl.loadAsync(BASE + url);
+      const p = this.gfx.q.hd && HD.has(url) ? 'hd/' + url : url, u = OFFLINE ? URL.createObjectURL(new Blob([await raw(p)], { type: TYPE[p.split('.').pop()] })) : BASE + p, t = await this.tl.loadAsync(u); if (OFFLINE) URL.revokeObjectURL(u);
       if (srgb) t.colorSpace = THREE.SRGBColorSpace;
       if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping;
       t.anisotropy = aniso || this.gfx.q.aniso;
@@ -39,15 +45,16 @@ export class Assets {
   }
   /** Пара цвет + нормаль/шероховатость. */
   async tex(name) { const [a, n] = await Promise.all([this.texture(`tex/${name}_a.webp`, { srgb: true }), this.texture(`tex/${name}_n.webp`)]); return { a, n }; }
+  glb(p) { return OFFLINE ? raw(p).then(b => this.gl.parseAsync(b, '')) : this.gl.loadAsync(BASE + p); }
   card(name) { return this.texture(`cards/${name}.webp`, { srgb: true, repeat: false }); }
   animal(name) {
     return this.get('a:' + name, async () => {
-      const g = await this.gl.loadAsync(`${BASE}animals/${name}.glb`); await SIM.ready;
+      const g = await this.glb(`animals/${name}.glb`); await SIM.ready;
       return prepAnimal(name, g.scene, this.gfx);
     });
   }
   model(name) {
-    return this.get('m:' + name, async () => { const g = await this.gl.loadAsync(`${BASE}models/${name}.glb`); await SIM.ready; return prepModel(name, g.scene, this.gfx); });
+    return this.get('m:' + name, async () => { const g = await this.glb(`models/${name}.glb`); await SIM.ready; return prepModel(name, g.scene, this.gfx); });
   }
   free(keys) {
     for (const k of keys) {

@@ -4,7 +4,7 @@ import { shader, patch, U } from '../core/mat.js';
 import { Geo, V3, M, TAU, lerp, clamp, ss, damp, canvasTex, rng } from '../core/util.js';
 import { surfMat, leafMat, growTree } from '../world/flora.js';
 import { glowSprite } from '../world/fx.js';
-import { bakeStatic, BASE, INDEX } from '../core/assets.js';
+import { bakeStatic, INDEX } from '../core/assets.js';
 import { HALLS, HALL, WINGS } from '../data/halls.js';
 import { SP } from '../data/species.js';
 import { portalSurface, wrap, SER, SAN } from './portal.js';
@@ -69,7 +69,7 @@ export class Museum extends Hall {
   }
   async build() {
     this.lms = await Promise.all([0, 1].map(async i => { const t = await this.use(`t:museum/lm${i}.webp`).texture(`museum/lm${i}.webp`, { repeat: false }); return t; }));
-    const gl = await this.A.get('m:museum', async () => this.A.gl.loadAsync(BASE + 'museum/museum.glb')), mats = {}, L = []; gl.scene.updateMatrixWorld(true); gl.scene.traverse(o => { if (o.isMesh) L.push(o); });
+    const gl = await this.A.get('m:museum', async () => this.A.glb('museum/museum.glb')), mats = {}, L = []; gl.scene.updateMatrixWorld(true); gl.scene.traverse(o => { if (o.isMesh) L.push(o); });
     const glow = shader({ vert: 'attribute vec4 color; varying vec3 vC; void main(){ vC = color.rgb * 24.; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', frag: 'varying vec3 vC; void main(){ gl_FragColor = vec4(vC, 1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}', side: THREE.DoubleSide });
     for (const o of L) { const [n, z] = o.name.split('_'), key = MAT[n] && (z === 'N' || z === 'S') ? n + z : n; let m = mats[key]; if (!m) m = mats[key] = MAT[n] ? await this.bmat(n) : glow; const q = new THREE.Mesh(o.geometry, m); q.matrixAutoUpdate = false; q.matrix.copy(o.matrixWorld); q.name = o.name; q.receiveShadow = !!MAT[n]; q.userData.keep = 1; q.userData.dyn = 1; this.add(q); if (n.startsWith('floor')) this.floors.push(q); }
     this.mats = mats; await Promise.all([this.portals(), this.treeOfLife(), this.atrium(), exhibits(this)]); this.capture(); this.refresh();

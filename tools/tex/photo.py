@@ -1,13 +1,16 @@
 """Фотофактуры Poly Haven (CC0) → наши пары «цвет + нормаль/шероховатость».
 Цвет приводится к среднему тону прежней, нарисованной фактуры: подкраска слоёв в залах остаётся верной,
 а крупные пятна сглаживаются, чтобы не бросался в глаза повтор плитки.
-python3 -I tools/tex/photo.py [папка вывода] [имена…]"""
+python3 -I tools/tex/photo.py [--hd] [папка вывода] [имена…]
+--hd — набор «Ультра»: 2048 точек из textures2k и карта высот _h для объёмной земли."""
 import sys, pathlib
 import numpy as np
 from PIL import Image
 from scipy.ndimage import gaussian_filter
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent; SRC = ROOT / 'raw/ph/textures'; OWN = ROOT / 'public/assets/tex'; N = 1024
+HD = '--hd' in sys.argv; sys.argv = [a for a in sys.argv if a != '--hd']
+if HD: SRC = ROOT / 'raw/ph/textures2k'; OWN = ROOT / 'public/assets/hd/tex'; N = 2048
 lin = lambda s: np.where(s <= .04045, s / 12.92, ((s + .055) / 1.055) ** 2.4)
 srgb = lambda l: np.where(l <= .0031308, l * 12.92, 1.055 * np.power(np.maximum(l, 1e-9), 1 / 2.4) - .055)
 # имя: источник, средний цвет (sRGB), k — контраст, s — сохранить оттенки, lf — сила сглаживания пятен, n — рельеф, r — средняя шероховатость, rot — повернуть на 90°, q — качество
@@ -33,8 +36,6 @@ T = dict(
     moss=('rocky_terrain_02', (.36, .425, .2), dict(k=.9, s=1.0, lf=.6, n=1.1, r=.93)),
     needles=('forest_leaves_04', (.35, .25, .15), dict(k=1.1, s=.8, lf=.6, n=1.0, r=.9)),
     planks=('old_planks_02', (.54, .445, .35), dict(k=1.0, s=.9, lf=.35, n=1.0, r=.84)),
-    sandstone=('sandstone_blocks_05', (.77, .63, .45), dict(k=.9, s=.8, lf=.3, n=1.0, r=.9)),
-    slate=('roof_slates_03', (.323, .372, .41), dict(k=1.0, s=.8, lf=.4, n=1.0, r=.7)),
     plaster=('plastered_wall', (.895, .863, .803), dict(k=.8, s=.5, lf=.7, n=1.0, r=.9)),
     coral_rock=('coral_mud_01', 'own', dict(k=.8, s=.5, lf=.7, n=1.1, r=.9)),
 )
@@ -46,7 +47,7 @@ def make(name, out):
     if o.get('rot'): c, r = np.rot90(c), np.rot90(r); n = np.rot90(n); n = np.stack([-n[..., 1], n[..., 0]], -1)
     m = c.mean((0, 1)); low = np.stack([gaussian_filter(c[..., i], N * .09, mode='wrap') for i in range(3)], -1); c = c / (low ** o['lf'] * m ** (1 - o['lf']))
     L = np.maximum(c @ np.array([.3, .59, .11], np.float32), 1e-3)[..., None]; c = L ** o['k'] * np.maximum(c / L, 1e-3) ** o['s']
-    if mean == 'own': f = lin(np.asarray(Image.open(ROOT / 'raw/tex_own' / f'{name}_a.webp').convert('RGB').resize((N, N)), np.float32) / 255); t = np.stack([gaussian_filter(f[..., i], 14, mode='wrap') for i in range(3)], -1); want = f.mean((0, 1))
+    if mean == 'own': f = lin(np.asarray(Image.open(ROOT / 'raw/tex_own' / f'{name}_a.webp').convert('RGB').resize((N, N)), np.float32) / 255); t = np.stack([gaussian_filter(f[..., i], N / 73, mode='wrap') for i in range(3)], -1); want = f.mean((0, 1))
     else: want = lin(np.array(mean, np.float32)); t = want
     c = c * t
     for _ in range(3): c = np.clip(c * (want / c.mean((0, 1))), 0, 1)     # после обрезки тон держим точно
@@ -54,6 +55,8 @@ def make(name, out):
     q = HEAVY.get(name, 76); out.mkdir(parents=True, exist_ok=True)
     Image.fromarray((np.clip(srgb(c), 0, 1) * 255 + .5).astype(np.uint8)).save(out / f'{name}_a.webp', quality=q, method=5)
     Image.fromarray((np.clip(np.dstack([n * .5 + .5, r]), 0, 1) * 255 + .5).astype(np.uint8)).save(out / f'{name}_n.webp', quality=max(62, q - 4), method=5)
+    if HD and (d / 'disp.jpg').exists():  # высота: растянута на весь диапазон, 1024 точек достаточно
+        h = np.asarray(Image.open(d / 'disp.jpg').convert('L').resize((N // 2, N // 2), Image.LANCZOS), np.float32) / 255; h = np.rot90(h) if o.get('rot') else h; a, b = np.percentile(h, [1, 99]); h = np.clip((h - a) / max(b - a, 1e-3), 0, 1); Image.fromarray((h * 255 + .5).astype(np.uint8)).convert('RGB').save(out / f'{name}_h.webp', quality=80, method=5)
     print(name, src, 'тон', np.round(srgb(c.mean((0, 1))), 2), 'рельеф', np.round(n.std((0, 1)), 2), sum((out / f'{name}_{x}.webp').stat().st_size for x in 'an') // 1024, 'КБ', flush=True)
 if __name__ == '__main__':
     from concurrent.futures import ProcessPoolExecutor as P

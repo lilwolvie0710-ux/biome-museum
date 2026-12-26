@@ -1,6 +1,6 @@
 import './ui/style.css';
 import * as THREE from 'three';
-import { Gfx, detectQuality, QUALITY } from './core/gfx.js';
+import { Gfx, detectQuality, QUALITY, OFFLINE, LOWER } from './core/gfx.js';
 import { Assets, BASE } from './core/assets.js';
 import { Audio } from './core/audio.js';
 import { Hall } from './world/hall.js';
@@ -30,7 +30,7 @@ class Game {
   }
   store() { try { localStorage.setItem(KEY, JSON.stringify(this.save)); } catch { while (this.save.photos.length > 4) { this.save.photos.pop(); try { localStorage.setItem(KEY, JSON.stringify(this.save)); return; } catch { } } } }
   applySet() { const s = this.save.set; this.audio.setVol(s.vol); this.audio.setMus(s.mus); this.input.sens = s.sens; this.player.fov = innerWidth < innerHeight ? Math.min(100, s.fov + 14) : s.fov; }
-  setQuality(k, auto) { if (auto) this.save.set.aq = k; else { this.save.set.q = k; delete this.save.set.aq; } this.store(); this.gfx.setQuality(k); for (const [id, h] of this.halls) if (h !== this.world) { h.dispose(); this.halls.delete(id); } if (this.world) { const h = this.world; h.q = this.gfx.q; h.sun?.shadow.map?.dispose(); if (h.sun) { h.sun.shadow.map = null; h.sun.shadow.mapSize.set(h.q.shadow, h.q.shadow); } this.gfx.forceShadow = true; } this.ui.toast(auto ? 'Упростили графику' : QUALITY[k].name + ' качество', auto ? 'Так музей пойдёт плавнее. Вернуть можно в настройках' : 'Новые залы откроются уже с ним', { icon: I.star }); }
+  setQuality(k, auto) { if (auto) this.save.set.aq = k; else { this.save.set.q = k; delete this.save.set.aq; } this.store(); this.gfx.setQuality(k); for (const [id, h] of this.halls) if (h !== this.world) { h.dispose(); this.assets.free([...h.keys].filter(k => !this.world?.keys.has(k))); this.halls.delete(id); } if (this.world) { const h = this.world; h.q = this.gfx.q; h.sun?.shadow.map?.dispose(); if (h.sun) { h.sun.shadow.map = null; h.sun.shadow.mapSize.set(h.q.shadow, h.q.shadow); } this.gfx.forceShadow = true; } this.ui.toast(auto ? 'Упростили графику' : 'Графика: ' + QUALITY[k].name.toLowerCase(), auto ? 'Так музей пойдёт плавнее. Вернуть можно в настройках' : 'Новые залы откроются уже с ним', { icon: I.star }); }
   surf() { const p = this.player.pos, w = this.world; if (!w) return 'grass'; if (w.wat && p.y < w.wat.y - .03 && !w.def.swimTop) return 'water'; const s = w.def.step; return typeof s === 'function' ? s(p.x, p.z) : s || 'grass'; }
   // ------------------------------------------------------------- управление
   bind() {
@@ -91,22 +91,24 @@ class Game {
     const wait = first || DEV ? 0 : id === 'museum' ? 300 : this.save.visited[id] ? 900 : 2600; await new Promise(r => setTimeout(r, Math.max(0, wait - (performance.now() - t0)))); this.ui.hideTrans(); if (first) return; this.resume(); if (id !== 'museum') { this.ui.setPlace(meta.name, meta.sub); if (!this.save.visited[id]) { this.save.visited[id] = 1; this.store(); this.checkAch(); } if (h.hint) setTimeout(() => { if (this.world === h) this.ui.toast(h.hint, '', { icon: I.star }); }, 3500); if (P.swim && !this.save.flags.swim) { this.save.flags.swim = 1; this.store(); this.ui.toast('Здесь можно плавать', this.input.touch ? 'Стрелки справа: вверх и вниз' : 'Пробел — вверх, C — вниз', { icon: I.wave }); } } else this.ui.setPlace('Атриум', 'Музей биомов планеты Земля');
   }
   /** Заранее тянем файлы зала, к порталу которого подошли. */
-  prefetch(id) { if (!PRE[id] || (this.pf ||= new Set()).has(id)) return; this.pf.add(id); HALL[id]?.load?.().catch(() => { }); for (const u of PRE[id]) fetch(BASE + u, { priority: 'low' }).then(r => r.blob()).catch(() => { }); }
+  prefetch(id) { if (OFFLINE || !PRE[id] || (this.pf ||= new Set()).has(id)) return; this.pf.add(id); HALL[id]?.load?.().catch(() => { }); for (const u of PRE[id]) fetch(BASE + u, { priority: 'low' }).then(r => r.blob()).catch(() => { }); }
   // ------------------------------------------------------------- кадр
   step(dt, dry) {
     const w = this.world, P = this.player; if (!w) return; this.t += dt; U.uTime.value = this.t; U.uPlayer.value.copy(P.pos); const inp = this.input, live = this.state === 'play' || this.state === 'photo'; const [mx, my] = inp.take(); if (live || this.state === 'info') P.look(mx, my); let mv = live || this.state === 'info' ? inp.move() : { x: 0, y: 0, up: 0, down: 0 };
     if (!P.swim) { const cr = live && mv.down ? 1 : 0; P.eye = damp(P.eye, P.eye0 - cr * .72, 9, dt); if (cr) mv = { ...mv, run: 0, x: mv.x * .5, y: mv.y * .5 }; this.crouch = cr; }
     if (this.state !== 'title') P.update(dt, mv, w); w.update(dt, this.t, P.pos); P.camera(dt, this.t, !this.save.set.bob); this.cam.updateMatrixWorld(); if (this.state === 'title') w.cine?.(this.cam, this.t); this.audio.listen(this.cam); if (dry) return;
     this.audio.tick(dt);
-    if (this.state === 'photo') { if (inp.wheel) { P.zoom = clamp((P.zoom || 1) * 1.15 ** -inp.wheel, 1, 5); } this.fT = (this.fT || 0) - dt; if (this.fT < 0) { this.fT = .3; const f = this.frame(); this.ui.photoHud(true, f ? SP[f.p.id].n : null); } } inp.wheel = 0;
+    if (this.state === 'photo') { if (inp.wheel) { P.zoom = clamp((P.zoom || 1) * 1.15 ** -inp.wheel, 1, 5); } this.fT = (this.fT || 0) - dt; if (this.fT < 0) { this.fT = .3; const f = this.frame(); if (f) { const a = f.p.animal; this.gfx.want = this.cam.position.distanceTo(V3(a ? a.pos.x : f.p.pos.x, a ? a.pos.y + a.top * .6 : f.p.pos.y + f.p.h * .5, a ? a.pos.z : f.p.pos.z)); } this.gfx.sub = !!f; this.ui.photoHud(true, f ? SP[f.p.id].n : null); } } inp.wheel = 0;
     if (this.state === 'play') { this.pT = (this.pT || 0) - dt; if (this.pT < 0) { this.pT = .09; this.cam.getWorldDirection(this.rd); this.tgt = this.pick(this.cam.position, this.rd); this.ui.setPrompt(this.prompt(this.tgt)); }
       for (const s of w.seeds) if (s.visible && s.position.distanceTo(V3(P.pos.x, P.pos.y + .8, P.pos.z)) < 1.35) { s.visible = false; this.takeSeed(w.id); }
       for (const e of w.exits) { const dx = P.pos.x - e.x, dz = P.pos.z - e.z, c = Math.cos(e.yaw), s = Math.sin(e.yaw), lx = dx * c - dz * s, lz = dx * s + dz * c, d = Math.hypot(dx, dz); if (e.pre && d < 9) this.prefetch(e.id); if (Math.abs(lx) < e.w / 2 && lz < (e.depth ?? .35) && lz > -1.2 && Math.abs(P.pos.y - (e.y ?? 0)) < 4) { this.go(e.id); return; } } }
     else if (this.state === 'info' && this.ip.distanceTo(P.pos) > (this.player.swim ? 3 : 1.8)) this.closeInfo();
     w.def.tick?.(this, w, dt, this.t);
   }
+  /** Размытие фона включается в фоторежиме, когда в кадре есть герой. */
+  bokeh(dt) { const G = this.gfx, on = this.state === 'photo' && G.sub; G.dof = damp(G.dof, on ? 1 : 0, 5, dt); if (G.want) G.focus = G.dof < .05 ? G.want : damp(G.focus, G.want, 6, dt); }
   loop(now) {
-    requestAnimationFrame(n => this.loop(n)); if (this.halt) return; const ms = Math.min(100, now - (this.last || now)); this.last = now; if (!this.world || this.state === 'trans' && !this.render2) return; if (document.hidden) return; this.step(Math.min(.05, ms / 1000)); if (this.state === 'menu' && (this.sk = !this.sk)) return; this.world.pre?.(this.gfx, this.cam); this.gfx.render(this.world.scene, this.cam, ms / 1000, this.t, this.world.sunDir); if (this.state === 'play' && this.gfx.adapt(ms) && !this.save.set.q && !Q.get('q') && this.gfx.qk !== 'low') this.setQuality(this.gfx.qk === 'high' ? 'mid' : 'low', true);
+    requestAnimationFrame(n => this.loop(n)); if (this.halt) return; const ms = Math.min(100, now - (this.last || now)); this.last = now; if (!this.world || this.state === 'trans' && !this.render2) return; if (document.hidden) return; this.step(Math.min(.05, ms / 1000)); if (this.state === 'menu' && (this.sk = !this.sk)) return; this.bokeh(ms / 1000); this.world.pre?.(this.gfx, this.cam); this.gfx.render(this.world.scene, this.cam, ms / 1000, this.t, this.world.sunDir); if (this.state === 'play' && this.gfx.adapt(ms) && !this.save.set.q && !Q.get('q') && this.gfx.qk !== 'low') this.setQuality(LOWER[this.gfx.qk], true);
   }
   async boot() {
     await Promise.all(['400 30px "Old Standard"', 'italic 400 30px "Old Standard"', '400 20px Golos', '600 20px Golos'].map(f => document.fonts.load(f, 'Музей Museum'))).catch(() => { });

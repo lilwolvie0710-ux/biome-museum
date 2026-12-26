@@ -1,5 +1,6 @@
-"""Загрузка ассетов Poly Haven (CC0) в raw/ph: python3 -I tools/polyhaven.py models|textures id [id …]
-Модели — glTF с текстурами 1k, текстуры — цвет, нормали и шероховатость 1k. Каждый файл сверяется по md5."""
+"""Загрузка ассетов Poly Haven (CC0) в raw/ph: python3 -I tools/polyhaven.py models|textures[@2k] id [id …]
+Модели — glTF с текстурами 1k, текстуры — цвет, нормали и шероховатость 1k; textures@2k — то же в 2k и карта высот,
+в папку textures2k. Каждый файл сверяется по md5."""
 import sys, os, json, hashlib, subprocess, pathlib, concurrent.futures as cf
 ROOT = pathlib.Path(__file__).resolve().parent.parent / 'raw' / 'ph'; UA = 'asset-fetch/1.0'; LIM = 90e6
 def get(url, out=None):
@@ -19,13 +20,14 @@ def safe(base, rel):
     if base.resolve() not in p.parents: raise RuntimeError('путь вне папки: ' + rel)
     return p
 def one(kind, i):
-    d = ROOT / kind / i; f = json.loads(get(f'https://api.polyhaven.com/files/{i}'))
+    kind, _, res = kind.partition('@'); res = res or '1k'; d = ROOT / (kind if res == '1k' else kind + res) / i; f = json.loads(get(f'https://api.polyhaven.com/files/{i}'))
     if kind == 'models':
-        g = f['gltf']['1k']['gltf']; L = [(g, d / (i + '.gltf'))] + [(v, safe(d, k)) for k, v in g['include'].items()]
+        g = f['gltf'][res]['gltf']; L = [(g, d / (i + '.gltf'))] + [(v, safe(d, k)) for k, v in g['include'].items()]
     else:
-        nor = f.get('nor_gl') or f.get('Normal'); rough = f.get('Rough') or f.get('rough'); L = [(f['Diffuse']['1k']['jpg'], d / 'color.jpg')]
-        if nor: L.append((nor['1k'].get('jpg') or nor['1k']['png'], d / ('nor.jpg' if 'jpg' in nor['1k'] else 'nor.png')))
-        if rough: L.append((rough['1k']['jpg'], d / 'rough.jpg'))
+        nor = f.get('nor_gl') or f.get('Normal'); rough = f.get('Rough') or f.get('rough'); L = [(f['Diffuse'][res]['jpg'], d / 'color.jpg')]
+        if nor: L.append((nor[res].get('jpg') or nor[res]['png'], d / ('nor.jpg' if 'jpg' in nor[res] else 'nor.png')))
+        if rough: L.append((rough[res]['jpg'], d / 'rough.jpg'))
+        if res != '1k' and 'Displacement' in f: L.append((f['Displacement'][res]['jpg'], d / 'disp.jpg'))
     tot = sum(v['size'] for v, _ in L)
     if tot > LIM: return f'{i}: пропущен, {tot / 1e6:.0f} МБ'
     for v, p in L: fetch(v, p)
