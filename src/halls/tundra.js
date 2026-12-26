@@ -3,9 +3,9 @@ const L = [[-13, 4, 6], [12, -8, 7.5], [19, 14, 4.5], [-20, -18, 5]]; const lk =
 const height = (x, z) => { const r = Math.hypot(x, z); let y = fbm(x * .03, z * .03, 3) * 1.8 + Math.abs(noise(x * .5, z * .5)) * .16 + ss(42, 110, r) * (3 + fbm(x * .015, z * .015, 2) * 10); return lerp(-.75, y * .8 + .3, ss(.72, 1.35, lk(x, z))); };
 export default {
   id: 'tundra', seed: 91, R: 38, height, step: 'grass',
-  sun: { dir: [-.7, .22, .3], col: '#ffc890', i: 3.7 }, amb: { sky: '#b4c4e0', gr: '#8a5a40', i: 1.6 },
+  sun: { dir: [-.7, .22, .3], col: '#ffc890', i: 3.7 }, amb: { sky: '#b4c4e0', gr: '#8a5a40', i: 2.0 },
   sky: { top: '#5a80b8', mid: '#a8b8d0', hor: '#f8cfa0', bot: '#a88468', cloud: .58, cloudSharp: .4, cloudB: '#a890a0', sunI: 7, halo: 1.8, ridge: [.05, .012, 0, 0], ridgeC: '#8a94ac', ridgeC2: '#75809a', ridgeSnow: .7 }, envGround: '#7a5a44',
-  fog: { d: .0055, h: .06, col: '#dcc8b8', sun: '#ffd8a8', max: .85 }, wind: [.9, .3, .6, 1.1], exposure: .66, look: { bloom: .55, sat: 1.12 },
+  fog: { d: .0055, h: .06, col: '#dcc8b8', sun: '#ffd8a8', max: .85 }, wind: [.9, .3, .6, 1.1], exposure: .72, look: { bloom: .55, sat: 1.12 },
   ground: { R: 125, layers: [{ t: 'moss', size: 3.6, tint: '#f0a070', bump: .5 }, { t: 'moss', size: 2.7, tint: '#f0d8a0', bump: .5 }, { t: 'gravel', size: 2.4 }, { t: 'mud', size: 2.4 }], w: (x, z, y, sl) => { const n = fbm(x * .12, z * .12, 3), m = fbm(x * .07 + 7, z * .07, 3); return [1, ss(.05, .3, n) * 1.3, ss(.12, .36, m), ss(1.15, .95, lk(x, z)) * 3]; } },
   sound: { wind: .6, windF: 360, insects: .25, birds: .35, birdSet: ['whistle', 'trill', 'tweet'], gulls: .15, bed: 'cold' },
   async build(h) {

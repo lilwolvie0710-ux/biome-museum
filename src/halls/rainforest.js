@@ -4,9 +4,9 @@ const height = (x, z) => { const r = Math.hypot(x, z); let y = fbm(x * .045, z *
 export default {
   id: 'rainforest', seed: 21, R: 34, height, step: 'grass',
   paths: [{ w: 1.0, pts: [[0, 31], [-3, 22], [-12, 16], [-20, 6], [-19, -8], [-10, -18], [-3, -10], [-5, 2], [-1, 12]] }, { w: .9, closed: false, pts: [[-3, -10], [4, -13], [14, -14], [22, -6], [23, 6], [16, 16], [5, 20], [-2, 23]] }],
-  sun: { dir: [.35, .86, -.32], col: '#fff0c4', i: 3.5 }, amb: { sky: '#a8d0a0', gr: '#4a5a2c', i: 1.75 }, shadowR: 30,
+  sun: { dir: [.35, .86, -.32], col: '#fff0c4', i: 3.5 }, amb: { sky: '#b4d8ac', gr: '#5a6a34', i: 2.0 }, shadowR: 30,
   sky: { top: '#6aa8c8', mid: '#a8ccc0', hor: '#b8d0a8', bot: '#3f5a34', cloud: .6, cloudSharp: .5, sunI: 7, halo: 1 }, envGround: '#28361a',
-  fog: { d: .016, h: .03, col: '#a4bf98', sun: '#e8efb8', max: .9, sk: .9 }, wind: [.6, .7, .22, .8], exposure: .86, look: { bloom: .7, shafts: .35, sat: 1.12, vig: .4 },
+  fog: { d: .016, h: .03, col: '#a4bf98', sun: '#e8efb8', max: .9, sk: .9 }, wind: [.6, .7, .22, .8], exposure: 1.0, look: { bloom: .7, shafts: .35, sat: 1.12, vig: .4 },
   ground: { layers: [{ t: 'jungle', size: 2.6 }, { t: 'mud', size: 2.4, tint: '#d8c0a0' }, { t: 'moss', size: 2.2 }, { t: 'gravel', size: 2 }], w: (x, z, y, sl, h) => { const p = h.pathD(x, z), s = stream(x, z), n = fbm(x * .15, z * .15, 3); return [1, (1 - ss(-.4, .7, p + n)) * 1.6 + ss(4.4, 2.6, s) * 1.4, ss(.05, .4, n) * .9 + ss(.12, .3, sl) * .5, ss(2.2, 1, s) * 3]; } },
   sound: { leaves: .4, insects: .6, cicada: .35, birds: 1.1, birdSet: ['parrot', 'whistle', 'bellbird', 'warble', 'trill', 'pygmy'], stream: .28, frogs: .5, drip: .2, bed: 'forest', reverb: .3 },
   async build(h) {
@@ -14,8 +14,8 @@ export default {
     await h.trees('kapok', { at: [[-8, 7], [11, 5], [-24, -14], [3, -24], [24, 19]], scale: [.9, 1.05], trunkK: 1.5, far: 12, farR: [37, 60] });
     await Promise.all([
       h.trees('jungle', { n: 22, r0: 7, far: 60, farR: [35, 66], min: 4, pad: 1.4, test: off, scale: [.75, 1.2] }), h.trees('treefern', { n: 14, r0: 5, min: 3, pad: .9, test: off, scale: [.7, 1.15], far: 12 }), h.trees('palm', { n: 7, r0: 8, min: 4, test: off, scale: [.5, .8], far: 10 }),
-      h.trees('banana', { n: 11, r0: 5, min: 2.6, pad: .8, test: off, scale: [.7, 1.1] }), h.trees('monstera', { n: 26, r0: 4, min: 1.6, pad: .45, scale: [.8, 1.5], test: off }), h.trees('taro', { n: 34, r0: 3, min: 1.2, pad: .35, scale: [.7, 1.3], poi: false }), h.trees('fern', { n: 170, r0: 3, min: .8, pad: .15, scale: [.7, 1.4], test: off }), h.trees('bigfern', { n: 30, r0: 6, r1: 44, min: 2, pad: .8, test: off, scale: [.8, 1.3], poi: false }),
-      h.grass('heliconia', { n: 46, w: .8, h: 1.5, pad: .5, test: off, dens: false, poi: 'p_heliconia' }), h.grass('orchid', { n: 70, w: .45, h: .55, pad: .15, test: off, dens: false, poi: 'p_orchid' }), h.grass('greengrass', { n: 3600, w: .7, h: .38, pad: .0, r1: 40, scale: [.5, 1.2] }),
+      h.trees('banana', { n: 11, r0: 5, min: 2.6, pad: .8, test: off, scale: [.7, 1.1] }), h.trees('monstera', { n: 46, r0: 4, min: 1.4, pad: .45, scale: [.8, 1.5], test: off }), h.trees('taro', { n: 64, r0: 3, min: 1.1, pad: .35, scale: [.7, 1.4], poi: false }), h.trees('fern', { n: 330, r0: 3, min: .7, pad: .12, scale: [.7, 1.5], test: off }), h.trees('bigfern', { n: 30, r0: 6, r1: 44, min: 2, pad: .8, test: off, scale: [.8, 1.3], poi: false }),
+      h.grass('heliconia', { n: 46, w: .8, h: 1.5, pad: .5, test: off, dens: false, poi: 'p_heliconia' }), h.grass('orchid', { n: 70, w: .45, h: .55, pad: .15, test: off, dens: false, poi: 'p_orchid' }), h.grass('greengrass', { n: 6800, w: .75, h: .42, pad: -.1, r1: 40, scale: [.5, 1.3], color: '#d4e8b8' }), h.grass('sedge', { n: 1500, w: .8, h: .55, pad: .1, r1: 40, scale: [.6, 1.2], color: '#c0e0a0', test: (x, z) => noise(x * .16, z * .16) > .02 }),
       h.rocks('rock_dark', { n: 26, size: [.25, .9], test: (x, z) => stream(x, z) < 5 && stream(x, z) > 1.5, color: '#a8b0a0' }), h.bushes('jungle', { n: 20, size: 1.2, far: 40, test: off, color: '#c0d8b0' }),
     ]);
     h.water(-.36, { shallow: '#7a8a58', deep: '#20382c', clarity: 1.1, wave: .8, speed: 1.6, foam: .5, R: 44 });

@@ -7,8 +7,8 @@ export default {
   paths: [{ w: 1.2, pts: [[0, 36], [-2, 26], [-12, 20], [-22, 8], [-20, -10], [-8, -20], [8, -20], [22, -12], [27, 2], [22, 18], [9, 22]] }],
   sun: { dir: [-.5, .5, .45], col: '#ffe2b4', i: 4.1 }, amb: { sky: '#bcd2ee', gr: '#a8542c', i: 1.5 },
   sky: { top: '#2464b8', mid: '#82b4e0', hor: '#f0d4b4', bot: '#c07a50', cloud: .4, cloudSharp: .25, sunI: 9, halo: .9 }, envGround: '#a85a34',
-  fog: { d: .0042, h: .04, col: '#e8c4a0', sun: '#ffdca8', max: .8 }, wind: [.7, .7, .45, 1], exposure: .64, look: { bloom: .5, sat: 1.1 },
-  ground: { R: 120, layers: [{ t: 'dirt', size: 3.4, tint: '#ffb48c' }, { t: 'grass_dry', size: 2.6, tint: '#f0e0c0' }, { t: 'rock_red', size: 6 }, { t: 'mud', size: 2.6, tint: '#e8b090' }], w: (x, z, y, sl, h) => { const p = h.pathD(x, z), n = fbm(x * .09, z * .09, 3); return [1.0 + (1 - ss(-.3, .8, p)) * 1, ss(-.05, .3, n) * ss(.0, 1.2, p) * 1.3, ss(.12, .35, sl) * 3 + (z < -58 ? 2 : 0), ss(6, 4, bill(x, z)) * 3]; } },
+  fog: { d: .0042, h: .04, col: '#e8c4a0', sun: '#ffdca8', max: .8 }, wind: [.7, .7, .45, 1], exposure: .68, look: { bloom: .5, sat: 1.1 },
+  ground: { R: 120, layers: [{ t: 'dirt', size: 3.4, tint: [1.95, .98, .56] }, { t: 'grass_dry', size: 2.6, tint: '#f0e0c0' }, { t: 'rock_red', size: 6 }, { t: 'mud', size: 2.6, tint: '#e8b090' }], w: (x, z, y, sl, h) => { const p = h.pathD(x, z), n = fbm(x * .09, z * .09, 3); return [1.0 + (1 - ss(-.3, .8, p)) * 1, ss(-.05, .3, n) * ss(.0, 1.2, p) * 1.3, ss(.12, .35, sl) * 3 + (z < -58 ? 2 : 0), ss(6, 4, bill(x, z)) * 3]; } },
   sound: { wind: .3, insects: .4, cicada: .5, birds: .5, birdSet: ['laugh', 'bellbird', 'parrot', 'whistle'], bed: 'warm' },
   async build(h) {
     h.wetLimit = -.4; const dry = (x, z) => bill(x, z) > 7;

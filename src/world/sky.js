@@ -8,7 +8,7 @@ export function makeSky(o = {}, noiseTex) {
     top: { value: c(o.top || '#2f6fc0').multiplyScalar(o.gain ?? 1) }, mid: { value: c(o.mid || '#8fbce6').multiplyScalar(o.gain ?? 1) }, hor: { value: c(o.hor || '#dfe9ee').multiplyScalar(o.gain ?? 1) }, bot: { value: c(o.bot || o.hor || '#b8bfb8').multiplyScalar(o.gain ?? 1) },
     sunC: { value: c(o.sunC || '#fff3d8').multiplyScalar(o.sunI ?? 6) }, sunR: { value: o.sunR ?? .018 }, halo: { value: o.halo ?? .5 },
     cl: { value: new THREE.Vector4(o.cloud ?? .5, o.cloudScale ?? 1, o.cloudSpeed ?? 1, o.cloudSharp ?? .35) }, clA: { value: c(o.cloudA || '#ffffff').multiplyScalar(o.gain ?? 1) }, clB: { value: c(o.cloudB || '#9fb2c4').multiplyScalar(o.gain ?? 1) },
-    stars: { value: o.stars ?? 0 }, aur: { value: o.aurora ?? 0 }, aurA: { value: c(o.aurA || '#2fffa0') }, aurB: { value: c(o.aurB || '#b04cff') },
+    stars: { value: o.stars ?? 0 }, bw: { value: o.botW ?? .12 }, aur: { value: o.aurora ?? 0 }, aurA: { value: c(o.aurA || '#2fffa0') }, aurB: { value: c(o.aurB || '#b04cff') },
     m1: { value: new THREE.Vector4(...(o.moon || [0, 1, 0, 0])) }, m1c: { value: c(o.moonC || '#dfe6f0').multiplyScalar(o.moonI ?? 1) }, m2: { value: new THREE.Vector4(...(o.moon2 || [0, 1, 0, 0])) }, m2c: { value: c(o.moon2C || '#dfe6f0').multiplyScalar(o.moonI ?? 1) },
     s2: { value: new THREE.Vector4(...(o.sun2 || [0, 1, 0, 0])) }, s2c: { value: c(o.sun2C || '#ffb070').multiplyScalar(o.sun2I ?? 6) },
     ridge: { value: new THREE.Vector4(...(o.ridge || [0, 1, 0, 0])) }, rcA: { value: c(o.ridgeC || '#7f95a8') }, rcB: { value: c(o.ridgeC2 || o.ridgeC || '#7f95a8') }, tN: { value: noiseTex }, snow: { value: o.ridgeSnow ?? 0 },
@@ -16,11 +16,11 @@ export function makeSky(o = {}, noiseTex) {
   const m = shader({
     uni, side: THREE.BackSide, depthWrite: false, fog: false, toneMapped: true,
     vert: 'varying vec3 vD; void main(){ vD = normalize(position); vec4 p = projectionMatrix * mat4(mat3(modelViewMatrix)) * vec4(position, 1.); gl_Position = p.xyww; }',
-    frag: /* glsl */`varying vec3 vD; uniform vec3 top, mid, hor, bot, sunC, clA, clB, aurA, aurB, m1c, m2c, s2c, rcA, rcB, uSunDir; uniform float sunR, halo, stars, aur, uTime, snow; uniform vec4 cl, m1, m2, s2, ridge; uniform sampler2D tN;
+    frag: /* glsl */`varying vec3 vD; uniform vec3 top, mid, hor, bot, sunC, clA, clB, aurA, aurB, m1c, m2c, s2c, rcA, rcB, uSunDir; uniform float sunR, halo, bw, stars, aur, uTime, snow; uniform vec4 cl, m1, m2, s2, ridge; uniform sampler2D tN;
     float h31(vec3 p){ p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
     float n1(float x, float s){ return texture2D(tN, vec2(x, s)).r; }
     vec3 moon(vec3 col, vec3 d, vec4 m, vec3 mc){ float a = dot(d, normalize(m.xyz)); float r = m.w; if (r <= 0.) return col; float e = acos(clamp(a, -1., 1.)) / r; if (e < 1.) { vec3 z = normalize(m.xyz), x = normalize(cross(vec3(0., 1., 0.), z)), y = cross(z, x); vec2 p = vec2(dot(d, x), dot(d, y)) / sin(r); vec3 n = vec3(p, sqrt(max(0., 1. - dot(p, p)))); vec3 L = normalize(vec3(dot(uSunDir, x), dot(uSunDir, y), dot(uSunDir, z) + .25)); float t = texture2D(tN, p * .22 + .5).r * .6 + texture2D(tN, p * .7).g * .4; float l = smoothstep(-.1, .5, dot(n, L)); return mix(col, mc * (.45 + .75 * t) * (.06 + l), smoothstep(1., .985, e)); } return col + mc * .10 * exp(-(e - 1.) * 2.2); }
-    void main(){ vec3 d = normalize(vD); float y = d.y; vec3 c = mix(hor, mid, smoothstep(0., .28, y)); c = mix(c, top, smoothstep(.12, .85, y)); c = mix(c, bot, smoothstep(0., -.12, y));
+    void main(){ vec3 d = normalize(vD); float y = d.y; vec3 c = mix(hor, mid, smoothstep(0., .28, y)); c = mix(c, top, smoothstep(.12, .85, y)); c = mix(c, bot, smoothstep(0., 1., -y / bw));
       float sd = dot(d, uSunDir), ang = acos(clamp(sd, -1., 1.));
       c += sunC * (.035 * halo * pow(max(sd, 0.), 6.) + .08 * halo * pow(max(sd, 0.), 60.));
       if (stars > 0. && y > -.05) { vec3 q = d * 190.; vec3 iq = floor(q); float h = h31(iq); vec3 f = fract(q) - .5; float s = smoothstep(.22, 0., length(f)) * step(.9925, h); float tw = .7 + .3 * sin(uTime * (1. + h * 3.) + h * 90.); float mw = texture2D(tN, vec2(atan(d.x, d.z) * .32, d.y * .5 + d.x * .3)).r; float band = exp(-pow(dot(d, normalize(vec3(.5, .35, -.7))) * 3.2, 2.)); c += (s * tw * vec3(.9, .95, 1.) * 1.6 + band * mw * mw * vec3(.10, .11, .19)) * stars * smoothstep(-.02, .2, y); }
