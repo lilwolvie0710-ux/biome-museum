@@ -52,7 +52,7 @@ export class Hall {
     }
   }
   /** Вода. */
-  water(y, o = {}) { const w = makeWater({ y, height: (x, z) => this.h(x, z), normalTex: this.wn, R: 46, ...o }); this.add(w); this.wat = { y, o }; return w; }
+  water(y, o = {}) { const w = makeWater({ y, height: (x, z) => this.h(x, z), normalTex: this.wn, R: 46, ...o }); w.userData.ground = 1; this.add(w); this.wat = { y, o }; return w; }
   finish() {
     if (this.blobs === undefined) this.blobs = this.contact();
     // карта окружения — всем PBR-материалам сцены; неподвижному — без пересчёта матриц
