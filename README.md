@@ -48,7 +48,7 @@ npm run dev      # откроется на http://127.0.0.1:5173
 npm run build    # готовый сайт в папке dist
 ```
 
-После каждого `git push` в ветку `main` сайт сам собирается и публикуется (см. `.github/workflows/deploy.yml`).
+После каждого `git push` в ветку `main` сайт сам собирается и выкладывается в ветку `gh-pages` (см. `.github/workflows/deploy.yml`).
 
 ## Как это сделано
 
