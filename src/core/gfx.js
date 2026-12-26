@@ -2,9 +2,9 @@ import * as THREE from 'three';
 import { clamp } from './util.js';
 
 export const QUALITY = {
-  low: { name: 'Низкое', dpr: 1, post: false, msaa: 0, shadow: 1024, shadowEvery: 3, grass: .35, detail: .5, reflect: false, aniso: 2, keep: 1 },
-  mid: { name: 'Среднее', dpr: 1.25, post: true, msaa: 2, shadow: 1536, shadowEvery: 2, grass: .65, detail: .8, reflect: false, aniso: 4, keep: 2 },
-  high: { name: 'Высокое', dpr: 1.75, post: true, msaa: 4, shadow: 2048, shadowEvery: 1, grass: 1, detail: 1, reflect: true, aniso: 8, keep: 3 },
+  low: { name: 'Низкое', dpr: 1, post: false, msaa: 0, shadow: 1024, shadowEvery: 3, grass: .35, detail: .5, reflect: false, aniso: 2, keep: 1, lod: .75 },
+  mid: { name: 'Среднее', dpr: 1.25, post: true, msaa: 2, shadow: 1536, shadowEvery: 2, grass: .65, detail: .8, reflect: false, aniso: 4, keep: 2, lod: 1 },
+  high: { name: 'Высокое', dpr: 1.75, post: true, msaa: 4, shadow: 2048, shadowEvery: 1, grass: 1, detail: 1, reflect: true, aniso: 8, keep: 3, lod: 1.4 },
 };
 
 const FS = /* glsl */`varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`;

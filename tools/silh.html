@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+// Боковые силуэты моделей: заготовка для наскальных рисунков.
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+const L=new GLTFLoader();L.setMeshoptDecoder(MeshoptDecoder);const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setClearColor('#ffffff');r.outputColorSpace=THREE.LinearSRGBColorSpace;
+window.silh=async(n,W,pose)=>{const g=await L.loadAsync('/public/assets/animals/'+n+'.glb');const s=new THREE.Scene();s.add(g.scene);for(const k in pose||{}){g.scene.traverse(o=>{if(o.name===k)o.rotation.set(...pose[k])})}g.scene.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(g.scene,true),z=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3());const w=z.z*1.06,h=z.y*1.08,H=Math.round(W*h/w);r.setSize(W,H);const cam=new THREE.OrthographicCamera(-w/2,w/2,h/2,-h/2,.01,100);cam.position.set(c.x-30,c.y,c.z);cam.lookAt(c);
+const m=new THREE.ShaderMaterial({vertexShader:`#include <common>\n#include <skinning_pars_vertex>\nvarying vec3 vN;void main(){\n#include <beginnormal_vertex>\n#include <skinbase_vertex>\n#include <skinnormal_vertex>\nvN=normalize(normalMatrix*objectNormal);\n#include <begin_vertex>\n#include <skinning_vertex>\n#include <project_vertex>\n}`,fragmentShader:'varying vec3 vN;void main(){float f=abs(normalize(vN).z);gl_FragColor=vec4(0.,f,normalize(vN).y*.5+.5,1.);}'});
+g.scene.traverse(o=>{if(o.isMesh){o.frustumCulled=false;o.material=m}});r.render(s,cam);return r.domElement.toDataURL('image/png')};
+document.title='ready';
+</script>

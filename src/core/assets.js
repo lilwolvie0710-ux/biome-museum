@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { clone as skClone } from 'three/addons/utils/SkeletonUtils.js';
+import { MeshoptSimplifier as SIM } from 'meshoptimizer/simplifier';
 import INDEX from '../data/animals.json';
 import { patch, U } from './mat.js';
 
@@ -41,7 +42,7 @@ export class Assets {
   card(name) { return this.texture(`cards/${name}.webp`, { srgb: true, repeat: false }); }
   animal(name) {
     return this.get('a:' + name, async () => {
-      const g = await this.gl.loadAsync(`${BASE}animals/${name}.glb`);
+      const g = await this.gl.loadAsync(`${BASE}animals/${name}.glb`); await SIM.ready;
       return prepAnimal(name, g.scene, this.gfx);
     });
   }
@@ -54,7 +55,7 @@ export class Assets {
       const v = e.v;
       if (v.isTexture) v.dispose();
       else if (v.a && v.a.isTexture) { v.a.dispose(); v.n.dispose(); }
-      else (v.scene || v).traverse?.(o => { if (o.geometry) o.geometry.dispose(); const m = o.material; if (m) { for (const x of ['map', 'normalMap']) m[x]?.dispose(); m.dispose(); } });
+      else { v.lod?.slice(1).forEach(g => g.dispose()); (v.scene || v).traverse?.(o => { if (o.geometry) o.geometry.dispose(); const m = o.material; if (m) { for (const x of ['map', 'normalMap']) m[x]?.dispose(); m.dispose(); } }); }
       this.cache.delete(k);
     }
   }
@@ -78,10 +79,18 @@ function eyeMat(m) {
   });
 }
 
+/** Упрощённые сетки для дальних планов: общие вершины, свой список треугольников. */
+function lodChain(g, ks = [.34, .09]) {
+  const P = g.attributes.position, n = P.count, p = new Float32Array(n * 3); for (let i = 0; i < n; i++) { p[i * 3] = P.getX(i); p[i * 3 + 1] = P.getY(i); p[i * 3 + 2] = P.getZ(i); }
+  const ix = Uint32Array.from(g.index.array), out = [g];
+  for (const k of ks) { const [r] = SIM.simplify(ix, p, 3, Math.floor(ix.length * k / 3) * 3, .2); const q = new THREE.BufferGeometry(); for (const a in g.attributes) q.setAttribute(a, g.attributes[a]); q.setIndex(new THREE.BufferAttribute(n > 65535 ? r : Uint16Array.from(r), 1)); q.boundingSphere = g.boundingSphere; q.boundingBox = g.boundingBox; out.push(q); }
+  return out;
+}
+
 function prepAnimal(name, scene, gfx) {
   const meta = INDEX[name];
   scene.updateMatrixWorld(true);
-  let bodyMat = null;
+  let bodyMat = null, lod = null;
   scene.traverse(o => {
     if (!o.isMesh) return;
     const m = o.material;
@@ -91,22 +100,22 @@ function prepAnimal(name, scene, gfx) {
       m.roughness = fur ? .92 : marine ? .52 : .78; m.metalness = 0; m.envMapIntensity = fur ? .35 : marine ? .9 : .6;
       if (m.normalMap) m.normalScale.set(1, 1);
       patch(m, { fuzz: fur ? .8 : .25, caus: marine, id: 'body' });
-      bodyMat = m; o.castShadow = true; o.receiveShadow = true;
+      bodyMat = m; o.castShadow = true; o.receiveShadow = true; o.userData.body = true; lod = lodChain(o.geometry);
     }
     if (o.isSkinnedMesh) { o.computeBoundingSphere(); o.boundingSphere.radius *= 1.3; }
     for (const k of ['map', 'normalMap']) if (o.material[k]) { o.material[k].anisotropy = gfx.q.aniso; gfx.r.initTexture(o.material[k]); }
   });
-  return { name, scene, meta, mat: bodyMat };
+  return { name, scene, meta, mat: bodyMat, lod };
 }
 export const cloneAnimal = tpl => skClone(tpl.scene);
 
 /** Превратить скиннированную модель в обычную геометрию (для инстансинга стай). */
-export function bakeStatic(tpl) {
+export function bakeStatic(tpl, lod = 0) {
   let body = null; tpl.scene.traverse(o => { if (o.isMesh && !o.userData.eye) body = o; });
   const g = body.geometry, n = g.attributes.position.count, p = new Float32Array(n * 3), nn = new Float32Array(n * 3), uv = new Float32Array(n * 2), v = new THREE.Vector3(), N = g.attributes.normal, T = g.attributes.uv;
   for (let i = 0; i < n; i++) { body.getVertexPosition(i, v); p[i * 3] = v.x; p[i * 3 + 1] = v.y; p[i * 3 + 2] = v.z; nn[i * 3] = N.getX(i); nn[i * 3 + 1] = N.getY(i); nn[i * 3 + 2] = N.getZ(i); uv[i * 2] = T.getX(i); uv[i * 2 + 1] = T.getY(i); }
   const o = new THREE.BufferGeometry();
-  o.setAttribute('position', new THREE.BufferAttribute(p, 3)); o.setAttribute('normal', new THREE.BufferAttribute(nn, 3)); o.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); o.setIndex(g.index.clone());
+  o.setAttribute('position', new THREE.BufferAttribute(p, 3)); o.setAttribute('normal', new THREE.BufferAttribute(nn, 3)); o.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); o.setIndex((tpl.lod?.[lod] || g).index.clone());
   return { geo: o, map: body.material.map, normalMap: body.material.normalMap };
 }
 export { U };

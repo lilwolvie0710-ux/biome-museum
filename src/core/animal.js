@@ -13,7 +13,7 @@ export class Animal {
     const m = this.model = cloneAnimal(tpl); this.obj = new THREE.Group(); this.obj.add(m);
     this.scale = o.scale || 1; m.scale.setScalar(this.scale);
     const b = this.b = {}; const dm = DUMMY();
-    m.traverse(x => { if (x.isBone) { b[x.name] = x; x.userData.x = x.position.x; x.userData.y = x.position.y; x.userData.z = x.position.z; } });
+    m.traverse(x => { if (x.userData.body) this.mesh = x; else if (x.userData.eye) this.eyes = x; if (x.isBone) { b[x.name] = x; x.userData.x = x.position.x; x.userData.y = x.position.y; x.userData.z = x.position.z; } });
     for (const n of BONES) if (!b[n]) b[n] = dm;
     this.size = Math.max(...tpl.meta.s); this.seed = o.seed ?? Math.random() * 100; this.rnd = rng(1 + Math.floor(this.seed * 977));
     m.updateMatrixWorld(true);
@@ -58,6 +58,7 @@ export class Animal {
   update(dt, t, P, hall) {
     this.t += dt; this.fr = (this.fr || 0) + 1;
     const dx = P.x - this.pos.x, dz = P.z - this.pos.z, d = Math.hypot(dx, dz); this.dist = d;
+    if (this.mesh && this.fr % 9 === 1) { const e = d / (this.size * this.scale) / (hall?.q.lod || 1), k = e < 2.8 ? 0 : e < 8.5 ? 1 : 2, L = this.tpl.lod; if (L && this.lv !== k) { this.lv = k; this.mesh.geometry = L[k]; if (this.eyes) this.eyes.visible = k < 2; } }
     if (d > 55 && this.fr % 3) return; if (d > 55) dt *= 3;
     const o = this.o;
     this.near = damp(this.near, d < 5 + this.size * this.scale * .8 ? 1 : 0, 2, dt);
