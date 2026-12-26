@@ -4,7 +4,7 @@ const dune = (x, z) => { const u = x * .8 + z * .36 + noise(x * .02, z * .02) * 
 const height = (x, z) => { const r = Math.hypot(x, z), k = rocky(x, z); return lerp(dune(x, z) - 1.4, .6 + fbm(x * .1, z * .1, 3) * .7, Math.min(1, k * 1.7)) + ss(50, 130, r) * dune(x * .5, z * .5) * 2.2 + fbm(x * .06, z * .06, 2) * .5; };
 export default {
   id: 'arrakis', seed: 191, R: 40, height, step: (x, z) => rocky(x, z) > .5 ? 'stone' : 'sand',
-  sun: { dir: [-.5, .42, -.62], col: '#ffdca8', i: 4.6 }, amb: { sky: '#e8c090', gr: '#c08a50', i: 1.7 },
+  sun: { dir: [.78, .40, .16], col: '#ffdcaa', i: 4.4 }, amb: { sky: '#e8c090', gr: '#c08a50', i: 1.9 },
   sky: { top: '#c08a58', mid: '#e0aa70', hor: '#f4d0a0', bot: '#d8a468', cloud: 0, sunI: 10, halo: 3, sunR: .024, moon: [.62, .52, -.56, .055], moonC: '#f8dcc0', moon2: [.42, .70, -.5, .032], moon2C: '#f0c8a8', moonI: 1.1, ridge: [.06, .010, 0, 0], ridgeC: '#d8a068', ridgeC2: '#c89058' }, envGround: '#c08848',
   fog: { d: .0062, h: .05, col: '#ecc08c', sun: '#ffe0b0', max: .92 }, wind: [.9, .3, .6, 1.2], exposure: .60, look: { bloom: .7, sat: 1.05, tint: [1.05, 1, .93] },
   ground: { R: 135, seg: 200, layers: [{ t: 'sand', size: 3.2, tint: '#f0b878' }, { t: 'sand', size: 1.7, tint: '#e89a58' }, { t: 'rock_red', size: 5, tint: '#d8b898' }, { t: 'gravel', size: 2.6, tint: '#e0b088' }], w: (x, z, y, sl) => { const k = rocky(x, z), n = fbm(x * .05, z * .05, 3); return [1.1, ss(.05, .35, n) * .9, ss(.42, .72, k + n * .3) * 3, ss(.25, .5, k + n * .4) * 1.2]; } },

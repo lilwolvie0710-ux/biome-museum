@@ -5,7 +5,7 @@ const height = (x, z) => { const r = Math.hypot(x, z); let y = fbm(x * .03, z * 
 export default {
   id: 'jurassic', seed: 201, R: 42, height, step: 'grass', gate: { tint: '#ffd890' },
   paths: [{ w: 1.5, closed: false, pts: [[0, 41], [0, 30], [0, 20], [-3, 9], [-9, 0], [-3, -9], [8, -11], [19, -5], [25, 7], [17, 19], [8, 22]] }],
-  sun: { dir: [.55, .62, .42], col: '#fff0cc', i: 3.7 }, amb: { sky: '#b4d4e4', gr: '#5a7038', i: 1.6 }, shadowR: 38,
+  sun: { dir: [.55, .62, .42], col: '#fff0cc', i: 3.7 }, amb: { sky: '#b4d4e4', gr: '#7a8a50', i: 2.1 }, shadowR: 38,
   sky: { top: '#3c82c0', mid: '#94c4dc', hor: '#dce8d8', bot: '#8aa878', cloud: .55, sunI: 8, halo: 1, ridge: [.16, .02, 0, 0], ridgeC: '#7fa094', ridgeC2: '#93b0a4' }, envGround: '#4a6030',
   fog: { d: .0085, h: .05, col: '#bcd4cc', sun: '#f4ecc8', max: .9 }, wind: [.7, .5, .35, .9], exposure: .72, look: { bloom: .5, shafts: .22, sat: 1.12 },
   ground: { R: 120, layers: [{ t: 'jungle', size: 2.6 }, { t: 'grass', size: 2.4 }, { t: 'dirt', size: 2.8, tint: '#e0c8a8' }, { t: 'mud', size: 2.4 }], w: (x, z, y, sl, h) => { const p = h.pathD(x, z), n = fbm(x * .09, z * .09, 3); return [.9 - n * .6, .8 + n, (1 - ss(-.7, .5, p + n * .4)) * 1.8, ss(11.5, 8.5, lake(x, z)) * 2.5]; } },
