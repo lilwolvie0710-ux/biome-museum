@@ -61,7 +61,7 @@ export class Hall {
     const d = this.def, F = d.fog || {}; const C = (u, c, k = 1) => u.value.set(c).multiplyScalar(k);
     U.uSunDir.value.copy(this.sunDir); U.uSunCol.value.set(d.sun?.col || '#fff0d8').multiplyScalar((d.sun?.i ?? 3.2) / 3); C(U.uFogCol, F.col || d.sky?.hor || '#c8d4dc', F.k ?? 1); C(U.uFogSun, F.sun || d.sky?.sunC || F.col || '#ffe8c0', F.sk ?? 1);
     U.uFogP.value.set(F.d ?? .006, F.h ?? .06, F.y ?? 0, F.max ?? .97); U.uWind.value.set(...(d.wind || [.8, .6, .35, 1])); U.uCaus.value.set(d.caus || 0, d.causY ?? 99, d.causK ?? .25, 0); U.uNoise.value = this.noise;
-    const g = this.g.gfx; g.exposure = d.exposure ?? .75; Object.assign(g.look, { bloom: .5, thr: 1.1, vig: .32, sat: 1.06, con: 1.03, tint: [1, 1, 1], lift: [0, 0, 0], shafts: 0, water: 0, grain: .018 }, d.look || {});
+    const g = this.g.gfx; g.exposure = d.exposure ?? .75; Object.assign(g.look, { bloom: .5, thr: 1.1, vig: .22, sat: 1.06, con: 1.03, tint: [1, 1, 1], lift: [0, 0, 0], shafts: 0, water: 0, grain: .018 }, d.look || {});
     this.finish();
   }
   update(dt, t, P) {
