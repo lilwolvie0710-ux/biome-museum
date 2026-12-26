@@ -124,7 +124,7 @@ ${o.fPars || ''}`);
    reflectedLight.directDiffuse *= .72 + cc * uCaus.x * saturate(nw_.y + .2); }`);
     }
     if (o.fEnd) f = f.replace('#include <opaque_fragment>', `${o.fEnd}\n#include <opaque_fragment>`);
-    f = f.replace('#include <opaque_fragment>', `#include <opaque_fragment>${o.noFog ? '' : '\n gl_FragColor.rgb = applyFog(gl_FragColor.rgb, vWPos);'}`);
+    f = f.replace('#include <opaque_fragment>', `#include <opaque_fragment>${o.noFog ? '' : '\n gl_FragColor.rgb = applyFog(gl_FragColor.rgb, vWPos);'}\n if (any(isnan(gl_FragColor.rgb)) || any(isinf(gl_FragColor.rgb))) gl_FragColor.rgb = vec3(0.);`);
     f = f.replace('#include <fog_fragment>', '');
     s.vertexShader = v; s.fragmentShader = f;
   };
