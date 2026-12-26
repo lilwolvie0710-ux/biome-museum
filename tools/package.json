@@ -1,0 +1,12 @@
+{
+  "name": "biome-museum-tools",
+  "private": true,
+  "type": "module",
+  "description": "Мастерская музея: лепка животных, упаковка моделей, съёмка. Для запуска и сборки сайта не нужна.",
+  "dependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "meshoptimizer": "^1.3.0"
+  }
+}
