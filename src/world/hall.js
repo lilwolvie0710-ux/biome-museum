@@ -1,0 +1,153 @@
+import * as THREE from 'three';
+import { U, patch } from '../core/mat.js';
+import { Geo, V3, rng, TAU, M, lerp, clamp, ss, noise, fbm, instanced, canvasTex, curvePts, angDiff } from '../core/util.js';
+import { makeTerrain, makeWater } from './terrain.js';
+import { makeSky, envFromSky } from './sky.js';
+import { TREES, growTree, growPalm, growBamboo, growBush, tuftGeo, bladeGeo, rockGeo, leafMat, surfMat } from './flora.js';
+import { particles, shafts, butterflies, jellies, flock, goldenSeed, glowSprite } from './fx.js';
+import { Animal, Swarm } from '../core/animal.js';
+import { bakeStatic, INDEX } from '../core/assets.js';
+
+const _v = V3();
+/** Растения, которые узнаются по типу дерева/карточки. */
+const PLANT_OF = { oak: 'p_oak', broad: 'p_beech', maple: 'p_maple', birch: 'p_birch', acacia: 'p_acacia', euca: 'p_euca', kapok: 'p_kapok', mangrove: 'p_mangrove', willow: 'p_willow', baobab: 'p_baobab', spruce: 'p_spruce', fir: 'p_fir', larch: 'p_larch', pine: 'p_pine', palm: 'p_palm', coconut: 'p_palm', date: 'p_date', treefern: 'p_treefern', cycad: 'p_cycad', banana: 'p_banana', monstera: 'p_monstera', bamboo: 'p_bamboo', fern: 'p_fern', bigfern: 'p_fern' };
+
+export class Hall {
+  constructor(game, def) {
+    this.g = game; this.def = def; this.id = def.id; this.A = game.assets; this.q = game.gfx.q; this.scene = new THREE.Scene(); this.R = def.R || 36; this.r = rng(def.seed || 5);
+    this.ups = []; this.animals = []; this.col = []; this.grid = new Map(); this.poi = []; this.keys = new Set(); this.seeds = []; this.geos = []; this.exits = []; this.bake = new Map(); this.wat = null; this.doors = [];
+  }
+  use(k) { this.keys.add(k); return this.g.assets; }
+  tex(n) { this.use('t:tex/' + n + '_a.webp'); this.use('t:tex/' + n + '_n.webp'); return this.A.tex(n); }
+  card(n) { this.use('t:cards/' + n + '.webp'); return this.A.card(n); }
+  tplt(n) { this.use('a:' + n); return this.A.animal(n); }
+  add(o) { this.scene.add(o); return o; }
+  on(f) { this.ups.push(f); return f; }
+  // ---------------------------------------------------------------- высоты, дорожка, коллайдеры
+  h(x, z) { return this.def.height ? this.def.height(x, z) : 0; }
+  circle(x, z, r, top = 99, bot = -99) { const c = { x, z, r, top, bot }; this.col.push(c); const k = 6; for (let i = Math.floor((x - r) / k); i <= Math.floor((x + r) / k); i++) for (let j = Math.floor((z - r) / k); j <= Math.floor((z + r) / k); j++) { const q = i * 1000 + j; if (!this.grid.has(q)) this.grid.set(q, []); this.grid.get(q).push(c); } return c; }
+  nearCol(x, z) { return this.grid.get(Math.floor(x / 6) * 1000 + Math.floor(z / 6)) || []; }
+  path(pts, w = 1.5, closed = true) { const c = new THREE.CatmullRomCurve3(pts.map(p => V3(p[0], 0, p[1])), closed, 'centripetal'); this.paths = this.paths || []; this.paths.push({ p: c.getPoints(Math.max(60, pts.length * 14)), w }); return c; }
+  pathD(x, z) { let d = 1e9; for (const P of this.paths || []) { const a = P.p; for (let i = 0; i < a.length - 1; i++) { const ax = a[i].x, az = a[i].z, bx = a[i + 1].x - ax, bz = a[i + 1].z - az, t = clamp(((x - ax) * bx + (z - az) * bz) / (bx * bx + bz * bz + 1e-6)); const q = Math.hypot(x - ax - bx * t, z - az - bz * t) - P.w; if (q < d) d = q; } } return d; }
+  free(x, z, r, self) { if (Math.hypot(x, z) > this.R + 1) return false; for (const c of this.nearCol(x, z)) if (Math.hypot(x - c.x, z - c.z) < c.r + r) return false; if (this.wetLimit !== undefined && this.h(x, z) < this.wetLimit) return false; for (const a of this.animals) if (a !== self && a.mode !== 'path' && Math.hypot(x - a.pos.x, z - a.pos.z) < a.rad + r) return false; return true; }
+  /** Мягкий обход препятствий: поворачиваем курс, если впереди занято. */
+  avoid(a, want, body) { const L = body * .7 + .8; for (const d of [0, .5, -.5, 1.0, -1.0, 1.6, -1.6]) { const w = want + d; if (this.free(a.pos.x + Math.sin(w) * L, a.pos.z + Math.cos(w) * L, a.rad * .8, a)) return w; } a.timer = -13; return want; }
+  /** Случайные точки. */
+  spots(n, { r0 = 0, r1 = this.R, pad = 1, min = 1.5, test, cx = 0, cz = 0, col = .5 } = {}) {
+    const o = []; let k = 0; while (o.length < n && k++ < n * 30) { const a = this.r() * TAU, q = Math.sqrt(lerp(r0 * r0, r1 * r1, this.r())), x = cx + Math.sin(a) * q, z = cz + Math.cos(a) * q; if (pad > -5 && this.pathD(x, z) < pad) continue; if (Math.hypot(x, z - this.R + 3) < 6 && !cx) continue; if (test && !test(x, z)) continue; if (min && o.some(p => (p[0] - x) ** 2 + (p[1] - z) ** 2 < min * min)) continue; if (col && this.nearCol(x, z).some(c => Math.hypot(x - c.x, z - c.z) < c.r + col)) continue; o.push([x, z]); } return o;
+  }
+  mark(id, x, y, z, r, h, o = {}) { const p = { id, pos: V3(x, y, z), r, h, ...o }; this.poi.push(p); return p; }
+  // ---------------------------------------------------------------- сборка базовой сцены
+  async base() {
+    const d = this.def, s = this.scene; this.noise = await this.A.texture('tex/noise.webp'); this.wn = await this.A.texture('tex/water_n.webp'); U.uNoise.value = this.noise;
+    this.sunDir = V3(...(d.sun?.dir || [.4, .7, .4])).normalize(); U.uSunDir.value.copy(this.sunDir);
+    const L = d.sun || {}; const sun = this.sun = new THREE.DirectionalLight(L.col || '#fff0d8', L.i ?? 3.2); sun.position.copy(this.sunDir).multiplyScalar(60); sun.castShadow = d.shadow !== false; const S = d.shadowR || 34; const c = sun.shadow.camera; c.left = -S; c.right = S; c.top = S; c.bottom = -S; c.near = 1; c.far = 160; sun.shadow.mapSize.set(this.q.shadow, this.q.shadow); sun.shadow.bias = -.0004; sun.shadow.normalBias = .05; sun.shadow.radius = 2; s.add(sun, sun.target);
+    this.hemi = new THREE.HemisphereLight(d.amb?.sky || '#bcd4ee', d.amb?.gr || '#6a5a40', d.amb?.i ?? 1.5); s.add(this.hemi);
+    this.sky = makeSky(d.sky || {}, this.noise); s.add(this.sky);
+    this.envRT = envFromSky(this.g.gfx.r, this.sky, d.envGround || '#5a5444'); this.env = this.envRT.texture; s.add(this.sky);
+    if (d.paths) for (const p of d.paths) this.path(p.pts, p.w, p.closed ?? true);
+    if (d.ground) {
+      const g = d.ground, ls = await Promise.all(g.layers.map(async l => ({ ...l, ...(await this.tex(l.t)) })));
+      this.terrain = this.add(makeTerrain({ R: g.R || 100, seg: Math.round((g.seg || 170) * (this.q.detail < .6 ? .7 : 1)), height: (x, z) => this.h(x, z), weights: (x, z, y, sl) => g.w(x, z, y, sl, this), layers: ls, caus: !!d.caus, tint: g.tint, rough: g.rough, bump: g.bump }));
+    }
+  }
+  /** Вода. */
+  water(y, o = {}) { const w = makeWater({ y, height: (x, z) => this.h(x, z), normalTex: this.wn, R: 46, ...o }); this.add(w); this.wat = { y, o }; return w; }
+  finish() {
+    // карта окружения — всем PBR-материалам сцены; неподвижному — без пересчёта матриц
+    this.scene.traverse(o => { const ms = Array.isArray(o.material) ? o.material : o.material ? [o.material] : []; for (const m of ms) if (m.isMeshStandardMaterial) m.envMap = this.env; if (o.isMesh && !o.isSkinnedMesh && !o.isInstancedMesh && !o.userData.dyn && !o.userData.update && o.parent === this.scene) { o.updateMatrix(); o.matrixAutoUpdate = false; } });
+  }
+  enter() {
+    const d = this.def, F = d.fog || {}; const C = (u, c, k = 1) => u.value.set(c).multiplyScalar(k);
+    U.uSunDir.value.copy(this.sunDir); U.uSunCol.value.set(d.sun?.col || '#fff0d8').multiplyScalar((d.sun?.i ?? 3.2) / 3); C(U.uFogCol, F.col || d.sky?.hor || '#c8d4dc', F.k ?? 1); C(U.uFogSun, F.sun || d.sky?.sunC || F.col || '#ffe8c0', F.sk ?? 1);
+    U.uFogP.value.set(F.d ?? .006, F.h ?? .06, F.y ?? 0, F.max ?? .97); U.uWind.value.set(...(d.wind || [.8, .6, .35, 1])); U.uCaus.value.set(d.caus || 0, d.causY ?? 99, d.causK ?? .25, 0); U.uNoise.value = this.noise;
+    const g = this.g.gfx; g.exposure = d.exposure ?? .75; Object.assign(g.look, { bloom: .5, thr: 1.1, vig: .32, sat: 1.06, con: 1.03, tint: [1, 1, 1], lift: [0, 0, 0], shafts: 0, water: 0, grain: .018 }, d.look || {});
+    this.finish();
+  }
+  update(dt, t, P) {
+    const u = this.sun; if (u) { const S = 2; const tx = Math.round(P.x / S) * S, tz = Math.round(P.z / S) * S; u.target.position.set(tx, P.y - 1, tz); u.position.copy(u.target.position).addScaledVector(this.sunDir, 70); }
+    for (const a of this.animals) a.update(dt, t, P, this);
+    for (const f of this.ups) f(dt, t, P);
+  }
+  voice(a) { this.g.audio?.voice(a.name, a.pos, a.scale); }
+  dispose() {
+    const own = new Set(); this.scene.traverse(o => { if (o.isSkinnedMesh) { o.skeleton?.dispose?.(); return; } if (o.geometry) own.add(o.geometry); const ms = Array.isArray(o.material) ? o.material : [o.material]; for (const m of ms) if (m) { own.add(m); if (m.map && m.map.isCanvasTexture) own.add(m.map); } if (o.isInstancedMesh) o.dispose(); }); own.forEach(x => x.dispose()); this.sun?.shadow.dispose?.(); this.envRT?.dispose(); this.scene.clear(); this.gone = true;
+  }
+  // ---------------------------------------------------------------- флора
+  /** Деревья: ближние (с коллайдерами) и дальние (упрощённые). */
+  async trees(type, o = {}) {
+    const { n = 14, r0 = 8, r1 = this.R, far = 0, farR = [this.R + 2, this.R + 38], variants = 3, scale = [.85, 1.15], pad = 1.6, min = 3.2, test, at, seed = 1, sink = .1, color, leaf, bark, trans = .8, trunkK = 1, poi, lod = 1, opts } = o;
+    const isP = !TREES[type] && type !== 'bamboo', mk = (s, l) => type === 'bamboo' ? growBamboo(s, l > .6 ? 11 : 7) : isP ? growPalm(type, s, l) : growTree(type, s, l);
+    const probe = mk(seed, 1), bn = bark || probe.S.bark, bt = await this.tex(bn), cn = leaf || probe.S.leaf, ct = cn ? await this.card(cn) : null, wl = probe.hang ? await this.card('willow') : null;
+    const bm = surfMat(bt, { wind: 'tree', env: .25, id: 'bark', color: o.barkColor }), lm = ct ? leafMat(ct, { trans, color, cut: ct.image.height, emissive: o.emissive, ei: o.ei }) : null, hm = wl ? leafMat(wl, { trans, cut: 512, color }) : null;
+    const put = (list, l, vs, near) => {
+      for (let v = 0; v < vs; v++) {
+        const T = v === 0 && l === 1 ? probe : mk(seed + v * 7 + (near ? 0 : 50), l), ms = list.filter((_, i) => i % vs === v); if (!ms.length) continue;
+        const mats = ms.map(([x, z, s, y, yaw]) => { const k = s || lerp(...scale, this.r()); const yy = (y ?? this.h(x, z)) - sink * k; if (near) { const tr = Math.max(.12, T.r * 1.15 * k * trunkK); if (!T.S.leaf || T.r > .05) this.circle(x, z, tr); this.placed.push([x, z, k, T.h * k, tr]); } return M(x, yy, z, 0, yaw ?? this.r() * TAU, 0, k); });
+        if (T.bark) this.add(instanced(T.bark, bm, mats, { shadow: near })); if (T.leaf && lm) this.add(instanced(T.leaf, lm, mats, { shadow: near, receive: near })); if (T.hang) this.add(instanced(T.hang, hm, mats, { shadow: false }));
+      }
+    };
+    this.placed = []; const near = at || this.spots(n, { r0, r1, pad, min, test }); put(near, lod, Math.min(variants, near.length), true);
+    if (far) { const pts = []; for (let i = 0; i < far * (this.q.detail < .6 ? .6 : 1); i++) { const a = this.r() * TAU, q = Math.sqrt(lerp(farR[0] ** 2, farR[1] ** 2, this.r())), x = Math.sin(a) * q, z = Math.cos(a) * q; if (o.farTest && !o.farTest(x, z)) continue; pts.push([x, z]); } put(pts, .5, Math.min(2, variants), false); }
+    const id = poi === false ? null : poi || PLANT_OF[type]; if (id) for (const [x, z, k, h, tr] of this.placed.slice(0, 12)) this.mark(id, x, this.h(x, z), z, Math.max(tr, .35) + .15, Math.min(h * .55, 6), { plant: 1 });
+    return this.placed;
+  }
+  /** Трава и цветы карточками, порезано на клетки для отсечения. */
+  async grass(cardName, { n = 1200, r1 = this.R + 5, r0 = 0, w = .9, h = .8, pad = .15, test, scale = [.7, 1.3], color, trans = .7, cards = 3, clump = 0, wind = 'grass', cell = 13, tintv = .18, at, poi, sink = .03, dens = true, caus, up = 1 } = {}) {
+    const t = await this.card(cardName), g = tuftGeo(cards, w, h, 3), m = leafMat(t, { wind, trans, color, cut: t.image.height, id: 'g', caus }); const N = at ? at.length : Math.round(n * (dens ? this.q.grass : 1)), C = new Map(); let k = 0, i = 0;
+    while (i < N && k++ < N * 12) {
+      let x, z; if (at) { [x, z] = at[i]; } else { const a = this.r() * TAU, q = Math.sqrt(lerp(r0 * r0, r1 * r1, this.r())); x = Math.sin(a) * q; z = Math.cos(a) * q; if (clump && noise(x * .16 + clump, z * .16 - clump) < -.02) continue; if (pad > -5 && this.pathD(x, z) < pad) continue; if (test && !test(x, z)) continue; }
+      i++; const s = lerp(...scale, this.r()), y = this.h(x, z), e = .5, nx = (this.h(x - e, z) - this.h(x + e, z)), nz = (this.h(x, z - e) - this.h(x, z + e)); const mm = M(x, y - sink, z, nz * .5, this.r() * TAU, 0, s, s * (.85 + this.r() * .3) * up, s), key = Math.round(x / cell) * 100 + Math.round(z / cell); const v = 1 + (this.r() - .5) * 2 * tintv + noise(x * .12, z * .12) * .18; if (!C.has(key)) C.set(key, []); C.get(key).push({ m: mm, c: new THREE.Color(v, v, v * .96) }); void nx;
+      if (poi && this.poi.length < 200 && i % Math.max(1, Math.floor(N / 14)) === 0 && Math.hypot(x, z) < this.R - 1) this.mark(poi, x, y, z, w * .5 * s, h * s, { plant: 1 });
+    }
+    for (const l of C.values()) { const im = instanced(g, m, l, { shadow: false }); this.add(im); }
+  }
+  /** Газон из настоящих травинок. */
+  async lawn({ n = 9000, h = .22, r1 = this.R, cols, pad = .1, test, cell = 10, k = 7, spread = .17, w = .014, scale = [.7, 1.3], trans = .8 } = {}) {
+    const g = bladeGeo(k, h, w, spread, 3, cols), m = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }); patch(m, { wind: 'grass', foliage: trans, id: 'blade' }); const N = Math.round(n * this.q.grass), C = new Map(); let i = 0, q = 0;
+    while (i < N && q++ < N * 6) { const a = this.r() * TAU, d = Math.pow(this.r(), .62) * r1, x = Math.sin(a) * d, z = Math.cos(a) * d; if (this.pathD(x, z) < pad || (test && !test(x, z))) continue; i++; const s = lerp(...scale, this.r()), key = Math.round(x / cell) * 100 + Math.round(z / cell), v = 1 + (this.r() - .5) * .3 + noise(x * .13, z * .13) * .3; if (!C.has(key)) C.set(key, []); C.get(key).push({ m: M(x, this.h(x, z) - .02, z, 0, this.r() * TAU, 0, s), c: new THREE.Color(v, v, v * .95) }); }
+    for (const l of C.values()) this.add(instanced(g, m, l, { shadow: false }));
+  }
+  async bushes(cardName, { n = 12, size = 1.1, r0 = 6, r1 = this.R, far = 0, scale = [.7, 1.3], pad = 1, min = 2, test, at, color, trans = .8, poi, cnt = 26, flat = .75, cs = .8, solid = .35, emissive, ei } = {}) {
+    const t = await this.card(cardName), m = leafMat(t, { trans, color, cut: t.image.height, emissive, ei }); const sp = at || this.spots(n, { r0, r1, pad, min, test }); const g = [growBush(3, { size, n: cnt, flat, card: cs }), growBush(8, { size, n: cnt, flat, card: cs })];
+    for (let i = 0; i < far; i++) { const a = this.r() * TAU, q = lerp(this.R + 1, this.R + 28, this.r()); sp.push([Math.sin(a) * q, Math.cos(a) * q, 0, 1]); }
+    for (let v = 0; v < 2; v++) { const l = sp.filter((_, i) => i % 2 === v); if (!l.length) continue; this.add(instanced(g[v], m, l.map(([x, z, , f]) => { const s = lerp(...scale, this.r()); if (solid && !f) this.circle(x, z, size * s * solid); if (poi && !f) this.mark(poi, x, this.h(x, z), z, size * s * .8, size * s, { plant: 1 }); return M(x, this.h(x, z) - .05, z, 0, this.r() * TAU, 0, s); }), { shadow: true })); }
+  }
+  async rocks(texName, { n = 14, r0 = 6, r1 = this.R + 14, size = [.4, 1.6], variants = 3, pad = .8, min = 1.2, test, at, opt = {}, color, solid = .8, sink = .2, caus, rough = 1, tilt = .25, shadow = true, env } = {}) {
+    const t = await this.tex(texName), m = surfMat(t, { color, caus, rough, id: 'rock', env }); const sp = at || this.spots(n, { r0, r1, pad, min, test });
+    for (let v = 0; v < variants; v++) { const l = sp.filter((_, i) => i % variants === v); if (!l.length) continue; this.add(instanced(rockGeo(11 + v * 5 + (opt.seed || 0), { ...opt }), m, l.map(([x, z, s0, y]) => { const s = s0 || lerp(...size, Math.pow(this.r(), 1.8)); if (solid && Math.hypot(x, z) < this.R + 2) this.circle(x, z, s * solid * Math.max(opt.sx || 1, opt.sz || 1) * .9, (y ?? this.h(x, z)) + s * (opt.sy ?? .7)); return M(x, (y ?? this.h(x, z)) - sink * s, z, (this.r() - .5) * tilt, this.r() * TAU, (this.r() - .5) * tilt, s); }), { shadow })); }
+  }
+  /** Инстансы готовой геометрии по точкам. */
+  scatter(geo, mat, sp, { scale = [.8, 1.2], sink = .02, tilt = 0, solid = 0, shadow = true, poi, ph = 1, y } = {}) { const l = sp.map(([x, z, s0]) => { const s = s0 || lerp(...scale, this.r()), yy = y ?? this.h(x, z); if (solid) this.circle(x, z, solid * s); if (poi) this.mark(poi, x, yy, z, Math.max(.25, solid * s), ph * s, { plant: 1 }); return M(x, yy - sink * s, z, (this.r() - .5) * tilt, this.r() * TAU, (this.r() - .5) * tilt, s); }); if (!l.length) return null; return this.add(instanced(geo, mat, l, { shadow })); }
+  // ---------------------------------------------------------------- фауна
+  async animal(name, o = {}) {
+    const T = await this.tplt(name); const a = new Animal(T, { seed: this.r() * 100, ...o }); const [x, z] = o.at || [0, 0]; if (a.mode === 'path') { a.obj.position.set(0, -50, 0); } else a.place(x, o.y ?? this.h(x, z), z, o.yaw ?? this.r() * TAU);
+    if (o.home) a.home.set(o.home[0], 0, o.home[1]); this.scene.add(a.obj); this.animals.push(a); if (o.eyeGlow) a.model.traverse(m => { if (m.userData.eye) { m.material = m.material.clone(); m.material.emissive.set(o.eyeGlow); } });
+    if (o.info !== false) a.poi = this.mark(o.id || name, 0, 0, 0, Math.max(a.rad, .3) + .12, Math.max(a.top, .35), { animal: a }); return a;
+  }
+  async herd(name, { n = 4, at = [0, 0], r = 6, scale = [.92, 1.08], young = 0, ...o } = {}) { const l = []; for (let i = 0; i < n; i++) { let x, z, k = 0; do { const a = this.r() * TAU, q = Math.sqrt(this.r()) * r; x = at[0] + Math.sin(a) * q; z = at[1] + Math.cos(a) * q; } while (k++ < 30 && !this.free(x, z, INDEX[name].s[2] * .55)); const y = i >= n - young; l.push(await this.animal(name, { at: [x, z], home: at, r, mode: 'roam', scale: (y ? .55 : 1) * lerp(...scale, this.r()), ...o, id: o.id || name })); } return l; }
+  loop(pts, closed = true) { return new THREE.CatmullRomCurve3(pts.map(p => V3(...p)), closed, 'centripetal'); }
+  ringPath(r, y, { cx = 0, cz = 0, wob = .2, vy = 0, n = 9, dir = 1, ph = 0 } = {}) { const p = []; for (let i = 0; i < n; i++) { const a = dir * i / n * TAU + ph, q = r * (1 + (this.r() - .5) * 2 * wob); p.push([cx + Math.sin(a) * q, y + (this.r() - .5) * 2 * vy, cz + Math.cos(a) * q]); } return this.loop(p); }
+  /** Стая/косяк по модели. mode: fish | bird */
+  async swarm(name, { n = 30, at = [0, 3, 0], r = 6, h = 2, speed = 1, scale = 1, vary = .25, mode = 'fish', info = true, ring = false, amp = 1, rate = 1, seed = 3, lod = 1 } = {}) {
+    const T = await this.tplt(name); if (!this.bake.has(name)) this.bake.set(name, bakeStatic(T)); const b = this.bake.get(name), L = INDEX[name].s[2]; const m = new THREE.MeshStandardMaterial({ map: b.map, normalMap: b.normalMap, roughness: .5 }); m.envMapIntensity = .8;
+    const f = v => v.toFixed(3); patch(m, { id: 'swarm' + mode + f(L) + f(amp) + f(rate), caus: true, vPars: 'attribute float aPh;' }); const ob = m.onBeforeCompile; m.onBeforeCompile = s => { ob(s); s.vertexShader = s.vertexShader.replace('#include <begin_vertex>', mode === 'fish' ? `vec3 transformed = position; { float k = clamp(.5 - position.z / ${f(L)}, 0., 1.); transformed.x += sin(uTime * ${f(9 * rate)} + aPh * 3. - k * 3.6) * k * k * ${f(L * .11 * amp)}; }` : `vec3 transformed = position; { float ax = abs(position.x); float fl = sin(uTime * ${f(9 * rate)} + aPh * 5.) * .62 + .10; transformed.y += ax * fl * .9 - max(ax - ${f(INDEX[name].s[0] * .25)}, 0.) * fl * .7; }`); };
+    const geo = b.geo.clone(); const s = new Swarm({ geo, mat: m, n: Math.max(4, Math.round(n * (this.q.detail < .6 ? .6 : 1) * lod)), center: V3(...at), r, h, speed, scale, vary, seed, ring }); s.mesh.castShadow = false; s.mesh.receiveShadow = false; this.add(s.mesh); s.mesh.userData.dyn = 1; this.on((dt, t, P) => s.update(dt, t, P));
+    if (info) { for (let i = 0; i < 3; i++) { const p = this.mark(name, 0, 0, 0, Math.max(.35, L * scale * .7), Math.max(.5, L * scale)); p.track = () => { const q = s.p[(i * 7) % s.n].p; p.pos.set(q.x, q.y - p.h / 2, q.z); }; } } return s;
+  }
+  // ---------------------------------------------------------------- эффекты
+  fx(kind, o, k = 1) { return this.add(particles(kind, o, k * (this.q.detail < .6 ? .45 : 1))); }
+  rays(o) { if (this.q.detail < .6) o = { ...o, n: Math.round((o.n || 14) * .5) }; return this.add(shafts({ dir: this.sunDir, ...o })); }
+  upd(mesh) { this.add(mesh); mesh.userData.dyn = 1; this.on((dt, t, P) => mesh.userData.update(dt, t, P, this)); return mesh; }
+  butterflies(kinds, n, at, r, o = {}) { const m = this.upd(butterflies(kinds, Math.round(n * (this.q.detail < .6 ? .6 : 1)), V3(at[0], 0, at[1]), r, o.H, o.size, o.glow)); if (o.id) for (let i = 0; i < 3; i++) { const p = this.mark(o.id, 0, 0, 0, .35, .4); p.track = () => { m.getMatrixAt(i, _mm); p.pos.setFromMatrixPosition(_mm); p.pos.y -= .2; }; } return m; }
+  jellies(n, at, r, h, o = {}) { const m = this.upd(jellies(n, V3(...at), r, h, o)); if (o.id) for (let i = 0; i < Math.min(4, n); i++) { const p = this.mark(o.id, 0, 0, 0, .6, 1.2); p.track = () => { m.getMatrixAt(i, _mm); p.pos.setFromMatrixPosition(_mm); p.pos.y -= .8; }; } return m; }
+  flock(n, at, r, h, o) { return this.upd(flock(n, V3(...at), r, h, o)); }
+  seed(x, z, y) { const g = goldenSeed(), i = this.seeds.length; g.position.set(x, y ?? this.h(x, z) + .55, z); g.userData.key = this.id; this.add(g); this.seeds.push(g); this.on((dt, t) => { if (!g.visible) return; g.userData.spin.rotation.y = t * 1.4; g.children[0].position.y = Math.sin(t * 1.7 + i) * .06; }); return g; }
+  /** Проверка столкновений игрока. */
+  collide(p, rad) {
+    const L = Math.hypot(p.x, p.z), lim = this.R; if (L > lim) { p.x *= lim / L; p.z *= lim / L; }
+    for (const c of this.nearCol(p.x, p.z)) { if (p.y > c.top - .15 || p.y + 1.6 < c.bot) continue; const dx = p.x - c.x, dz = p.z - c.z, d = Math.hypot(dx, dz), m = c.r + rad; if (d < m && d > 1e-4) { p.x = c.x + dx / d * m; p.z = c.z + dz / d * m; } }
+    for (const a of this.animals) { if (a.mode === 'path' && !a.o.onGround || a.o.solid === false || a.top < .4) continue; const dx = p.x - a.pos.x, dz = p.z - a.pos.z, s = Math.sin(a.yaw), c = Math.cos(a.yaw), hl = Math.max(0, a.meta.s[2] * a.scale * .36), al = clamp(dx * s + dz * c, -hl, hl), qx = a.pos.x + s * al, qz = a.pos.z + c * al, ex = p.x - qx, ez = p.z - qz, d = Math.hypot(ex, ez), m = Math.min(a.rad, 1.6) + rad * .7; if (a.pos.y > p.y + 1.7) continue; if (d < m && d > 1e-4) { p.x = qx + ex / d * m; p.z = qz + ez / d * m; } }
+  }
+}
+const _mm = new THREE.Matrix4();
