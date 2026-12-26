@@ -147,6 +147,8 @@ export class Hall {
     g.traverse(q => { if (!q.isMesh) return; if (o.shadow === false) q.castShadow = false; if (o.tint) { const k = q.material.uuid; q.material = (g.userData.mt ||= {})[k] ||= this.tinted(q.material, o.tint); } if (!o.dyn) q.matrixAutoUpdate = true; }); if (o.col) this.circle(x, z, o.col, o.top ? y + o.top : 99); g.userData.dyn = 1; this.add(g); if (!o.dyn) { g.updateMatrixWorld(true); g.traverse(q => { q.matrixAutoUpdate = false; q.matrixWorldAutoUpdate = true; }); } return g;
   }
   tinted(m, c) { const q = m.clone(); q.color.set(c); q.onBeforeCompile = m.onBeforeCompile; q.customProgramCacheKey = m.customProgramCacheKey; return q; }
+  /** Живые растения и коряги Poly Haven: число зависит от уровня графики. */
+  greens(names, { n = 20, lum = 1.5, ...o } = {}) { return this.phs(names, { tint: new THREE.Color(lum, lum, lum * .88), n: Math.max(1, Math.round(n * Math.min(1.25, this.q.detail))), pad: .25, sink: .01, scale: [.85, 1.35], ...o }); }
   /** Россыпь моделей. at: [[x, z, масштаб, курс, y]]; pick — отбор вариантов; norm — привести к радиусу 1 (камни). */
   async phs(names, o = {}) {
     const { n = 10, r0 = 5, r1 = this.R + 6, size, scale = [.8, 1.2], pad = .7, min = 1, test, at, pick, norm, sink = .02, tilt = 0, solid = 0, shadow = true, tint, poi, dist = 12, max, flat = [1, 1, 1], far = 0, moss } = o;

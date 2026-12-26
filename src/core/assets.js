@@ -123,7 +123,7 @@ function prepModel(name, scene, gfx) {
     const k = m.uuid + (plant ? 'p' : ''); if (done.has(k)) return done.get(k); const u = m.userData, glass = !m.map && m.transparent, flame = !m.map && m.emissive?.r > .5; let q = plant && ![...done.values()].includes(m) ? m : plant ? m.clone() : m;
     if (flame) q = new THREE.MeshBasicMaterial({ color: new THREE.Color(5.2, 2.7, .9), name: 'flame' }); else if (glass) { q.depthWrite = false; q.envMapIntensity = 1.3; q.opacity = .2; }
     else { const cut = m.alphaTest > 0 ? m.map.image.width : 0; if (cut) { q.transparent = false; q.alphaToCoverage = true; q.side = THREE.DoubleSide; } q.envMapIntensity = u.pk ? .55 : 1;
-      patch(q, { id: 'ph' + (u.pk || 0) + (plant ? 'p' : '') + (cut ? 'c' : ''), wind: plant ? 'tree' : undefined, foliage: plant && cut ? .55 : undefined, cut: cut || undefined, fRough: u.pk ? 'roughnessFactor *= texture2D(normalMap, vNormalMapUv).b;' : undefined }); }
+      patch(q, { id: 'ph' + (u.pk || 0) + (plant ? 'p' : '') + (cut ? 'c' : ''), wind: plant ? 'tree' : undefined, foliage: plant && cut ? .9 : undefined, cut: cut || undefined, fRough: u.pk ? 'roughnessFactor *= texture2D(normalMap, vNormalMapUv).b;' : undefined }); }
     if (flame || glass) patch(q, { id: flame ? 'phf' : 'phg' }); for (const x of ['map', 'normalMap']) if (q[x]) { q[x].anisotropy = gfx.q.aniso; gfx.r.initTexture(q[x]); } done.set(k, q); return q;
   };
   for (const nd of scene.children) {

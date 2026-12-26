@@ -1,3 +1,4 @@
+import * as THREE from 'three';
 import { ss, fbm, noise, lerp, clamp, M, V3 } from '../core/util.js';
 import { spireGeo, surfMat } from '../world/flora.js';
 
@@ -26,6 +27,7 @@ export default {
       h.trees('baobab', { at: [[-27, 9], [16, -33]], far: 5, variants: 1, trunkK: .9 }),
       h.grass('tallgrass', { n: 5200, r1: 46, w: 1.0, h: .95, pad: .3, test: (x, z) => pond(x, z) > 8.5 && noise(x * .13 + 3, z * .13) > -.35, scale: [.6, 1.25], poi: 'p_tallgrass' }),
       h.grass('reed', { n: 170, r1: 60, w: .8, h: 1.5, pad: -9, test: (x, z) => { const d = pond(x, z); return d > 5.6 && d < 7.4 && noise(x * .5, z * .5) > .05; }, dens: false }),
+      h.greens('shrub2', { n: 14, r0: 8, r1: 44, min: 4, pad: .6, scale: [.7, 1.15], tint: new THREE.Color(1.6, 1.4, 1), test: (x, z) => pond(x, z) > 9 }), h.phs('trunk2', { at: [[7.4, 13.6, 1.25, .6], [-22, 14, 1.4, 2.4]], solid: .35, tint: '#ffe8cc' }),
       h.bushes('sage', { n: 12, size: 1.0, far: 30, test: (x, z) => pond(x, z) > 10, color: '#d8d4a0' }),
       h.rocks('rock_red', { n: 12, size: [.25, .8], color: '#e8d0b0', test: (x, z) => pond(x, z) > 8 }),
       h.rocks('rock_red', { at: [[-17, -15, 3.4], [-20.5, -13, 2.2], [-14.6, -17.2, 1.9], [-15, -12.6, 1.3], [-22, -17, 1.6]], opt: { sy: .62, det: 4, rough: .42, uv: .8 }, color: '#dcc4a4', sink: .3 }),

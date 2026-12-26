@@ -10,6 +10,7 @@ import { SP } from '../data/species.js';
 import { portalSurface, wrap, SER, SAN } from './portal.js';
 import { RA, RC, HW, HS, P0, PZ, PW, PH, REC, ZS, OW, NW, NH, DOME, WG, NICHE, SUNDIR, zEnd, toW, toL, portalSlots } from './layout.js';
 import { exhibits } from './exhibits.js';
+import { props } from './props.js';
 
 const { sin, cos, PI, min, max, hypot, abs } = Math, LS = Math.log2(1 + 14 * 16).toFixed(6), NEED = 24;
 const DEF = {
@@ -72,7 +73,7 @@ export class Museum extends Hall {
     const gl = await this.A.get('m:museum', async () => this.A.glb('museum/museum.glb')), mats = {}, L = []; gl.scene.updateMatrixWorld(true); gl.scene.traverse(o => { if (o.isMesh) L.push(o); });
     const glow = shader({ vert: 'attribute vec4 color; varying vec3 vC; void main(){ vC = color.rgb * 24.; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', frag: 'varying vec3 vC; void main(){ gl_FragColor = vec4(vC, 1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}', side: THREE.DoubleSide });
     for (const o of L) { const [n, z] = o.name.split('_'), key = MAT[n] && (z === 'N' || z === 'S') ? n + z : n; let m = mats[key]; if (!m) m = mats[key] = MAT[n] ? await this.bmat(n) : glow; const q = new THREE.Mesh(o.geometry, m); q.matrixAutoUpdate = false; q.matrix.copy(o.matrixWorld); q.name = o.name; q.receiveShadow = !!MAT[n]; q.userData.keep = 1; q.userData.dyn = 1; this.add(q); if (n.startsWith('floor')) this.floors.push(q); }
-    this.mats = mats; await Promise.all([this.portals(), this.treeOfLife(), this.atrium(), exhibits(this)]); this.capture(); this.refresh();
+    this.mats = mats; await Promise.all([this.portals(), this.treeOfLife(), this.atrium(), exhibits(this), props(this)]); this.capture(); this.refresh();
   }
   /** Отражения снимаются из готового зала. */
   capture() {

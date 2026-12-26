@@ -105,7 +105,7 @@ ${o.fPars || ''}`);
 }`);
     }
     if (o.foliage !== undefined) {
-      f = f.replace('#include <normal_fragment_begin>', 'float faceDirection = 1.; vec3 normal = normalize(vNormal); vec3 nonPerturbedNormal = normal;');
+      if (!m.normalMap) f = f.replace('#include <normal_fragment_begin>', 'float faceDirection = 1.; vec3 normal = normalize(vNormal); vec3 nonPerturbedNormal = normal;');
       f = f.replace('#include <lights_fragment_begin>', `#include <lights_fragment_begin>
 #if NUM_DIR_LIGHTS > 0
  { float bl_ = saturate(.5 - .5 * dot(normal, directLight.direction)); float vb_ = pow(saturate(dot(-normalize(vViewPosition), directLight.direction)), 4.);

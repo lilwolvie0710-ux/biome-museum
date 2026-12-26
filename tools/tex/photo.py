@@ -2,7 +2,7 @@
 Цвет приводится к среднему тону прежней, нарисованной фактуры: подкраска слоёв в залах остаётся верной,
 а крупные пятна сглаживаются, чтобы не бросался в глаза повтор плитки.
 python3 -I tools/tex/photo.py [--hd] [папка вывода] [имена…]
---hd — набор «Ультра»: 2048 точек из textures2k и карта высот _h для объёмной земли."""
+--hd — набор «Ультра»: 2048 точек из textures2k."""
 import sys, pathlib
 import numpy as np
 from PIL import Image
@@ -59,8 +59,6 @@ def make(name, out):
     q = HEAVY.get(name, 76); out.mkdir(parents=True, exist_ok=True)
     Image.fromarray((np.clip(srgb(c), 0, 1) * 255 + .5).astype(np.uint8)).save(out / f'{name}_a.webp', quality=q, method=5)
     Image.fromarray((np.clip(np.dstack([n * .5 + .5, r]), 0, 1) * 255 + .5).astype(np.uint8)).save(out / f'{name}_n.webp', quality=max(62, q - 4), method=5)
-    if HD and (d / 'disp.jpg').exists():  # высота: растянута на весь диапазон, 1024 точек достаточно
-        h = np.asarray(Image.open(d / 'disp.jpg').convert('L').resize((N // 2, N // 2), Image.LANCZOS), np.float32) / 255; h = np.rot90(h) if o.get('rot') else h; a, b = np.percentile(h, [1, 99]); h = np.clip((h - a) / max(b - a, 1e-3), 0, 1); Image.fromarray((h * 255 + .5).astype(np.uint8)).convert('RGB').save(out / f'{name}_h.webp', quality=80, method=5)
     print(name, src, 'тон', np.round(srgb(c.mean((0, 1))), 2), 'рельеф', np.round(n.std((0, 1)), 2), sum((out / f'{name}_{x}.webp').stat().st_size for x in 'an') // 1024, 'КБ', flush=True)
 if __name__ == '__main__':
     from concurrent.futures import ProcessPoolExecutor as P

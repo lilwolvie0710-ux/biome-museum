@@ -10,7 +10,7 @@ import { HW, WG, SLOTS, zEnd, toW } from './layout.js';
 import { ART } from './boards.js';
 
 const { sin, cos, PI, min, max, abs, sqrt, hypot, pow, exp } = Math, C = x => new THREE.Color(x), W1 = C('#ffffff');
-const LIT = { W: [1.35, 1.24, 1.08], E: [1.30, 1.26, 1.14], N: [1.18, 1.36, 1.56], S: [1.26, 1.18, 1.46] };
+export const LIT = { W: [1.35, 1.24, 1.08], E: [1.30, 1.26, 1.14], N: [1.18, 1.36, 1.56], S: [1.26, 1.18, 1.46] };
 const BG = { W: ['#5a2f1c', '#36190e'], E: ['#24453a', '#13281f'], N: ['#123a58', '#081c30'], S: ['#1c1530', '#0a0716'] };
 
 export async function exhibits(h) {
