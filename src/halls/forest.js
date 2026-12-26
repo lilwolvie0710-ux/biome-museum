@@ -4,9 +4,9 @@ const height = (x, z) => { const r = Math.hypot(x, z); let y = fbm(x * .035, z *
 export default {
   id: 'forest', seed: 71, R: 36, height, step: 'grass',
   paths: [{ w: 1.0, pts: [[0, 34], [3, 24], [14, 18], [23, 6], [21, -10], [9, -20], [-4, -22], [-6, -8], [-20, -2], [-24, 10], [-13, 20]] }],
-  sun: { dir: [-.55, .44, -.42], col: '#ffd9a0', i: 3.9 }, amb: { sky: '#c4d2e0', gr: '#8a6434', i: 1.55 }, shadowR: 30,
+  sun: { dir: [-.55, .44, -.42], col: '#ffd9a0', i: 3.9 }, amb: { sky: '#c4d2e0', gr: '#a87c44', i: 2.25 }, shadowR: 30,
   sky: { top: '#5a94cc', mid: '#a8c8dc', hor: '#f0dcb8', bot: '#a88450', cloud: .45, sunI: 8, halo: 1.4 }, envGround: '#6a4a24',
-  fog: { d: .0095, h: .05, col: '#ddc8a0', sun: '#ffe0a0', max: .88 }, wind: [.7, .6, .35, .9], exposure: .74, look: { bloom: .6, shafts: .3, sat: 1.1 },
+  fog: { d: .0095, h: .05, col: '#ddc8a0', sun: '#ffe0a0', max: .88 }, wind: [.7, .6, .35, .9], exposure: .80, look: { bloom: .6, shafts: .3, sat: 1.1 },
   ground: { layers: [{ t: 'leaves', size: 2.2, tint: '#ffe0b8' }, { t: 'moss', size: 2.4 }, { t: 'dirt', size: 2.6 }, { t: 'mud', size: 2.4 }], w: (x, z, y, sl, h) => { const p = h.pathD(x, z), n = fbm(x * .11, z * .11, 3); return [1.1, ss(.02, .32, n) * ss(.2, 1.4, p), (1 - ss(-.3, .6, p + n * .5)) * 1.3, ss(6, 4.2, pond(x, z)) * 3]; } },
   sound: { leaves: .7, birds: .55, birdSet: ['tweet', 'whistle', 'warble', 'cuckoo', 'crow'], stream: .06, owls: .12, bed: 'forest' },
   async build(h) {

@@ -73,8 +73,8 @@ function quadruped(cfg) {
       for (let i = 1; i <= 6; i++) R(b['trunk' + i], sin(t * .8 - i * .55 + a.seed) * .10 + (g > .1 ? g * (cy * cy * -.42 * (i > 1 ? 1 : .2) + .05) : 0) - a.roar * .35, sin(t * .55 - i * .4 + a.seed) * .10, 0);
       const f = sin(t * 1.3 + a.seed) * .5 + .5; R(b.earL, 0, -f * .30, 0); R(b.earR, 0, f * .30, 0);
     }
-    if (a.lie > .001) { applyPose(a, 'lie', a.lie); a.bob = a.bob * (1 - a.lie) - (a.lieY || 0) * a.lie; }
-    if (a.sit > .001) { applyPose(a, 'sit', a.sit); a.bob = a.bob * (1 - a.sit) - (a.sitY || 0) * a.sit; }
+    if (a.lie > .001) { applyPose(a, 'lie', a.lie); a.bob = a.bob * (1 - a.lie) - (a.lieY || 0) * a.lie; if (a.lieT) b.tail1.rotation.x += a.lieT * a.lie; }
+    if (a.sit > .001) { applyPose(a, 'sit', a.sit); a.bob = a.bob * (1 - a.sit) - (a.sitY || 0) * a.sit; if (a.sitT) b.tail1.rotation.x += a.sitT * a.sit; }
     b.root.position.y = b.root.userData.y + a.bob; R(b.root, a.poseP + a.pitchG, 0, a.rollG);
     if (b.mleg1L && b.mleg1L.isBone) for (const s of ['L', 'R']) for (let i = 1; i <= 4; i++) b['mleg' + i + s].rotation.copy(b['fleg' + i + (s === 'L' ? 'R' : 'L')].rotation);
     if (b.wing1L && b.wing1L.isBone) { const f = sin(a.t * 1.1 + a.seed) * .06; R(b.wing1L, 0, 0, f); R(b.wing1R, 0, 0, -f); }

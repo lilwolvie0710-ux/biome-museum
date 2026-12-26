@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { U, patch } from '../core/mat.js';
+import { U, patch, shader } from '../core/mat.js';
 import { Geo, V3, rng, TAU, M, lerp, clamp, ss, noise, fbm, instanced, canvasTex, curvePts, angDiff } from '../core/util.js';
 import { makeTerrain, makeWater } from './terrain.js';
 import { makeSky, envFromSky } from './sky.js';
@@ -54,6 +54,7 @@ export class Hall {
   /** Вода. */
   water(y, o = {}) { const w = makeWater({ y, height: (x, z) => this.h(x, z), normalTex: this.wn, R: 46, ...o }); this.add(w); this.wat = { y, o }; return w; }
   finish() {
+    if (this.blobs === undefined) this.blobs = this.contact();
     // карта окружения — всем PBR-материалам сцены; неподвижному — без пересчёта матриц
     this.scene.traverse(o => { const ms = Array.isArray(o.material) ? o.material : o.material ? [o.material] : []; for (const m of ms) if (m.isMeshStandardMaterial) m.envMap = this.env; if (o.isMesh && !o.isSkinnedMesh && !o.isInstancedMesh && !o.userData.dyn && !o.userData.update && o.parent === this.scene) { o.updateMatrix(); o.matrixAutoUpdate = false; } });
   }
@@ -67,7 +68,14 @@ export class Hall {
   update(dt, t, P) {
     const u = this.sun; if (u) { const S = 2; const tx = Math.round(P.x / S) * S, tz = Math.round(P.z / S) * S; u.target.position.set(tx, P.y - 1, tz); u.position.copy(u.target.position).addScaledVector(this.sunDir, 70); }
     for (const a of this.animals) a.update(dt, t, P, this);
-    for (const f of this.ups) f(dt, t, P);
+    for (const f of this.ups) f(dt, t, P); this.blobs?.();
+  }
+  /** Мягкие тени-пятна под зверями: в тени деревьев без них лапы «висят». */
+  contact() {
+    const L = this.def.swimTop ? [] : this.animals.filter(a => a.mode !== 'path' || a.o.onGround); if (!L.length) return null;
+    const m = shader({ transparent: true, depthWrite: false, vert: 'varying vec2 vP; varying vec3 vW; void main(){ vP = position.xz * 2.; vec4 w = modelMatrix * instanceMatrix * vec4(position, 1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; gl_Position.z -= .0006 * gl_Position.w; }', frag: 'varying vec2 vP; varying vec3 vW; void main(){ float a = pow(max(0., 1. - length(vP)), 1.25) * .62 * smoothstep(42., 18., length(vW - cameraPosition)); if (a < .004) discard; gl_FragColor = vec4(0., 0., 0., a); }' });
+    const o = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), m, L.length); o.frustumCulled = false; o.renderOrder = 1; o.userData.dyn = 1; this.add(o); const mm = new THREE.Matrix4(), q = new THREE.Quaternion(), q2 = new THREE.Quaternion(), up = V3(0, 1, 0), n = V3(), p = V3(), s = V3(), C = L.map(() => [1e9, 0, 0, 0, 0]);
+    return () => { L.forEach((a, i) => { const c = C[i], x = a.pos.x, z = a.pos.z; if (Math.abs(c[0] - x) + Math.abs(c[1] - z) > .06) { const e = .3, g = this.h(x, z, a.pos.y + .5); c[0] = x; c[1] = z; c[2] = g; c[3] = (this.h(x - e, z, a.pos.y + .5) - this.h(x + e, z, a.pos.y + .5)) / (2 * e); c[4] = (this.h(x, z - e, a.pos.y + .5) - this.h(x, z + e, a.pos.y + .5)) / (2 * e); } const on = a.obj.visible !== false && a.dist < 44 && Math.abs(a.pos.y - c[2]) < .22 * Math.max(1, a.top); n.set(clamp(c[3], -.9, .9), 1, clamp(c[4], -.9, .9)).normalize(); q.setFromUnitVectors(up, n).multiply(q2.setFromAxisAngle(up, a.yaw)); const k = a.scale, M_ = a.meta.s; p.set(x, c[2] + .025, z); s.set(on ? Math.max(M_[0] * 1.9, M_[2] * .42) * k : 1e-5, 1, on ? M_[2] * 1.02 * k : 1e-5); o.setMatrixAt(i, mm.compose(p, q, s)); }); o.instanceMatrix.needsUpdate = true; };
   }
   voice(a) { this.g.audio?.voice(a.name, a.pos, a.scale); }
   dispose() {

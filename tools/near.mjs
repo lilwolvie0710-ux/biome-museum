@@ -1,0 +1,6 @@
+// Подбор обложки: node tools/near.mjs out.png зал '{"at":"lion","ang":40,"k":1.8,"up":0.2,"sh":0.2}' '[[x,y,z],[x,y,z]]' …
+import { createRequire } from 'module'; import fs from 'fs'; import { execFileSync } from 'child_process';
+const { chromium } = createRequire('/')('playwright'), [out, hall, ...V] = process.argv.slice(2), b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 960, height: 540 } }), dir = fs.mkdtempSync('/tmp/near-'), F = []; p.setDefaultTimeout(110000);
+p.on('pageerror', e => console.log('ERR', e.message.slice(0, 200))); await p.goto(`${process.env.URL || "http://127.0.0.1:5173/"}?hall=${hall}&q=high&sim=60`); await p.waitForFunction(() => window.ready);
+for (const v of V) { const c = JSON.parse(v), u = await p.evaluate(c => { const g = window.__museum; if (!Array.isArray(c)) { if (c.sim) g.sim(c.sim); return g.view(...g.near(c.at, c), c.zoom || 1, 960); } const [e, l, z, s] = c; if (s) g.sim(s); return g.view(e, l, z || 1, 960); }, c), f = `${dir}/${F.length}.webp`; fs.writeFileSync(f, Buffer.from(u.split(',')[1], 'base64')); F.push(f); }
+await b.close(); execFileSync('python3', ['tools/sheet.py', out, process.env.C || '3', '800', '450', ...F]);

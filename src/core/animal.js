@@ -45,13 +45,16 @@ export class Animal {
       if (/^(cat|dog|bear|hoof|small|elephant)$/.test(this.kind)) {
         let body = null; this.model.traverse(x => { if (x.isSkinnedMesh && !x.userData.eye) body = x; });
         const n = body.geometry.attributes.position.count, st = Math.max(1, Math.floor(n / 900)), y0 = T.meta.lo[1];
-        const low = () => { o.updateMatrixWorld(true); body.skeleton.update(); let m = 1e9; for (let i = 0; i < n; i += st) { body.getVertexPosition(i, _a); if (_a.y < m) m = _a.y; } return m - y0; };
-        this.poseP = 0; applyPose(this, 'lie', 1); C.lie = low(); zero();
-        if (/cat|dog/.test(this.kind)) { this.poseP = 0; applyPose(this, 'sit', 1); b.root.rotation.x = this.poseP; C.sit = low(); zero(); }
+        const gi = body.geometry.attributes.skinIndex, gw = body.geometry.attributes.skinWeight, tb = new Set(body.skeleton.bones.map((q, i) => (/^tail/.test(q.name) ? i : -1)).filter(i => i >= 0)), isT = []; for (let i = 0; i < n; i += st) { let w = 0; for (let k = 0; k < 4; k++) if (tb.has(gi.getComponent(i, k))) w += gw.getComponent(i, k); isT.push(w > .3); }
+        // хвост в посадке не участвует: иначе длиннохвостые кошки повисают в воздухе; его отдельно приподнимаем до земли
+        const low = tail => { o.updateMatrixWorld(true); body.skeleton.update(); let m = 1e9; for (let i = 0, j = 0; i < n; i += st, j++) { if (isT[j] !== tail) continue; body.getVertexPosition(i, _a); if (_a.y < m) m = _a.y; } return m - y0; };
+        const lift = y => { if (!b.tail1?.isBone || !isT.includes(true)) return 0; let q = 0; for (; q < 1.7; q += .1) { b.tail1.rotation.x = q; if (low(true) >= y - .01) break; } return q; };
+        this.poseP = 0; applyPose(this, 'lie', 1); C.lie = low(false); C.lieT = lift(C.lie); zero();
+        if (/cat|dog/.test(this.kind)) { this.poseP = 0; applyPose(this, 'sit', 1); b.root.rotation.x = this.poseP; C.sit = low(false); C.sitT = lift(C.sit); zero(); }
       }
       this.model.scale.setScalar(sc); o.updateMatrixWorld(true);
     }
-    this.grz = C.grz; this.lieY = C.lie || 0; this.sitY = C.sit || 0;
+    this.grz = C.grz; this.lieY = C.lie || 0; this.sitY = C.sit || 0; this.lieT = C.lieT || 0; this.sitT = C.sitT || 0;
   }
   place(x, y, z, yaw) { this.pos.set(x, y, z); if (yaw !== undefined) this.yaw = this.vyaw = yaw; this.home.set(x, y, z); this.obj.rotation.y = this.yaw; return this; }
   call() { this.roarT = 1.6; }
