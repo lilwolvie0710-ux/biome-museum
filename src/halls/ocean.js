@@ -5,7 +5,7 @@ export default {
   sun: { dir: [.25, .93, -.2], col: '#d8f4ff', i: 3.2 }, amb: { sky: '#6ab4e0', gr: '#0c3458', i: 2.1 }, shadow: false,
   sky: { top: '#58c4ec', mid: '#1a6cac', hor: '#12508c', bot: '#010a20', botW: 1.05, cloud: 0, sunI: 4, sunR: .05, halo: 2.4 }, envGround: '#04163a',
   fog: { d: .0165, h: -.035, y: 0, col: '#12508c', sun: '#3a94c8', max: .98, sk: .7 }, caus: 2.0, causY: 11, causK: .22, exposure: .86, look: { bloom: .65, shafts: .2, water: 1, sat: 1.12, vig: .48 },
-  sound: { under: 1, whales: .9, bubbles: .15, bed: 'sea', reverb: .6 },
+  sound: { under: 1, bubbles: .15, life: [['humpback', .6], ['humpback2', .6], ['dolphin', .15]], every: 9, bed: 'sea', reverb: .6 },
   async build(h) {
     seaTop(h, 11, { win: '#c8f0ff', deep: '#1464a4', R: 150 });
     { // платформа батискафа

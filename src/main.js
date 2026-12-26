@@ -10,6 +10,7 @@ import { U } from './core/mat.js';
 import { UI, ACH, ALL, thumb, plural } from './ui/ui.js';
 import { I } from './ui/icons.js';
 import { SP } from './data/species.js';
+import { VOICE, voiceNote } from './core/voices.js';
 import { HALL, HALLS, WINGS } from './data/halls.js';
 import { gate, lectern, climatogram } from './museum/portal.js';
 import { V3, clamp, damp } from './core/util.js';
@@ -23,7 +24,7 @@ class Game {
   constructor() {
     this.save = load(); this.fresh = !Object.keys(this.save.visited).length; this.canvas = document.getElementById('c');
     try { this.gfx = new Gfx(this.canvas); } catch (e) { document.getElementById('ui').innerHTML = '<p class="empty" style="inset:0;margin:auto;height:max-content">Музею нужен WebGL 2, а этот браузер его не включил. Попробуйте свежий Chrome, Firefox, Edge или Safari.</p>'; throw e; }
-    const q = Q.get('q') || this.save.set.q || this.save.set.aq || detectQuality(this.gfx.r); this.gfx.setQuality(QUALITY[q] ? q : 'mid'); this.assets = new Assets(this.gfx); this.audio = new Audio(); this.input = new Input(this.canvas); if (this.input.touch) document.body.classList.add('touch');
+    const q = Q.get('q') || this.save.set.q || this.save.set.aq || detectQuality(this.gfx.r); this.gfx.setQuality(QUALITY[q] ? q : 'mid'); this.assets = new Assets(this.gfx); this.audio = new Audio(p => this.assets.bytes(p)); this.input = new Input(this.canvas); if (this.input.touch) document.body.classList.add('touch');
     this.cam = new THREE.PerspectiveCamera(68, innerWidth / innerHeight, .07, 700); this.player = new Player(this.cam); this.player.eye0 = 1.66; this.gfx.onResize = (w, h) => { this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); }; this.ui = new UI(this); this.halls = new Map(); this.world = null; this.state = 'boot'; this.t = 0; this.ro = V3(); this.rd = V3(); this.tgt = null; this.applySet();
     addEventListener('resize', () => this.gfx.resize()); this.bind(); this.player.onStep = r => this.audio.step(this.surf(), r);
     document.addEventListener('visibilitychange', () => { if (this.audio.c) document.hidden ? this.audio.c.suspend() : this.audio.c.resume(); });
@@ -42,7 +43,7 @@ class Game {
   act(a) {
     const s = this.state; if (s === 'trans' || s === 'boot' || s === 'title') return;
     if (a === 'use') { if (s === 'info') this.closeInfo(); else if (s === 'play') { if (this.tgt) this.use(this.tgt); else this.world.def.use?.(this, this.world); } }
-    else if (a === 'voice') { const an = s === 'info' ? this.cur?.animal : this.tgt?.animal; if (an) { an.call(); this.audio.voice(an.name, an.pos, an.scale); } }
+    else if (a === 'voice') { const an = s === 'info' ? this.cur?.animal : this.tgt?.animal; if (an) { if (VOICE[an.name]) this.audio.voice(an.name, an.pos, an.scale, an); else if (s === 'play') this.ui.toast(SP[an.name]?.n || 'Тишина', 'Не подаёт голоса', { icon: I.paw }); } }
     else if (a === 'back') { if (this.ui.open) { this.ui.closeScr(); this.ui.hideInfo(); this.audio.ui('close'); this.resume(); } else if (s === 'info') this.closeInfo(); else if (s === 'photo') this.act('photo'); }
     else if (a === 'photo') { if (s === 'info') this.closeInfo(); if (this.ui.open) this.act('back'); const on = this.state !== 'photo'; this.state = on ? 'photo' : 'play'; this.ui.hud(!on); this.player.zoom = 1; this.ui.photoHud(on); if (on && this.input.touch) { this.ui.show(this.ui.bar, true); } }
     else if (['journal', 'map', 'menu'].includes(a)) { if (s === 'info') this.closeInfo(true); if (this.state === 'photo') this.act('photo'); if (this.ui.open && this.scr === a) { this.act('back'); return; } this.scr = a; this.nolock = 1; this.state = 'menu'; this.input.enabled = false; this.input.unlock(); this.ui.hud(false); this.ui[a](); }
@@ -56,7 +57,7 @@ class Game {
     } return best;
   }
   prompt(p) { if (!p) return null; const s = SP[p.id]; if (p.act || p.label) return { key: p.id + p.label, n: p.label, s: p.sub || '' }; if (!s) return null; const f = !this.save.seen[p.id]; return { key: p.id + f, n: s.n, s: f ? 'Новый вид' : 'Рассмотреть', fresh: f }; }
-  use(p) { if (p.act) { this.audio.ui('click'); p.act(this, p); return; } const s = SP[p.id]; if (!s) return; this.see(p.id); this.info({ sp: s, voice: !!p.animal }, null, p); if (p.animal && /lion|tiger|wolf|elephant|mammoth|gorilla|penguin|seal|trex|raptor|macaw|kookaburra|frog/.test(p.animal.name) && Math.random() < .5) this.act('voice'); }
+  use(p) { if (p.act) { this.audio.ui('click'); p.act(this, p); return; } const s = SP[p.id]; if (!s) return; this.see(p.id); this.info({ sp: s, voice: p.animal && VOICE[p.animal.name] ? voiceNote(p.animal.name) : null }, null, p); if (p.animal && /lion|tiger|wolf|elephant|mammoth|gorilla|penguin|seal|trex|raptor|macaw|kookaburra|frog/.test(p.animal.name) && Math.random() < .5) this.act('voice'); }
   see(id) { if (this.save.seen[id]) return; this.save.seen[id] = 1; this.store(); this.audio.ui('new'); this.ui.toast(SP[id].n, 'Новая запись в дневнике', { img: thumb(id) }); this.ui.counts(); this.checkAch(); }
   info(o, at, p) {
     this.cur = p || null; this.state = 'info'; this.ui.setPrompt(null); this.ui.showInfo(o); this.audio.ui('open'); const v = V3(); const W = innerWidth, H = innerHeight, tv = Math.tan(this.player.fov * .74 * Math.PI / 360), port = W <= 760 && H > W; this.player.foff = port ? 0 : -Math.atan(Math.min(1, 418 / W) * tv * W / H) * .8; this.player.poff = port ? -Math.atan(.56 * tv) : 0;
@@ -91,7 +92,7 @@ class Game {
       if (!h) { h = await this.make(id); this.halls.set(id, h); this.ui.prog(.9); h.enter(); await this.gfx.r.compileAsync(h.scene, this.cam).catch(() => { }); } else h.enter();
     } catch (e) { console.error(e); clearInterval(iv); this.halls.delete(id); this.ui.hideTrans(); this.ui.toast('Зал не открылся', 'Проверьте связь и попробуйте ещё раз', { icon: I.door }); if (this.world) this.world.enter(); this.state = 'play'; this.ui.hud(true); this.input.enabled = true; return; }
     clearInterval(iv); this.ui.prog(1); this.halls.delete(id); this.halls.set(id, h); for (const [k, o] of this.halls) { if (this.halls.size <= this.gfx.q.keep + 1) break; if (k !== id && k !== 'museum' && k !== from) { o.dispose(); const use = new Set(); for (const [z, y] of this.halls) if (z !== k) y.keys.forEach(x => use.add(x)); A.free([...o.keys].filter(x => !use.has(x))); this.halls.delete(k); } }
-    this.world = h; const P = this.player, sp = h.spawn?.(from, map) || h.def.spawn || [0, h.R - 5.2, 0]; P.swim = !!h.def.swimTop; P.set(sp[0], sp[3] ?? h.h(sp[0], sp[1]), sp[1], sp[2] || 0, sp[4] || 0); P.eye = P.eye0; this.gfx.forceShadow = true; for (let i = 0; i < 3; i++) this.step(.02, true); this.audio.hall(h.def.sound || {}, id);
+    this.world = h; const P = this.player, sp = h.spawn?.(from, map) || h.def.spawn || [0, h.R - 5.2, 0]; P.swim = !!h.def.swimTop; P.set(sp[0], sp[3] ?? h.h(sp[0], sp[1]), sp[1], sp[2] || 0, sp[4] || 0); P.eye = P.eye0; this.gfx.forceShadow = true; for (let i = 0; i < 3; i++) this.step(.02, true); this.audio.hall(h.def.sound || {}, id, h.animals.map(a => a.name));
     const wait = first || DEV ? 0 : id === 'museum' ? 300 : this.save.visited[id] ? 900 : 2600; await new Promise(r => setTimeout(r, Math.max(0, wait - (performance.now() - t0)))); this.ui.hideTrans(); if (first) return; this.resume(); if (id !== 'museum') { this.ui.setPlace(meta.name, meta.sub); if (!this.save.visited[id]) { this.save.visited[id] = 1; this.store(); this.checkAch(); } if (h.hint) setTimeout(() => { if (this.world === h) this.ui.toast(h.hint, '', { icon: I.star }); }, 3500); if (P.swim && !this.save.flags.swim) { this.save.flags.swim = 1; this.store(); this.ui.toast('Здесь можно плавать', this.input.touch ? 'Стрелки справа: вверх и вниз' : 'Пробел — вверх, C — вниз', { icon: I.wave }); } } else this.ui.setPlace('Атриум', 'Музей биомов планеты Земля');
   }
   /** Заранее тянем файлы зала, к порталу которого подошли. */

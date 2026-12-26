@@ -7,7 +7,7 @@ export default {
   sky: { top: '#1c3468', mid: '#6a86bc', hor: '#ffc090', bot: '#8a8aa8', cloud: .48, cloudA: '#ffd8c0', cloudB: '#6a7098', cloudSharp: .32, stars: .35, sunI: 7, halo: 2.2, ridge: [.10, .014, 0, 0], ridgeC: '#7a8ab4', ridgeC2: '#93a2c8', ridgeSnow: 1 }, envGround: '#8a90b0',
   fog: { d: .0070, h: .05, col: '#a8b0d0', sun: '#ffc8a0', max: .88 }, wind: [.9, .3, .7, 1.1], exposure: .72, look: { bloom: .65, shafts: .22, sat: 1.1 },
   ground: { R: 125, layers: [{ t: 'snow', size: 3.4 }, { t: 'grass_dry', size: 2.6, tint: '#d8c8a8' }, { t: 'gravel', size: 2.4 }, { t: 'ice', size: 5 }], w: (x, z, y, sl) => { const n = fbm(x * .09, z * .09, 3), m = fbm(x * .26, z * .26, 2); return [.95 - n * .5, ss(-.12, .28, n + m * .4) * 1.25, ss(.22, .42, sl) + ss(.32, .5, m) * .5, ss(2.8, 2.1, river(x, z)) * 4]; } },
-  sound: { wind: .75, windF: 330, fire: .35, icecrack: .15, bed: 'cold' },
+  sound: { wind: .75, windF: 330, fire: .35, icecrack: .15, life: [['wolf', .3], ['raven', .4], ['horned_owl', .3]], every: 13, bed: 'cold' },
   async build(h) {
     h.wetLimit = -2; const R = h.r, dry = (x, z) => river(x, z) > 5, c = (s, k) => (x, z) => dry(x, z) && noise(x * .1 + s, z * .1) > k;
     await Promise.all([

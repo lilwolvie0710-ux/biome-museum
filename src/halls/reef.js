@@ -8,7 +8,7 @@ export default {
   sky: { top: '#7fdcec', mid: '#2fa0bc', hor: '#2a94b0', bot: '#1a7090', botW: .5, cloud: 0, sunI: 5, sunR: .04, halo: 2 }, envGround: '#4a8a94',
   fog: { d: .030, h: .0, col: '#2a94b0', sun: '#6ad0dc', max: .997, sk: .8 }, wind: [.8, .4, .4, 1], caus: 1.7, causY: 4.8, causK: .42, exposure: .74, look: { bloom: .6, shafts: .15, water: 1, sat: 1.18, vig: .42 },
   ground: { caus: 1, layers: [{ t: 'sand_sea', size: 3 }, { t: 'coral_rock', size: 3.0, tint: '#e8c8b8' }, { t: 'gravel', size: 2, tint: '#f0e8d8' }, { t: 'moss', size: 2, tint: '#a0c0a0' }], w: (x, z, y, sl) => { const n = fbm(x * .15, z * .15, 3); return [1, ss(-5.2, -4.2, y + n) * 2 + ss(.12, .3, sl) * 2, ss(.18, .4, n) * .8, ss(.1, .4, -n) * ss(-4.6, -3, y) * .9]; } }, caus_: 1,
-  sound: { under: 1, bubbles: .5, bed: 'sea', reverb: .45 },
+  sound: { under: 1, bubbles: .5, life: [['clownfish', .2], ['dolphin', .12]], every: 12, bed: 'sea', reverb: .45 },
   async build(h) {
     const R = h.r, onRock = (x, z) => h.h(x, z) > -4.6, sand = (x, z) => h.h(x, z) < -5.2, den = (x, z) => Math.hypot(x - 13.6, z - 7.3) < 2.7; // перед норой мурены пусто
     seaTop(h, 4.8, { win: '#d8fbff', deep: '#2090b0' });

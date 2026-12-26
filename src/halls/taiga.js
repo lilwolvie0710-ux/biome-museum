@@ -8,7 +8,7 @@ export default {
   sky: { top: '#4a78b8', mid: '#a0b8d4', hor: '#f4d4b8', bot: '#b8c0cc', cloud: .5, cloudSharp: .4, cloudB: '#98a4bc', sunI: 7, halo: 1.8 }, envGround: '#a8b4c4',
   fog: { d: .0085, h: .05, col: '#c8cede', sun: '#ffdcb8', max: .9 }, wind: [.6, .6, .22, .8], exposure: .60, look: { bloom: .6, shafts: .25, sat: 1.05 },
   ground: { layers: [{ t: 'snow', size: 3.2 }, { t: 'needles', size: 2.4 }, { t: 'ice', size: 5 }, { t: 'rock', size: 4 }], w: (x, z, y, sl, h) => { const n = fbm(x * .13, z * .13, 3); return [1.2, ss(.1, .36, n) * 1.1, ss(8.6, 7.4, lake(x, z)) * 4, ss(.2, .4, sl)]; } },
-  sound: { wind: .4, birds: .25, birdSet: ['tweet', 'whistle', 'trill'], crows: .3, bed: 'cold', owls: .15 },
+  sound: { wind: .4, life: [['raven', .5], ['nutcracker', .4], ['crestedtit', .4], ['crossbill', .4], ['uralowl', .35], ['woodpecker', .25]], every: 6.5, bed: 'cold' },
   async build(h) {
     const dry = (x, z) => lake(x, z) > 11, S = { col: '#eef4ff', amt: .62, soft: .22, rough: .8 };
     await Promise.all([

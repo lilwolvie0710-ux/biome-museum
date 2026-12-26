@@ -18,7 +18,7 @@ export default {
   sky: { top: '#3f86cc', mid: '#94c2e4', hor: '#f0e4c8', bot: '#a8b888', cloud: .5, cloudSharp: .25, sunI: 9, halo: 1.2, ridge: [.17, .035, 0, 0], ridgeC: '#7f94aa', ridgeC2: '#a4b8b4', ridgeSnow: .8 }, envGround: '#6a7a40',
   fog: { d: .0052, h: .045, col: '#cfdcd8', sun: '#ffe8c0', max: .82 }, wind: [.8, .45, .35, .9], exposure: .68, look: { bloom: .5, sat: 1.14, tint: [1.02, 1, .97] },
   ground: { R: 125, layers: [{ t: 'grass', size: 2.4, tint: '#d8e8a8' }, { t: 'meadow', size: 3 }, { t: 'dirt', size: 2.6, tint: '#e8d0a8' }, { t: 'rock', size: 4 }], w: (x, z, y, sl, h) => { const p = h.pathD(x, z), n = fbm(x * .08, z * .08, 3); return [1, .5 + n, (1 - ss(-.35, .35, p + n * .3)) * 2.4 + ss(3.0, 1.8, river(x, z)) * 1.6, ss(.42, .62, sl) * 2.2 + ss(12, 9, Math.hypot(x - MT[0], z - MT[1])) * 3]; } },
-  sound: { birds: .55, birdSet: ['lark', 'tweet', 'trill', 'cuckoo'], insects: .25, stream: .5, leaves: .2, bed: 'warm' },
+  sound: { stream: .5, leaves: .2, loop: [['field', .15]], life: [['blackbird', .55], ['skylark', .45], ['robin', .5], ['wren', .4], ['cuckoo', .4], ['nightingale', .5]], every: 4, bed: 'warm' },
   async build(h) {
     h.wetLimit = -.55; const R = h.r, q = h.q, mtn = (x, z) => Math.hypot(x - MT[0], z - MT[1]), hole = (x, z) => HOLES.every(([a, b]) => Math.hypot(x - a, z - b) > 8), dry = (x, z) => river(x, z) > 4.2 && mtn(x, z) > 15, ok = (x, z) => dry(x, z) && hole(x, z) && Math.hypot(x + 1, z - 8.5) > 6;
     { // норы с круглыми дверями

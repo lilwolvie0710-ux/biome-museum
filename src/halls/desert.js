@@ -9,7 +9,7 @@ export default {
   sky: { top: '#2f6fc0', mid: '#8dbce4', hor: '#f0dcbc', bot: '#d8b07a', cloud: .28, cloudSharp: .3, sunI: 10, halo: 1.1, ridge: [.05, .008, 0, 0], ridgeC: '#c8a890', ridgeC2: '#b08c74' }, envGround: '#c89a60',
   fog: { d: .0045, h: .05, col: '#ecd4ac', sun: '#ffe8b8', max: .85 }, wind: [.9, .4, .5, 1], exposure: .58, look: { bloom: .5, sat: 1.08, con: 1.04 },
   ground: { R: 130, seg: 200, layers: [{ t: 'sand', size: 3.4 }, { t: 'clay', size: 3, tint: '#f0d8b4' }, { t: 'gravel', size: 2.4, tint: '#f0d0a4' }, { t: 'grass', size: 2.2 }], w: (x, z, y, sl) => { const n = fbm(x * .1 + 4, z * .1, 3), o = oasis(x, z), flat = 1 - ss(.0, .8, y); return [1, flat * ss(.0, .25, n) * ss(10, 16, o) * 1.0, flat * ss(.12, .3, -n) * 1.1 * ss(9, 14, o), ss(9.5, 6.5, o) * (.7 + n) * 1.7]; } },
-  sound: { wind: .5, windF: 520, insects: .12, birds: .12, birdSet: ['whistle'], bed: 'desert' },
+  sound: { wind: .5, windF: 520, loop: [['crickets', .12]], life: [['gecko', .45], ['hoopoe', .45], ['quail_cal', .4]], every: 11, bed: 'desert' },
   async build(h) {
     h.wetLimit = -.3; const far = (x, z) => oasis(x, z) > 11, east = (x, z) => x > 4 && far(x, z);
     const sag = [0, 1, 2].map(i => cactusGeo('saguaro', 3 + i * 4)), bar = cactusGeo('barrel', 2), op = [0, 1].map(i => cactusGeo('opuntia', 5 + i * 3)); const cm = surfMat(null, { rough: .85, id: 'cact' });

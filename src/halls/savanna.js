@@ -19,7 +19,7 @@ export default {
     layers: [{ t: 'grass_dry', size: 2.6 }, { t: 'dirt', size: 3.2, tint: '#ffdcb4' }, { t: 'clay', size: 2.6 }, { t: 'mud', size: 3 }],
     w: (x, z, y, sl, h) => { const p = h.pathD(x, z), d = pond(x, z), n = fbm(x * .12, z * .12, 3); const path = 1 - ss(-.4, .9, p + n * .8); return [1 - path, path * .9 + ss(.15, .45, n) * .7, ss(11, 7.5, d) * ss(5.0, 7.5, d) * 1.6, ss(6.8, 5.2, d) * 3]; },
   },
-  sound: { wind: .30, insects: .5, birds: .35, bed: 'savanna' }, voice: 1,
+  sound: { wind: .30, loop: [['crickets', .3]], life: [['hadada', .5], ['hornbill', .5], ['redcuckoo', .5], ['guinea', .4], ['oriole_af', .5], ['lion', .12]], every: 6, bed: 'savanna' }, voice: 1,
   async build(h) {
     h.wetLimit = -.75;
     await Promise.all([

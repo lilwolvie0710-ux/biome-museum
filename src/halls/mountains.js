@@ -8,7 +8,7 @@ export default {
   sky: { top: '#1c58b0', mid: '#6ea4dc', hor: '#dce8f2', bot: '#a8b8c8', cloud: .5, cloudSharp: .3, sunI: 10, halo: .8, ridge: [.42, .10, 0, 0], ridgeC: '#8a9cb8', ridgeC2: '#6f84a4', ridgeSnow: 1 }, envGround: '#8a94a0',
   fog: { d: .0036, h: .03, col: '#cfdcea', sun: '#fff0d8', max: .8 }, wind: [.8, .5, .5, 1], exposure: .60, look: { bloom: .5, sat: 1.07 },
   ground: { R: 120, seg: 200, layers: [{ t: 'meadow', size: 2.6 }, { t: 'gravel', size: 2.6 }, { t: 'rock', size: 7 }, { t: 'snow', size: 3.4 }], w: (x, z, y, sl, h) => { const n = fbm(x * .1, z * .1, 3), p = h.pathD(x, z); return [ss(-2, 5, z + n * 9) * 1.2, (1 - ss(-.3, .7, p)) * 1.3 + ss(5, -4, z + n * 8) * ss(-20, -8, z) * .7, ss(.14, .3, sl) * 3.0, ss(-10, -19, z + n * 9 + (y - 9) * -.6) * 1.8 * (1 - ss(.22, .42, sl))]; } },
-  sound: { wind: .75, windF: 520, leaves: .1, birds: .3, birdSet: ['whistle', 'tweet'], stream: .12, bed: 'cold' },
+  sound: { wind: .75, windF: 520, leaves: .1, stream: .12, life: [['chough', .5], ['ouzel', .45], ['redstart', .4], ['raven', .35], ['marmot', .25]], every: 7, bed: 'cold' },
   async build(h) {
     const bam = (x, z) => z > 13 && x > -9 && Math.hypot(x, z - 33) > 6, mead = (x, z) => z > -3 && z < 16;
     await Promise.all([

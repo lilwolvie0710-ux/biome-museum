@@ -10,7 +10,7 @@ export default {
   sky: { top: '#05070a', mid: '#05070a', hor: '#05070a', bot: '#020304', cloud: 0, sunI: 0, halo: 0 }, envGround: '#0a0c0e',
   fog: { d: .016, h: .02, col: '#070c12', sun: '#070c12', max: .96 }, wind: [.2, .4, .1, 1], exposure: 1.0, look: { bloom: 1.0, thr: .7, vig: .5, sat: 1.12, con: 1.05 },
   ground: { R: 46, layers: [{ t: 'limestone', size: 4, tint: '#c8b8a4' }, { t: 'gravel', size: 2.4, tint: '#b0a490' }, { t: 'mud', size: 2.6 }, { t: 'rock', size: 5, tint: '#c0b0a0' }], w: (x, z, y, sl, h) => { const p = h.pathD(x, z), n = fbm(x * .1, z * .1, 3); return [1, (1 - ss(-.4, .8, p)) * 1.6 + ss(.1, .4, n), ss(9, 6, lake(x, z)) * 2, ss(.2, .45, sl) * 2]; } },
-  sound: { drip: 1, stream: .16, bats: .35, room: .35, reverb: 1, bed: 'deep' },
+  sound: { drip: 1, stream: .16, life: [['bat', .25]], every: 7, room: .35, reverb: 1, bed: 'deep' },
   async build(h) {
     h.wetLimit = -.5; const R = h.r; lamp(h, { col: '#ffeccc', i: 52, d: 30, a: .86, pen: 1 }); await ceiling(h, roof, 'limestone', { R: 44, seg: 120, color: '#b8a894', uv: .24 });
     const base = h.collide.bind(h); h.collide = (p, r) => { base(p, r); for (let i = 0; i < 8 && roof(p.x, p.z) - h.h(p.x, p.z) < 2.3; i++) { const L = Math.hypot(p.x, p.z); p.x *= 1 - .12 / L; p.z *= 1 - .12 / L; } };

@@ -9,7 +9,7 @@ export default {
   sky: { top: '#050b24', mid: '#122a5c', hor: '#2f5f8c', bot: '#0c2438', cloud: .42, cloudA: '#5a7ab8', cloudB: '#1c2c54', cloudSharp: .4, stars: 1, sunI: 0, halo: 0, moon: [-.38, .42, -.82, .30], moonC: '#7aa8e8', moon2: [.52, .5, -.69, .055], moon2C: '#d8c8b8', moonI: .85 }, envGround: '#0c2a38',
   fog: { d: .0105, h: .07, col: '#123252', sun: '#2a5a8c', max: .92 }, wind: [.5, .5, .25, .8], exposure: 1.05, look: { bloom: 1.15, thr: .62, sat: 1.22, vig: .34 },
   ground: { layers: [{ t: 'moss', size: 2.6, tint: '#7ac0b0' }, { t: 'jungle', size: 2.6, tint: '#8ab0c0' }, { t: 'mud', size: 2.4, tint: '#90a8c0' }, { t: 'rock_dark', size: 3.4 }], w: (x, z, y, sl, h) => { const p = h.pathD(x, z), n = fbm(x * .12, z * .12, 3); return [1, ss(.05, .3, n), (1 - ss(-.3, .8, p)) * 1.4 + ss(6.5, 5, pool(x, z)) * 2, ss(.16, .34, sl) * 2]; } },
-  sound: { insects: .45, frogs: .2, birds: .12, birdSet: ['bellbird', 'whistle'], stream: .3, chimes: .5, bed: 'alien', reverb: .35 },
+  sound: { stream: .3, chimes: .5, loop: [['jungle', .4, .62]], life: [['potoo', .35], ['solitaire', .4], ['howler', .2]], every: 8, bed: 'alien', reverb: .35 },
   async build(h) {
     h.wetLimit = -.35; const R = h.r, dry = (x, z) => pool(x, z) > 8.4, holy = (x, z) => Math.hypot(x + 17, z + 15);
     { // земля откликается на шаги: кольца света и мерцающая грибница

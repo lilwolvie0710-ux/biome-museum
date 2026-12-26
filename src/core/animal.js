@@ -58,7 +58,8 @@ export class Animal {
     this.grz = C.grz; this.lieY = C.lie || 0; this.sitY = C.sit || 0; this.lieT = C.lieT || 0; this.sitT = C.sitT || 0;
   }
   place(x, y, z, yaw) { this.pos.set(x, y, z); if (yaw !== undefined) this.yaw = this.vyaw = yaw; this.home.set(x, y, z); this.obj.rotation.y = this.yaw; return this; }
-  call() { this.roarT = 1.6; }
+  /** Подать голос: dur — сколько звучит, env — громкость записи по шагам в 50 мс. */
+  call(dur = 1.6, env = null, rate = 1) { this.roarT = dur; this.env = env; this.envT = 0; this.envR = rate * 20; }
   update(dt, t, P, hall) {
     this.t += dt; this.fr = (this.fr || 0) + 1;
     const dx = P.x - this.pos.x, dz = P.z - this.pos.z, d = Math.hypot(dx, dz); this.dist = d;
@@ -78,7 +79,7 @@ export class Animal {
     } else { ty = (this.glY || 0) * (this.spd > .1 ? .3 : 1); tp = this.glP || 0; }
     if (this.kind === 'coil' || this.kind === 'bird' && d < reach) this.near = Math.max(this.near, 1 - ss(3, 6, d));
     this.ly = damp(this.ly, ty, 2.6, dt); this.lp = damp(this.lp, tp, 2.6, dt);
-    if (this.roarT > 0) { this.roarT -= dt; this.roar = damp(this.roar, this.roarT > .35 ? 1 : 0, 9, dt); } else this.roar = damp(this.roar, 0, 7, dt);
+    if (this.roarT > 0) { this.roarT -= dt; this.envT += dt; this.roar = damp(this.roar, this.env ? this.env[Math.floor(this.envT * this.envR)] || 0 : this.roarT > .35 ? 1 : 0, this.env ? 15 : 9, dt); } else this.roar = damp(this.roar, 0, 7, dt);
     this.gz = damp(this.gz, this.tg.gz * (this.spd > .15 ? .2 : 1), 1.7, dt); this.lie = damp(this.lie, this.tg.lie, 1.6, dt); this.sit = damp(this.sit, this.tg.sit, 2, dt);
     this.fn(this, dt);
   }
@@ -105,7 +106,7 @@ export class Animal {
         } else {
           this.timer = 4 + this.rnd() * 10; this.tg.gz = o.graze && this.rnd() < o.graze ? 1 : 0;
           if (o.rest) this.tg.lie = this.rnd() < o.rest ? 1 : 0; else if (o.sits) this.tg.sit = this.rnd() < o.sits ? 1 : 0;
-          if (o.voice && this.rnd() < .25 && d < 26) { this.call(); hall?.voice(this); }
+          if (o.voice && this.rnd() < .25 && d < 26) hall?.voice(this);
           if (this.tg.lie || this.tg.sit) this.tg.gz = 0;
         }
       }

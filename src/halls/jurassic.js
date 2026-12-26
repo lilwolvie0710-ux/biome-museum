@@ -9,7 +9,7 @@ export default {
   sky: { top: '#3c82c0', mid: '#94c4dc', hor: '#dce8d8', bot: '#8aa878', cloud: .55, sunI: 8, halo: 1, ridge: [.16, .02, 0, 0], ridgeC: '#7fa094', ridgeC2: '#93b0a4' }, envGround: '#4a6030',
   fog: { d: .0085, h: .05, col: '#bcd4cc', sun: '#f4ecc8', max: .9 }, wind: [.7, .5, .35, .9], exposure: .72, look: { bloom: .5, shafts: .22, sat: 1.12 },
   ground: { R: 120, layers: [{ t: 'jungle', size: 2.6 }, { t: 'grass', size: 2.4 }, { t: 'dirt', size: 2.8, tint: '#e0c8a8' }, { t: 'mud', size: 2.4 }], w: (x, z, y, sl, h) => { const p = h.pathD(x, z), n = fbm(x * .09, z * .09, 3); return [.9 - n * .6, .8 + n, (1 - ss(-.7, .5, p + n * .4)) * 1.8, ss(11.5, 8.5, lake(x, z)) * 2.5]; } },
-  sound: { insects: .5, birds: .35, birdSet: ['bellbird', 'pygmy', 'laugh'], frogs: .2, leaves: .25, thunder: .12, bed: 'forest' },
+  sound: { leaves: .25, thunder: .12, loop: [['jungle', .45, .86]], life: [['oropendola', .4], ['potoo', .45], ['howler', .3], ['x_brachio', .2]], every: 7, bed: 'forest' },
   async build(h) {
     h.wetLimit = -.45; const R = h.r, dry = (x, z) => lake(x, z) > 12.5, pen = (x, z) => Math.hypot(x - 24, z + 20) > 11 && Math.hypot(x + 27, z - 12) > 8.5, ok = (x, z) => dry(x, z) && pen(x, z) && !(z > 12 && Math.abs(x) < 9 && z < 37);
     { // ворота парка

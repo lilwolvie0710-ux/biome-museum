@@ -17,7 +17,7 @@ const DEF = {
   id: 'museum', R: 62, seed: 11, exit: false, height: (x, z) => hypot(x, z) < 2.12 ? .64 : 0, step: 'stone', shadowR: 15,
   sun: { dir: SUNDIR, col: '#fff0d4', i: 1.7 }, amb: { sky: '#fff4e4', gr: '#c9b48e', i: 1.15 }, exposure: .78,
   sky: { top: '#3f7fd0', mid: '#8fc0ec', hor: '#dcebf2', bot: '#a8b89a', cloud: .52, sunI: 9 }, fog: { d: 0 }, wind: [.8, .6, .16, .7],
-  look: { bloom: .62, thr: 1.15, vig: .20, sat: 1.07, con: 1.04, grain: .014 }, sound: { room: .5, reverb: 1, leaves: .05, birds: .05, birdSet: ['tweet', 'warble'], bed: 'museum' },
+  look: { bloom: .62, thr: 1.15, vig: .20, sat: 1.07, con: 1.04, grain: .014 }, sound: { room: .5, reverb: 1, leaves: .05, life: [['robin', .1], ['blackbird', .1]], every: 16, bed: 'museum' },
 };
 // ---------------------------------------------------------------- узоры пола и стен
 const AA = 'float aL(float d, float w){ float f = fwidth(d); return 1. - smoothstep(w, w + f + .002, abs(d)); }\n';
@@ -150,7 +150,7 @@ export class Museum extends Hall {
   advice(g) {
     const s = g.save, n = Object.keys(s.seeds).length, un = HALLS.filter(h => !s.visited[h.id]), ms = HALLS.filter(h => !s.seeds[h.id]), P = (a, k) => a[(k + (this.adv || 0)) % a.length]; this.adv = (this.adv || 0) + 1; const seen = Object.keys(s.seen).length; const tips = ['Правая кнопка мыши приближает: пригодится, чтобы разглядеть сову на дереве.', 'Подойдёте к зверю тихо, пригнувшись, — и он не насторожится.', 'Клавиша Q даёт услышать голос животного.', 'Нажмите F — и у вас в руках фотоаппарат. Чем ближе и ровнее кадр, тем больше звёзд.', 'Песчаный червь приходит на стук. Поищите колотушку.', 'В подводных залах можно плыть вверх: пробел, а вниз — C.'];
     const a = un.length ? P(un, 0) : P(ms, 0), t = un.length === 24 ? ['Угу! Добро пожаловать. Двадцать четыре двери, и за каждой — целый мир. Звери там живые, так что ходите не спеша.', 'Начать советую с саванны: это левое крыло. А если хочется прохлады — ступайте направо, в тайгу.'] : [un.length ? `Вы ещё не были в зале «${a.name}». ${a.tip || ''}` : n < NEED ? `Семя в зале «${a.name}» всё ещё ждёт вас. ${a.tip || ''}` : 'Вы нашли всё, что я прятала. Посмотрите, как разрослось дерево!', P(tips, 0)];
-    g.audio.voice('snowy_owl', V3(this.owl.pos.x, 1.6, this.owl.pos.z), .7); g.info({ title: 'Софья, хранительница музея', sub: 'Полярная сова · видит в темноте и всё помнит', text: t, dl: [['Записей в дневнике', seen], ['Золотых семян', `${n} из ${NEED}`]], acts: a ? [{ t: `Проводите меня: ${a.name}`, main: 1, f: k => { k.closeInfo(true); k.go(a.id); } }] : [] }, V3(this.owl.pos.x, 1.45, this.owl.pos.z));
+    g.audio.voice('snowy_owl', V3(this.owl.pos.x, 1.6, this.owl.pos.z), .7, this.owl); g.info({ title: 'Софья, хранительница музея', sub: 'Полярная сова · видит в темноте и всё помнит', text: t, dl: [['Записей в дневнике', seen], ['Золотых семян', `${n} из ${NEED}`]], acts: a ? [{ t: `Проводите меня: ${a.name}`, main: 1, f: k => { k.closeInfo(true); k.go(a.id); } }] : [] }, V3(this.owl.pos.x, 1.45, this.owl.pos.z));
   }
   // ------------------------------------------------------------ столкновения по плану здания
   collide(p, rad) {

@@ -9,7 +9,7 @@ export default {
   sky: { top: '#0c1c48', mid: '#33508c', hor: '#e8b0a0', bot: '#5a6c94', cloud: .25, cloudA: '#c8b0c0', cloudB: '#5a6890', stars: .9, aurora: 1.5, sunI: 5, halo: 1.6, ridge: [.05, .008, 0, 0], ridgeC: '#7a8cb4', ridgeC2: '#8f9cc0', ridgeSnow: .9 }, envGround: '#8ba4cc',
   fog: { d: .0065, h: .06, col: '#8a9cc4', sun: '#f0b8a8', max: .85 }, wind: [.9, .3, .5, 1], exposure: .78, look: { bloom: .75, sat: 1.08, con: 1.04 },
   ground: { layers: [{ t: 'snow', size: 3.4 }, { t: 'ice', size: 4.4, tint: '#c4e4ff' }, { t: 'ice', size: 2.4, tint: '#7ac0e8' }], w: (x, z, y, sl) => { const n = fbm(x * .1, z * .1, 3); return [1, ss(.08, .32, n) * 1.4, ss(.18, .5, sl) * 4 + ss(.1, -.5, y) * 5]; } },
-  sound: { wind: .7, windF: 330, surf: .25, icecrack: .6, gulls: .15, bed: 'cold', reverb: .3 },
+  sound: { wind: .7, windF: 330, surf: .25, icecrack: .6, life: [['kittiwake', .4], ['tern', .4], ['gull', .3]], every: 8, bed: 'cold', reverb: .3 },
   async build(h) {
     h.wetLimit = .1; const R = h.r;
     { // айсберги и торосы

@@ -1,0 +1,168 @@
+{
+ "lion": {
+  "who": "Лев",
+  "src": [
+   [
+    "Het grommen en brullen van een leeuw - SoundCloud - Beeld en Geluid.ogg",
+    222.1,
+    228.0
+   ]
+  ],
+  "dn": 12,
+  "lo": 45,
+  "fade": [
+   0.1,
+   0.5
+  ]
+ },
+ "lioness": {
+  "who": "Лев",
+  "src": [
+   [
+    "Het grommen en brullen van een leeuw - SoundCloud - Beeld en Geluid.ogg",
+    148.15,
+    151.0
+   ]
+  ],
+  "dn": 8,
+  "lo": 45,
+  "fade": [
+   0.03,
+   0.5
+  ]
+ },
+ "tiger": {
+  "who": "Амурский тигр",
+  "src": [
+   [
+    "439280 schots angry-tiger.wav",
+    59.2,
+    65.2
+   ]
+  ],
+  "dn": 6,
+  "lo": 60,
+  "fade": [
+   0.05,
+   0.5
+  ]
+ },
+ "jaguar": {
+  "who": "Ягуар",
+  "src": [
+   [
+    "Jaguar saw.flac",
+    0,
+    1.4
+   ],
+   [
+    "Jaguar saw.flac",
+    0,
+    1.4,
+    {
+     "at": 1.45,
+     "rate": 0.97,
+     "db": -1
+    }
+   ],
+   [
+    "Jaguar saw.flac",
+    0,
+    1.4,
+    {
+     "at": 3.0,
+     "rate": 1.03,
+     "db": -2
+    }
+   ]
+  ],
+  "lo": 50
+ },
+ "cheetah": {
+  "who": "Гепард",
+  "src": [
+   [
+    "Acoustic-Structure-and-Contextual-Use-of-Calls-by-Captive-Male-and-Female-Cheetahs-(Acinonyx-pone.0158546.s001.oga",
+    12.1,
+    17.8
+   ]
+  ],
+  "lo": 90,
+  "dn": 6
+ },
+ "wolf": {
+  "who": "Волк",
+  "src": [
+   [
+    "Wolf howls.ogg",
+    3.4,
+    13.0
+   ]
+  ],
+  "lo": 150,
+  "fade": [
+   0.5,
+   1.2
+  ]
+ },
+ "fox": {
+  "who": "Лисица",
+  "src": [
+   [
+    "Red Fox (Vulpes vulpes) (W1CDR0001529 BD12).ogg",
+    2.0,
+    3.7
+   ],
+   [
+    "Red Fox (Vulpes vulpes) (W1CDR0001529 BD12).ogg",
+    22.8,
+    24.4,
+    {
+     "at": 2.1
+    }
+   ],
+   [
+    "Red Fox (Vulpes vulpes) (W1CDR0001529 BD12).ogg",
+    28.4,
+    29.8,
+    {
+     "at": 4.3
+    }
+   ]
+  ],
+  "lo": 350,
+  "dn": 18
+ },
+ "corsac": {
+  "who": "Корсак",
+  "src": [
+   [
+    "Artis, korsak vos - SoundCloud - Beeld en Geluid.ogg",
+    1.0,
+    6.7
+   ]
+  ],
+  "lo": 200,
+  "dn": 10
+ },
+ "fennec": {
+  "who": "Фенек",
+  "src": [
+   [
+    "Fennec Singing.ogg",
+    0.6,
+    1.6
+   ],
+   [
+    "Fennec Singing.ogg",
+    4.4,
+    6.0,
+    {
+     "at": 1.5
+    }
+   ]
+  ],
+  "lo": 700,
+  "dn": 16
+ }
+}

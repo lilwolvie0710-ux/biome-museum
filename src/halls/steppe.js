@@ -7,7 +7,7 @@ export default {
   sky: { top: '#3478c4', mid: '#8fc0e8', hor: '#dfe8e4', bot: '#b8b48a', cloud: .62, cloudScale: .8, cloudSharp: .28, cloudB: '#a8b8c8', sunI: 9 }, envGround: '#8a8048',
   fog: { d: .0042, h: .05, col: '#d8e0d4', sun: '#fff0c8', max: .82 }, wind: [.85, .5, .85, 1.1], exposure: .64, look: { bloom: .5, sat: 1.1 },
   ground: { R: 130, layers: [{ t: 'meadow', size: 2.6, tint: '#f0e6c0' }, { t: 'grass_dry', size: 2.8 }, { t: 'dirt', size: 2.6, tint: '#d8c8b0' }, { t: 'rock', size: 5 }], w: (x, z, y, sl, h) => { const p = h.pathD(x, z), n = fbm(x * .05, z * .05, 3); return [.7 - n, .7 + n, (1 - ss(-.4, .7, p)) * 1.6, 0]; } },
-  sound: { wind: .5, insects: .6, birds: .8, birdSet: ['lark', 'lark', 'trill', 'cuckoo'], bed: 'warm' },
+  sound: { wind: .5, loop: [['field', .35]], life: [['skylark', .55], ['skylark', .5], ['quail', .5], ['cuckoo', .45], ['curlew', .4], ['crane', .2]], every: 5, bed: 'warm' },
   async build(h) {
     const cl = (s, k) => (x, z) => noise(x * .07 + s, z * .07 - s) > k;
     await Promise.all([
