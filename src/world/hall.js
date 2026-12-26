@@ -15,10 +15,11 @@ const PLANT_OF = { oak: 'p_oak', broad: 'p_beech', maple: 'p_maple', birch: 'p_b
 /** Камни из Poly Haven вместо нарисованных: какие модели и в какой тон. */
 const PH_ROCKS = { rock: { m: ['mossrocks1', 'mossrocks2'], c: '#ffffff' }, rock_red: { m: ['boulder3', 'boulder4', 'boulder6'], c: '#ffd2b0' }, rock_dark: { m: ['mossrocks1', 'mossrocks2'], c: '#8c949c' } };
 
+const _fr = new THREE.Frustum(), _pv = new THREE.Matrix4(), _vi = new THREE.Matrix4();
 export class Hall {
   constructor(game, def) {
     this.g = game; this.def = def; this.id = def.id; this.A = game.assets; this.q = game.gfx.q; this.scene = new THREE.Scene(); this.R = def.R || 36; this.r = rng(def.seed || 5);
-    this.ups = []; this.animals = []; this.col = []; this.grid = new Map(); this.poi = []; this.keys = new Set(); this.seeds = []; this.geos = []; this.exits = []; this.bake = new Map(); this.wat = null; this.doors = [];
+    this.ups = []; this.animals = []; this.col = []; this.grid = new Map(); this.poi = []; this.keys = new Set(); this.seeds = []; this.geos = []; this.exits = []; this.bake = new Map(); this.wat = null; this.doors = []; this.solids = [];
   }
   use(k) { this.keys.add(k); return this.g.assets; }
   tex(n) { this.use('t:tex/' + n + '_a.webp'); this.use('t:tex/' + n + '_n.webp'); return this.A.tex(n); }
@@ -39,6 +40,16 @@ export class Hall {
   spots(n, { r0 = 0, r1 = this.R, pad = 1, min = 1.5, test, cx = 0, cz = 0, col = .5 } = {}) {
     const o = []; let k = 0; while (o.length < n && k++ < n * 30) { const a = this.r() * TAU, q = Math.sqrt(lerp(r0 * r0, r1 * r1, this.r())), x = cx + Math.sin(a) * q, z = cz + Math.cos(a) * q; if (pad > -5 && this.pathD(x, z) < pad) continue; if (Math.hypot(x, z - this.R + 3) < 6 && !cx) continue; if (test && !test(x, z)) continue; if (min && o.some(p => (p[0] - x) ** 2 + (p[1] - z) ** 2 < min * min)) continue; if (col && this.nearCol(x, z).some(c => Math.hypot(x - c.x, z - c.z) < c.r + col)) continue; o.push([x, z]); } return o;
   }
+  /** Высота самой верхней поверхности (земля или камень) в точке: луч сверху по настоящим сеткам камней. */
+  surface(x, z) {
+    let y = this.h(x, z); const ray = this.ray ||= new THREE.Raycaster(), t = this.rayM ||= new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }));
+    for (const s of this.solids) { const r = s.r ||= (s.geo.boundingSphere || s.geo.computeBoundingSphere(), s.geo.boundingSphere.center.length() + s.geo.boundingSphere.radius); for (const m of s.ms) { const e = m.elements, k = Math.max(Math.hypot(e[0], e[1], e[2]), Math.hypot(e[8], e[9], e[10])); if (Math.hypot(e[12] - x, e[14] - z) > r * k) continue; t.geometry = s.geo; t.matrixWorld.copy(m); ray.set(V3(x, 80, z), V3(0, -1, 0)); const q = []; t.raycast(ray, q); for (const i of q) y = Math.max(y, i.point.y); } }
+    return y;
+  }
+  /** Звери с пометкой on встают на камень под собой: берём несколько точек под телом. */
+  settle() {
+    for (const a of this.animals) { if (!a.o.on) continue; const L = a.meta.s[2] * a.scale * .30, W = a.meta.s[0] * a.scale * .22, s = Math.sin(a.yaw), c = Math.cos(a.yaw), Y = [[0, 0], [0, L], [0, -L], [W, L * .5], [-W, L * .5], [W, -L * .5], [-W, -L * .5]].map(([p, q]) => this.surface(a.pos.x + q * s + p * c, a.pos.z + q * c - p * s)).sort((p, q) => p - q), y = a.top < .9 ? this.surface(a.pos.x, a.pos.z) : Y[a.o.lie ? 4 : 3]; a.o.y = a.pos.y = a.home.y = y - Math.min(.03, a.top * .02); }
+  }
   mark(id, x, y, z, r, h, o = {}) { const p = { id, pos: V3(x, y, z), r, h, ...o }; this.poi.push(p); return p; }
   // ---------------------------------------------------------------- сборка базовой сцены
   async base() {
@@ -55,7 +66,11 @@ export class Hall {
     }
   }
   /** Вода. */
-  water(y, o = {}) { const w = makeWater({ y, height: (x, z) => this.h(x, z), normalTex: this.wn, R: 46, ...o }); w.userData.ground = 1; this.add(w); this.wat = { y, o }; return w; }
+  water(y, o = {}) { const w = makeWater({ y, height: (x, z) => this.h(x, z), normalTex: this.wn, R: 46, ...o }); w.userData.ground = 1; this.add(w); this.wat = { y, o, mesh: w }; return w; }
+  /** Отражения в воде («Ультра»): зеркальный кадр, только если вода видна. */
+  pre(gfx, cam) {
+    const w = this.wat?.mesh; if (!w) return; const M = w.userData.mir; M.uRo.value = 0; if (!gfx.q.mirror || this.noRef) return; cam.updateMatrixWorld(); _fr.setFromProjectionMatrix(_pv.multiplyMatrices(cam.projectionMatrix, _vi.copy(cam.matrixWorld).invert())); if (w.userData.wet.some(s => _fr.intersectsSphere(s)) && gfx.mirror(this.mir ||= { ...M }, this.scene, cam, this.wat.y, [w], { mip: false, sink: .03 })) M.uRo.value = 1;
+  }
   finish() {
     if (this.blobs === undefined) this.blobs = this.contact();
     // карта окружения — всем PBR-материалам сцены; неподвижному — без пересчёта матриц
@@ -82,7 +97,7 @@ export class Hall {
   }
   voice(a) { this.g.audio?.voice(a.name, a.pos, a.scale); }
   dispose() {
-    const own = new Set(); this.scene.traverse(o => { if (o.isSkinnedMesh) { o.skeleton?.dispose?.(); return; } if (o.geometry) own.add(o.geometry); const ms = Array.isArray(o.material) ? o.material : [o.material]; for (const m of ms) if (m) { own.add(m); if (m.map && m.map.isCanvasTexture) own.add(m.map); } if (o.isInstancedMesh) o.dispose(); }); own.forEach(x => x.dispose()); this.sun?.shadow.dispose?.(); this.envRT?.dispose(); this.scene.clear(); this.gone = true;
+    const own = new Set(); this.scene.traverse(o => { if (o.isSkinnedMesh) { o.skeleton?.dispose?.(); return; } if (o.geometry) own.add(o.geometry); const ms = Array.isArray(o.material) ? o.material : [o.material]; for (const m of ms) if (m) { own.add(m); if (m.map && m.map.isCanvasTexture) own.add(m.map); } if (o.isInstancedMesh) o.dispose(); }); own.forEach(x => x.dispose()); this.mir?.rt?.dispose(); this.sun?.shadow.dispose?.(); this.envRT?.dispose(); this.scene.clear(); this.gone = true;
   }
   // ---------------------------------------------------------------- флора
   /** Деревья: ближние (с коллайдерами) и дальние (упрощённые). */
@@ -140,7 +155,7 @@ export class Hall {
     its.forEach((it, v) => {
       const L = sp.filter((_, i) => i % its.length === v); if (!L.length) return; const k = norm ? 1 / it.r : 1;
       const ms = L.map(([x, z, s0, yw, y0]) => { const s = s0 || (size ? lerp(...size, Math.pow(this.r(), 1.8)) : lerp(...scale, this.r())), y = y0 ?? this.h(x, z), S = s * k; if (solid && Math.hypot(x, z) < this.R + 2) this.circle(x, z, it.r * S * solid * Math.max(flat[0], flat[2]), y + it.h * S * flat[1] * (1 - sink)); if (poi && Math.hypot(x, z) < this.R) this.mark(poi, x, y, z, Math.max(.25, it.r * S), Math.max(.3, it.h * S), { plant: 1 }); return M(x, y - sink * it.h * S * flat[1], z, (this.r() - .5) * tilt, yw ?? this.r() * TAU, (this.r() - .5) * tilt, S * flat[0], S * flat[1], S * flat[2]); });
-      for (const p of it.parts) this.lodSet(p.far ? [p.geo, p.far] : [p.geo], mt(p.mat), ms, { dist: dist * Math.max(1, it.r * k), max, shadow: shadow && p.shadow });
+      if (norm) for (const p of it.parts) this.solids.push({ geo: p.geo, ms }); for (const p of it.parts) this.lodSet(p.far ? [p.geo, p.far] : [p.geo], mt(p.mat), ms, { dist: dist * Math.max(1, it.r * k), max, shadow: shadow && p.shadow });
     }); return its;
   }
   async rocks(texName, o = {}) {
@@ -149,7 +164,7 @@ export class Hall {
   }
   async rocks0(texName, { n = 14, r0 = 6, r1 = this.R + 14, size = [.4, 1.6], variants = 3, pad = .8, min = 1.2, test, at, opt = {}, color, solid = .8, sink = .2, caus, rough = 1, tilt = .25, shadow = true, env } = {}) {
     const t = await this.tex(texName), m = surfMat(t, { color, caus, rough, id: 'rock', env }); const sp = at || this.spots(n, { r0, r1, pad, min, test });
-    for (let v = 0; v < variants; v++) { const l = sp.filter((_, i) => i % variants === v); if (!l.length) continue; this.add(instanced(rockGeo(11 + v * 5 + (opt.seed || 0), { ...opt }), m, l.map(([x, z, s0, y]) => { const s = s0 || lerp(...size, Math.pow(this.r(), 1.8)); if (solid && Math.hypot(x, z) < this.R + 2) this.circle(x, z, s * solid * Math.max(opt.sx || 1, opt.sz || 1) * .9, (y ?? this.h(x, z)) + s * (opt.sy ?? .7)); return M(x, (y ?? this.h(x, z)) - sink * s, z, (this.r() - .5) * tilt, this.r() * TAU, (this.r() - .5) * tilt, s); }), { shadow })); }
+    for (let v = 0; v < variants; v++) { const l = sp.filter((_, i) => i % variants === v); if (!l.length) continue; const G = rockGeo(11 + v * 5 + (opt.seed || 0), { ...opt }), ms = l.map(([x, z, s0, y]) => { const s = s0 || lerp(...size, Math.pow(this.r(), 1.8)); if (solid && Math.hypot(x, z) < this.R + 2) this.circle(x, z, s * solid * Math.max(opt.sx || 1, opt.sz || 1) * .9, (y ?? this.h(x, z)) + s * (opt.sy ?? .7)); return M(x, (y ?? this.h(x, z)) - sink * s, z, (this.r() - .5) * tilt, this.r() * TAU, (this.r() - .5) * tilt, s); }); this.solids.push({ geo: G, ms }); this.add(instanced(G, m, ms, { shadow })); }
   }
   /** Инстансы с двумя уровнями детализации. Списки пересобираются, когда посетитель отходит или поворачивается: то, что у него за спиной, рисуется только в тень. */
   lodSet(geos, mat, mats, { dist = 13, max = 1e9, shadow = true, receive = true } = {}) {
@@ -162,7 +177,7 @@ export class Hall {
       im.forEach((o, k) => { o.vis = n[k]; if (shadow) for (const q of hid[k]) put(k, q); o.all = o.count = n[k]; o.visible = n[k] > 0; o.instanceMatrix.needsUpdate = true; if (o.instanceColor) o.instanceColor.needsUpdate = true; }); }; this.on(f); return im;
   }
   /** Инстансы готовой геометрии по точкам. */
-  scatter(geo, mat, sp, { scale = [.8, 1.2], sink = .02, tilt = 0, solid = 0, shadow = true, poi, ph = 1, y, dist, max } = {}) { const l = sp.map(([x, z, s0]) => { const s = s0 || lerp(...scale, this.r()), yy = y ?? this.h(x, z); if (solid) this.circle(x, z, solid * s); if (poi) this.mark(poi, x, yy, z, Math.max(.25, solid * s), ph * s, { plant: 1 }); return M(x, yy - sink * s, z, (this.r() - .5) * tilt, this.r() * TAU, (this.r() - .5) * tilt, s); }); if (!l.length) return null; if (Array.isArray(geo)) return this.lodSet(geo, mat, l, { dist, max, shadow }); return this.add(instanced(geo, mat, l, { shadow })); }
+  scatter(geo, mat, sp, { scale = [.8, 1.2], sink = .02, tilt = 0, solid = 0, shadow = true, poi, ph = 1, y, dist, max } = {}) { const l = sp.map(([x, z, s0]) => { const s = s0 || lerp(...scale, this.r()), yy = y ?? this.h(x, z); if (solid) this.circle(x, z, solid * s); if (poi) this.mark(poi, x, yy, z, Math.max(.25, solid * s), ph * s, { plant: 1 }); return M(x, yy - sink * s, z, (this.r() - .5) * tilt, this.r() * TAU, (this.r() - .5) * tilt, s); }); if (!l.length) return null; if (solid) this.solids.push({ geo: Array.isArray(geo) ? geo[0] : geo, ms: l }); if (Array.isArray(geo)) return this.lodSet(geo, mat, l, { dist, max, shadow }); return this.add(instanced(geo, mat, l, { shadow })); }
   // ---------------------------------------------------------------- фауна
   async animal(name, o = {}) {
     const T = await this.tplt(name); const a = new Animal(T, { seed: this.r() * 100, ...o }); const [x, z] = o.at || [0, 0]; if (a.mode === 'path') { a.obj.position.set(0, -50, 0); } else a.place(x, o.y ?? this.h(x, z), z, o.yaw ?? this.r() * TAU);

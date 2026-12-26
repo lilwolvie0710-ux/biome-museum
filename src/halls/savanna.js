@@ -32,11 +32,11 @@ export default {
       h.herd('zebra', { n: 6, at: [4, 6], r: 9, graze: .6 }), h.herd('wildebeest', { n: 5, at: [-9, 2], r: 8, graze: .65 }),
       h.herd('elephant', { n: 3, at: [16, -17], r: 7, graze: .5, young: 1, scale: [.95, 1.05], voice: 1 }),
       h.animal('giraffe', { at: [-4, -17], mode: 'roam', r: 8 }), h.animal('giraffe', { at: [1, -20], mode: 'roam', r: 8, scale: .88 }),
-      h.animal('lion', { at: [-17, -14.6], yaw: .8, lie: 1, rest: 1, y: 2.9 + height(-17, -14.6) - 1.9, voice: 1 }), h.animal('lioness', { at: [-12, -9], mode: 'roam', r: 4, rest: .5 }), h.animal('lioness', { at: [-20, -8.5], lie: 1, rest: .9 }),
+      h.animal('lion', { at: [-17, -14.6], yaw: .8, lie: 1, rest: 1, on: 1, voice: 1 }), h.animal('lioness', { at: [-12, -9], mode: 'roam', r: 4, rest: .5 }), h.animal('lioness', { at: [-20, -8.5], lie: 1, rest: .9 }),
       h.animal('cheetah', { at: [-24, -20], sits: .6, sit: 1 }), h.animal('rhino', { at: [25, 18], mode: 'roam', r: 6, graze: .6 }),
       h.animal('hippo', { at: [13, -4], y: -1.05, yaw: 2.2 }), h.animal('hippo', { at: [16.4, -7], y: -1.18, yaw: -.6, scale: .92 }), h.animal('crocodile', { at: [6.9, -11.2], yaw: -.5, look: .4 }),
       h.herd('ostrich', { n: 3, at: [-22, 22], r: 7, graze: .4 }), h.herd('meerkat', { n: 5, at: [7, 26], r: 1.7, mode: 'idle', scale: [1.05, 1.25] }),
-      h.animal('vulture', { at: [-15.6, -17.4], y: height(-15.6, -17.4) + 1.1 }), h.animal('vulture', { at: [-21.5, 23.5] }),
+      h.animal('vulture', { at: [-15.6, -17.4], on: 1 }), h.animal('vulture', { at: [-21.5, 23.5] }),
       h.herd('flamingo', { n: 7, at: [13, -.6], r: 2.2, mode: 'idle', graze: .7 }),
       (async () => { const t = await h.tex('dirt'); const m = surfMat(t, { color: '#ffd0a0' }); for (const [x, z, s] of [[-31, -8, 1.0], [22, 27, 1.2], [6, -33, .8]]) { h.scatter(spireGeo(x + 40, { h: 2.8, r: .62, seg: 16, rows: 20, pow: .75, rough: .75, tip: .10, base: 1.7 }), m, [[x, z, s]], { solid: .8, poi: 'geo_termite', ph: 2.6 }); } })(),
     ]);

@@ -24,6 +24,7 @@ export class Animal {
     this.mode = o.mode || 'idle'; this.state = 'idle'; this.timer = this.rnd() * 5; this.tg = { gz: 0, lie: o.lie ? 1 : 0, sit: o.sit ? 1 : 0 };
     this.lie = this.tg.lie; this.sit = this.tg.sit; this.lookOn = 0; this.lookT = 0; this.home = V3(); this.target = V3(); this.vmax = o.speed || this.hip * 1.1; this.top = tpl.meta.hi[1] * this.scale; this.rad = Math.max(.25, Math.min(tpl.meta.s[0], tpl.meta.s[2]) * .5 * this.scale);
     this.calib();
+    const F = tpl.fur, B = this.mesh; if (F && B?.isSkinnedMesh) { const f = this.fur = new THREE.SkinnedMesh(F.geo, F.mat); f.position.copy(B.position); f.quaternion.copy(B.quaternion); f.scale.copy(B.scale); f.bind(B.skeleton, B.bindMatrix); f.receiveShadow = true; f.frustumCulled = false; f.visible = false; f.onBeforeRender = () => { F.geo.instanceCount = this.furN; }; B.parent.add(f); }
   }
   /** Численно подбираем наклон шеи до земли и посадку в позах «лёжа/сидя». */
   calib() {
@@ -62,6 +63,7 @@ export class Animal {
     this.t += dt; this.fr = (this.fr || 0) + 1;
     const dx = P.x - this.pos.x, dz = P.z - this.pos.z, d = Math.hypot(dx, dz); this.dist = d;
     if (this.mesh && this.fr % 9 === 1) { const e = d / (this.size * this.scale) / (hall?.q.lod || 1), k = e < 2.8 ? 0 : e < 8.5 ? 1 : 2, L = this.tpl.lod; if (L && this.lv !== k) { this.lv = k; this.mesh.geometry = L[k]; if (this.eyes) this.eyes.visible = k < 2; } }
+    if (this.fur) { const far = 2.8 + this.size * this.scale * 2.6, k = clamp((far - d) / (far * .32), 0, 1); this.furN = Math.round(this.tpl.fur.N * k); this.fur.visible = this.furN > 0 && !this.furOff && this.lv !== 1 && this.lv !== 2 && this.mesh.visible; if (this.fur.visible && !this.fur.material.envMap) this.fur.material.envMap = this.mesh.material.envMap; }
     if (d > 55 && this.fr % 3) return; if (d > 55) dt *= 3;
     const o = this.o;
     this.near = damp(this.near, d < 5 + this.size * this.scale * .8 ? 1 : 0, 2, dt);

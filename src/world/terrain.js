@@ -48,11 +48,11 @@ export function makeWater({ R = 60, seg = 90, y = 0, height, normalTex, shallow 
   for (let j = 0; j < seg; j++) for (let i = 0; i < seg; i++) { const a = j * n + i, b = a + 1, c = a + n, d = c + 1; if (Math.max(dep[a], dep[b], dep[c], dep[d]) < -.25) continue; idx.push(a, c, b, b, c, d); }
   const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(pos, 3)); G.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(n * n * 3).map((_, i) => i % 3 === 1 ? 1 : 0), 3)); G.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(n * n * 2), 2)); G.setAttribute('aD', new THREE.BufferAttribute(dep, 1)); G.setIndex(idx);
   const m = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: rough, metalness: 0, transparent: true, depthWrite: false }); m.envMapIntensity = env;
-  const C = c => { const k = new THREE.Color(c); return new THREE.Vector3(k.r, k.g, k.b); };
+  const C = c => { const k = new THREE.Color(c); return new THREE.Vector3(k.r, k.g, k.b); }, mir = { uRef: { value: null }, uRM: { value: new THREE.Matrix4() }, uRo: { value: 0 } };
   patch(m, {
-    id: 'water', uni: { tWN: { value: normalTex }, wSh: { value: C(shallow) }, wDp: { value: C(deep) }, wP: { value: new THREE.Vector4(clarity, foam, wave, speed) }, wO: { value: new THREE.Vector2(opacity, scale) }, wW: { value: new THREE.Vector4(...C(weedC).toArray(), weed) } },
+    id: 'water', uni: { tWN: { value: normalTex }, wSh: { value: C(shallow) }, wDp: { value: C(deep) }, wP: { value: new THREE.Vector4(clarity, foam, wave, speed) }, wO: { value: new THREE.Vector2(opacity, scale) }, wW: { value: new THREE.Vector4(...C(weedC).toArray(), weed) }, ...mir },
     vPars: 'attribute float aD; varying float vD;', vBody: 'vD = aD;',
-    fPars: `varying float vD; uniform sampler2D tWN; uniform vec3 wSh, wDp; uniform vec4 wP; uniform vec2 wO; uniform vec4 wW; uniform sampler2D uNoise; float gFoam, gWeed;
+    fPars: `varying float vD; uniform sampler2D tWN; uniform vec3 wSh, wDp; uniform vec4 wP; uniform vec2 wO; uniform vec4 wW; uniform sampler2D uNoise, uRef; uniform mat4 uRM; uniform float uRo; float gFoam, gWeed;
       vec2 wn2(vec2 p){ float t = uTime * wP.w; return (texture2D(tWN, p * .11 + t * vec2(.018, .011)).xy + texture2D(tWN, p * .23 - t * vec2(.021, -.016)).xy + texture2D(tWN, p * .043 + t * vec2(-.006, .009)).xy * 1.2) - 1.6; }`,
     fColor: `{ vec2 rp = wn2(vWPos.xz * wO.y); float d = max(vD, 0.); float k = 1. - exp(-d * wP.x); vec3 V = normalize(cameraPosition - vWPos); float fr = pow(1. - max(V.y, 0.), 4.);
       float fm = smoothstep(.22, .0, vD + rp.x * .10 + sin(uTime * .9 + vWPos.x * .7 + vWPos.z * .5) * .035) * wP.y * smoothstep(.35, .75, texture2D(tWN, vWPos.xz * .6 + uTime * .02).x + .35); gFoam = fm;
@@ -60,7 +60,13 @@ export function makeWater({ R = 60, seg = 90, y = 0, height, normalTex, shallow 
       gWeed = 0.; if (wW.w > 0.) { vec2 q = vWPos.xz + rp * .10; float a = texture2D(uNoise, q * .021).r * .62 + texture2D(uNoise, q * .11 + .3).g * .38, e = texture2D(uNoise, q * .9).r, f = texture2D(uNoise, q * 3.1).g; gWeed = smoothstep(1. - wW.w, 1. - wW.w + .035, a + (e - .5) * .16 + (f - .5) * .10); diffuseColor.rgb = mix(diffuseColor.rgb, wW.rgb * (.45 + .9 * f) * mix(vec3(1.), vec3(1.3, 1.1, .5), smoothstep(.45, .7, e)), gWeed); diffuseColor.a = max(diffuseColor.a, gWeed * smoothstep(-.02, .02, vD)); } }`,
     fRough: 'roughnessFactor = mix(mix(roughnessFactor, .8, gFoam), .92, gWeed);',
     fNormal: `{ vec2 r2 = wn2(vWPos.xz * wO.y) * .55 * wP.z * (1. - gWeed * .8); float ds = 1. / (1. + length(vWPos - cameraPosition) * .035); vec3 wn = normalize(vec3(r2.x * ds, 1., r2.y * ds)); if (!gl_FrontFacing) wn = -wn; normal = normalize((viewMatrix * vec4(wn, 0.)).xyz); }`,
+    // зеркальный кадр вместо карты окружения: берега, деревья и звери отражаются в воде и дрожат на ряби
+    fEnd: `if (uRo > 0.) { vec3 wn = inverseTransformDirection(normal, viewMatrix), V = cameraPosition - vWPos; float ds = length(V); vec4 q = uRM * vec4(vWPos + vec3(wn.x, 0., wn.z) * (.5 + ds * .09), 1.); vec3 rf = min(texture2D(uRef, clamp(q.xy / max(q.w, .05), .002, .998)).rgb, vec3(12.));
+      float F = (.03 + .90 * pow(1. - saturate(dot(V / ds, normalize(mix(vec3(0., 1., 0.), wn, .6)))), 4.2)) * smoothstep(-.02, .05, vD) * (1. - gFoam * .85) * (1. - gWeed) * uRo, a = diffuseColor.a, a2 = 1. - (1. - a) * (1. - F);
+      outgoingLight = ((outgoingLight - reflectedLight.indirectSpecular * (1. - gWeed)) * a * (1. - F) + rf * F) / max(a2, .01); diffuseColor.a = a2; }`,
   });
-  const mesh = new THREE.Mesh(G, m); mesh.receiveShadow = true; mesh.renderOrder = 3; mesh.name = 'water'; mesh.userData.y = y; m.side = THREE.DoubleSide;
+  const mesh = new THREE.Mesh(G, m); mesh.receiveShadow = true; mesh.renderOrder = 3; mesh.name = 'water'; mesh.userData.y = y; m.side = THREE.DoubleSide; mesh.userData.mir = mir;
+  // где вода действительно есть: шары для проверки, видна ли она в кадре
+  const K = 8, st = Math.max(1, Math.floor(seg / K)), wet = mesh.userData.wet = []; for (let j = 0; j < seg; j += st) for (let i = 0; i < seg; i += st) { let any = false; for (let b = j; b < Math.min(n, j + st + 1) && !any; b++) for (let a = i; a < Math.min(n, i + st + 1); a++) if (dep[b * n + a] > 0) { any = true; break; } if (any) wet.push(new THREE.Sphere(new THREE.Vector3(cx + ((i + st / 2) / seg * 2 - 1) * R, y, cz + ((j + st / 2) / seg * 2 - 1) * R), st / seg * R * 1.45)); }
   return mesh;
 }

@@ -7,6 +7,10 @@ SC.lights_fragment_maps = SC.lights_fragment_maps.replace('irradiance += getIBLI
 SC.lights_fragment_begin = SC.lights_fragment_begin.replace('vec3 radiance = getIndirectLightRadiance( reflect( - geometryViewDir, radianceNormal ), radianceNormal, material.roughness );', 'vec3 radiance = vec3( 0.0 );');
 SC.normal_fragment_maps = SC.normal_fragment_maps.replace('mapN.xy *= normalScale;', 'mapN.z = sqrt(max(1. - dot(mapN.xy, mapN.xy), .02)); mapN.xy *= normalScale;');
 
+/** Сколько проб на пиксель у мягкой тени: больше — ровнее край. Действует на материалы, собранные после вызова. */
+const SH0 = SC.shadowmap_pars_fragment; let shN = 5;
+export function shadowSamples(n) { shN = n; SC.shadowmap_pars_fragment = n === 5 ? SH0 : SH0.replace(/shadow = \(\s*texture\([\s\S]*?\) \* 0\.2;/, `shadow = 0.; for (int i = 0; i < ${n}; i++) shadow += texture(shadowMap, vec3(shadowCoord.xy + vogelDiskSample(i, ${n}, phi) * radius, shadowCoord.z)); shadow /= ${n}.;`); }
+
 /** Общие юниформы всех материалов: ветер, солнце, туман, каустика. Меняются при смене зала. */
 export const U = {
   uTime: { value: 0 },
@@ -63,6 +67,7 @@ export function patch(m, o = {}) {
 varying vec3 vWPos; uniform float uTime; uniform vec4 uWind; uniform vec3 uPlayer;
 ${o.wind === 'tree' ? 'attribute vec2 aWind;' : ''}${o.wind === 'grass' || o.wind === 'water' ? 'attribute float aSway;' : ''}
 ${o.vPars || ''}`);
+    if (o.vPre) v = v.replace('#include <begin_vertex>', `#include <begin_vertex>\n${o.vPre}`);
     v = v.replace('#include <project_vertex>', `
 vec4 wp4 = vec4(transformed, 1.);
 #ifdef USE_BATCHING
@@ -129,7 +134,7 @@ ${o.fPars || ''}`);
     s.vertexShader = v; s.fragmentShader = f;
   };
   const key = [o.wind, o.foliage, o.cut, o.fuzz, o.caus, o.noFog, o.id, m.type].join('|');
-  m.customProgramCacheKey = () => key;
+  m.customProgramCacheKey = () => key + shN;
   m.fog = false;
   return m;
 }

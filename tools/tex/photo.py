@@ -30,7 +30,7 @@ T = dict(
     limestone=('rock_2', (.741, .687, .577), dict(k=.7, s=.7, lf=.7, n=1.0, r=.72)),
     sand=('aerial_beach_01', (.839, .68, .448), dict(k=1.2, s=.5, lf=.6, n=1.6, r=.92)),
     sand_sea=('coast_sand_01', (.84, .785, .641), dict(k=.7, s=.8, lf=.7, n=1.3, r=.9)),
-    snow=('snow_02', (.913, .941, .966), dict(k=.35, s=.2, lf=.6, n=.9, r=.72)),
+    snow=('snow_02', (.913, .941, .966), dict(k=.35, s=.2, lf=.6, n=.9, r=.72, fl=.90, nc=1.6)),
     leaves=('leaves_forest_ground', (.46, .33, .17), dict(k=1.0, s=.9, lf=.6, n=1.0, r=.82)),
     jungle=('forest_leaves_03', (.302, .281, .15), dict(k=1.1, s=1.2, lf=.5, n=1.0, r=.8)),
     moss=('rocky_terrain_02', (.36, .425, .2), dict(k=.9, s=1.0, lf=.6, n=1.1, r=.93)),
@@ -46,12 +46,16 @@ def make(name, out):
     n = im(np_)[..., :2] * 2 - 1; r = im(d / 'rough.jpg', 'L') if (d / 'rough.jpg').exists() else np.full((N, N), .85, np.float32)
     if o.get('rot'): c, r = np.rot90(c), np.rot90(r); n = np.rot90(n); n = np.stack([-n[..., 1], n[..., 0]], -1)
     m = c.mean((0, 1)); low = np.stack([gaussian_filter(c[..., i], N * .09, mode='wrap') for i in range(3)], -1); c = c / (low ** o['lf'] * m ** (1 - o['lf']))
-    L = np.maximum(c @ np.array([.3, .59, .11], np.float32), 1e-3)[..., None]; c = L ** o['k'] * np.maximum(c / L, 1e-3) ** o['s']
+    L = np.maximum(c @ np.array([.3, .59, .11], np.float32), 1e-3)[..., None]
+    if 'fl' in o: L = np.maximum(L, o['fl']); c = np.repeat(L, 3, -1)     # чистый снег: без тёмных следов и веточек
+    c = L ** o['k'] * np.maximum(c / L, 1e-3) ** o['s']
     if mean == 'own': f = lin(np.asarray(Image.open(ROOT / 'raw/tex_own' / f'{name}_a.webp').convert('RGB').resize((N, N)), np.float32) / 255); t = np.stack([gaussian_filter(f[..., i], N / 73, mode='wrap') for i in range(3)], -1); want = f.mean((0, 1))
     else: want = lin(np.array(mean, np.float32)); t = want
     c = c * t
     for _ in range(3): c = np.clip(c * (want / c.mean((0, 1))), 0, 1)     # после обрезки тон держим точно
-    n = n * o['n']; l = np.sqrt((n ** 2).sum(-1)); n = n / np.maximum(1, l / .95)[..., None]; r = np.clip((r - r.mean()) * .9 + o['r'], .05, 1)
+    n = n * o['n']
+    if 'nc' in o: n = n / (1 + np.sqrt((n ** 2).sum(-1, keepdims=True)) * o['nc'])     # пологий рельеф вместо рваных следов
+    l = np.sqrt((n ** 2).sum(-1)); n = n / np.maximum(1, l / .95)[..., None]; r = np.clip((r - r.mean()) * .9 + o['r'], .05, 1)
     q = HEAVY.get(name, 76); out.mkdir(parents=True, exist_ok=True)
     Image.fromarray((np.clip(srgb(c), 0, 1) * 255 + .5).astype(np.uint8)).save(out / f'{name}_a.webp', quality=q, method=5)
     Image.fromarray((np.clip(np.dstack([n * .5 + .5, r]), 0, 1) * 255 + .5).astype(np.uint8)).save(out / f'{name}_n.webp', quality=max(62, q - 4), method=5)

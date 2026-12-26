@@ -1,12 +1,13 @@
 import * as THREE from 'three';
 import { clamp } from './util.js';
+import { shadowSamples } from './mat.js';
 
 export const QUALITY = {
   low: { name: 'Низкое', dpr: 1, post: false, msaa: 0, shadow: 1024, shadowEvery: 3, grass: .35, detail: .5, reflect: false, aniso: 2, keep: 1, lod: .75 },
   mid: { name: 'Среднее', dpr: 1.25, post: true, msaa: 2, shadow: 1536, shadowEvery: 2, grass: .65, detail: .8, reflect: false, aniso: 4, keep: 2, lod: 1 },
-  high: { name: 'Высокое', dpr: 1.75, post: true, msaa: 4, shadow: 2048, shadowEvery: 1, grass: 1, detail: 1, reflect: true, aniso: 8, keep: 3, lod: 1.4, ao: 2, dof: true },
+  high: { name: 'Высокое', dpr: 1.75, post: true, msaa: 4, shadow: 2048, shadowEvery: 1, grass: 1, detail: 1, reflect: true, aniso: 8, keep: 3, lod: 1.4, ao: 2, dof: true, shN: 9 },
   // для мощных видеокарт: сглаживание сверхвыборкой, тени 4096, фактуры 2K, густая трава и шерсть, отражения в воде
-  ultra: { name: 'Ультра', dpr: 2, ss: 1.5, post: true, msaa: 4, shadow: 4096, shadowEvery: 1, grass: 1.9, detail: 1.25, reflect: true, aniso: 16, keep: 4, lod: 2.4, ao: 3, dof: true, hd: true, mirror: true },
+  ultra: { name: 'Ультра', dpr: 2, ss: 1.5, post: true, msaa: 4, shadow: 4096, shadowEvery: 1, grass: 1.9, detail: 1.25, reflect: true, aniso: 16, keep: 4, lod: 2.4, ao: 3, dof: true, hd: true, mirror: true, fur: 18, shN: 16 },
 };
 
 /** Линейная глубина и точка в системе камеры — общие для затенения и размытия. */
@@ -16,6 +17,7 @@ const DEPTH = /* glsl */`uniform sampler2D tD; uniform vec4 uP;
   float ign(vec2 p){ return fract(52.9829189 * fract(dot(p, vec2(.06711056, .00583715)))); }`;
 const FS = /* glsl */`varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`;
 
+const _t = new THREE.Vector3(), _n = new THREE.Vector3(), _pl = new THREE.Plane(), _c = new THREE.Vector4();
 export class Gfx {
   constructor(canvas) {
     this.canvas = canvas;
@@ -86,7 +88,7 @@ export class Gfx {
     this.ft = 16; this.low = 0;
   }
   setQuality(k) {
-    this.qk = k; this.q = QUALITY[k];
+    this.qk = k; this.q = QUALITY[k]; shadowSamples(this.q.shN || 5);
     this.scale = this.top = 1; this.low = 0; this.ft = 16; this.resize(true);
   }
   resize(force) {
@@ -109,6 +111,15 @@ export class Gfx {
     this.onResize?.(w, h);
   }
   pass(mat, target) { this.quad.material = mat; this.r.setRenderTarget(target); this.r.render(this.qs, this.qc); }
+  /** Зеркальный кадр относительно плоскости y. o: { rt, vc, uRef, uRM }; возвращает false, если камера ниже плоскости. */
+  mirror(o, scene, cam, y, hide, { mip = true, sink = 0 } = {}) {
+    cam.updateMatrixWorld(); const e = cam.matrixWorld.elements; if (e[13] - y < .05) return false;
+    const r = this.r, w = Math.max(2, r.domElement.width >> 1), h = Math.max(2, r.domElement.height >> 1); if (!o.rt || o.rt.width !== w || o.rt.height !== h) { o.rt?.dispose(); o.rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, generateMipmaps: mip, minFilter: mip ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter, samples: mip ? 4 : 2 }); o.uRef.value = o.rt.texture; }
+    const v = o.vc ||= new THREE.PerspectiveCamera(); v.position.set(e[12], 2 * y - e[13], e[14]); v.up.set(e[4], -e[5], e[6]); _t.set(e[12] - e[8], 2 * y - (e[13] - e[9]), e[14] - e[10]); v.lookAt(_t); v.near = cam.near; v.far = cam.far; v.projectionMatrix.copy(cam.projectionMatrix); v.updateMatrixWorld(); v.matrixWorldInverse.copy(v.matrixWorld).invert(); o.uRM.value.set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1).multiply(v.projectionMatrix).multiply(v.matrixWorldInverse);
+    // всё, что ниже плоскости, отсекаем наклонной ближней плоскостью
+    _pl.set(_n.set(0, 1, 0), sink - y).applyMatrix4(v.matrixWorldInverse); _c.set(_pl.normal.x, _pl.normal.y, _pl.normal.z, _pl.constant); const P = v.projectionMatrix.elements, qx = (Math.sign(_c.x) + P[8]) / P[0], qy = (Math.sign(_c.y) + P[9]) / P[5], qw = (1 + P[10]) / P[14]; _c.multiplyScalar(2 / (_c.x * qx + _c.y * qy - _c.z + _c.w * qw)); P[2] = _c.x; P[6] = _c.y; P[10] = _c.z + 1; P[14] = _c.w; v.projectionMatrixInverse.copy(v.projectionMatrix).invert();
+    const vis = hide.map(f => f.visible); for (const f of hide) f.visible = false; const t = r.getRenderTarget(); r.setRenderTarget(o.rt); r.render(scene, v); r.setRenderTarget(t); hide.forEach((f, i) => { f.visible = vis[i]; }); return true;
+  }
   /** Кадр: сцена -> HDR -> блум и лучи -> тонмаппинг. */
   render(scene, camera, dt, t, sunDir) {
     const r = this.r, L = this.look, q = this.q; this.frame++;

@@ -166,16 +166,11 @@ export class Museum extends Hall {
   cine(cam, t) { const a = .55 + t * .022, r = 10.4 + sin(t * .05) * .7; cam.position.set(sin(a) * r, 2.1 + sin(t * .07) * .5, cos(a) * r); cam.lookAt(sin(a + 1.35) * 1.6, 5.7 + sin(t * .06) * .5, cos(a + 1.35) * 1.6); cam.updateMatrixWorld(); }
   welcome(g) { if (!Object.keys(g.save.visited).length) setTimeout(() => g.ui.toast('Добро пожаловать!', 'Двери в залы — в четырёх крыльях. Подскажет сова Софья у стойки.', { icon: 'map' }), 900); }
   pre(gfx, cam) {
-    if (!gfx.q.reflect || this.noRef) { this.uRo.value = 0; return; } cam.updateMatrixWorld(); const e = cam.matrixWorld.elements; if (e[13] < .05) { this.uRo.value = 0; return; }
-    const w = max(2, gfx.r.domElement.width >> 1), h = max(2, gfx.r.domElement.height >> 1); if (!this.rt || this.rt.width !== w || this.rt.height !== h) { this.rt?.dispose(); this.rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, samples: 4 }); this.uRef.value = this.rt.texture; }
-    const v = this.vc; v.position.set(e[12], -e[13], e[14]); v.up.set(e[4], -e[5], e[6]); _t.set(e[12] - e[8], -(e[13] - e[9]), e[14] - e[10]); v.lookAt(_t); v.near = cam.near; v.far = cam.far; v.projectionMatrix.copy(cam.projectionMatrix); v.updateMatrixWorld(); v.matrixWorldInverse.copy(v.matrixWorld).invert(); this.uRM.value.set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1).multiply(v.projectionMatrix).multiply(v.matrixWorldInverse);
-    // отсечение по плоскости пола
-    _pl.set(_n.set(0, 1, 0), 0).applyMatrix4(v.matrixWorldInverse); _c.set(_pl.normal.x, _pl.normal.y, _pl.normal.z, _pl.constant); const P = v.projectionMatrix.elements, qx = (Math.sign(_c.x) + P[8]) / P[0], qy = (Math.sign(_c.y) + P[9]) / P[5], qw = (1 + P[10]) / P[14]; _c.multiplyScalar(2 / (_c.x * qx + _c.y * qy - _c.z + _c.w * qw)); P[2] = _c.x; P[6] = _c.y; P[10] = _c.z + 1; P[14] = _c.w; v.projectionMatrixInverse.copy(v.projectionMatrix).invert();
-    for (const f of this.floors) f.visible = false; const r = gfx.r, o = r.getRenderTarget(); r.setRenderTarget(this.rt); r.render(this.scene, v); r.setRenderTarget(o); for (const f of this.floors) f.visible = true; this.uRo.value = 1;
+    this.uRo.value = gfx.q.reflect && !this.noRef && gfx.mirror(this, this.scene, cam, 0, this.floors) ? 1 : 0;
   }
   dispose() { this.rt?.dispose(); for (const k in this.envs || {}) if (k !== 'R') this.envs[k].dispose(); super.dispose(); }
 }
-const _t = V3(), _n = V3(), _pl = new THREE.Plane(), _c = new THREE.Vector4(), FR = new THREE.SphereGeometry(.17, 16, 12);
+const FR = new THREE.SphereGeometry(.17, 16, 12);
 /** Гербы крыльев. */
 const EMB = {
   W(g) { g.lineWidth = 9; g.beginPath(); g.arc(0, 0, 62, 0, 7); g.fill(); for (let i = 0; i < 16; i++) { const a = i / 16 * TAU; g.beginPath(); g.moveTo(cos(a) * 82, sin(a) * 82); g.lineTo(cos(a) * (i % 2 ? 112 : 136), sin(a) * (i % 2 ? 112 : 136)); g.stroke(); } },

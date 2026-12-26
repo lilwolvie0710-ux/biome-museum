@@ -7,6 +7,7 @@ import INDEX from '../data/animals.json';
 import { patch, U } from './mat.js';
 import { OFFLINE } from './gfx.js';
 import HDL from '../data/hd.json';
+import FUR from '../data/fur.json';
 
 export const BASE = (import.meta.env?.BASE_URL || './') + 'assets/';
 /** Файл ресурса. В версии с диска браузер не даёт читать соседние файлы, поэтому там они лежат скриптами с base64. */
@@ -45,12 +46,13 @@ export class Assets {
   }
   /** Пара цвет + нормаль/шероховатость. */
   async tex(name) { const [a, n] = await Promise.all([this.texture(`tex/${name}_a.webp`, { srgb: true }), this.texture(`tex/${name}_n.webp`)]); return { a, n }; }
+  async bytes(p) { return new Uint8Array(OFFLINE ? await raw(p) : await (await fetch(BASE + p)).arrayBuffer()); }
   glb(p) { return OFFLINE ? raw(p).then(b => this.gl.parseAsync(b, '')) : this.gl.loadAsync(BASE + p); }
   card(name) { return this.texture(`cards/${name}.webp`, { srgb: true, repeat: false }); }
   animal(name) {
     return this.get('a:' + name, async () => {
       const g = await this.glb(`animals/${name}.glb`); await SIM.ready;
-      return prepAnimal(name, g.scene, this.gfx);
+      const T = prepAnimal(name, g.scene, this.gfx); if (this.gfx.q.fur && FUR[name]) T.fur = makeFur(T, FUR[name], await (this.furBin ||= this.bytes('fur.bin')), this.gfx.q.fur); return T;
     });
   }
   model(name) {
@@ -62,7 +64,7 @@ export class Assets {
       const v = e.v;
       if (v.isTexture) v.dispose();
       else if (v.a && v.a.isTexture) { v.a.dispose(); v.n.dispose(); }
-      else { v.lod?.slice(1).forEach(g => g.dispose()); v.items?.forEach(i => i.parts.forEach(p => { p.geo.dispose(); p.far?.dispose(); p.mat.dispose(); })); (v.scene || v).traverse?.(o => { if (o.geometry) o.geometry.dispose(); const m = o.material; if (m) { for (const x of ['map', 'normalMap']) m[x]?.dispose(); m.dispose(); } }); }
+      else { v.lod?.slice(1).forEach(g => g.dispose()); v.fur?.geo.dispose(); v.fur?.mat.dispose(); v.items?.forEach(i => i.parts.forEach(p => { p.geo.dispose(); p.far?.dispose(); p.mat.dispose(); })); (v.scene || v).traverse?.(o => { if (o.geometry) o.geometry.dispose(); const m = o.material; if (m) { for (const x of ['map', 'normalMap']) m[x]?.dispose(); m.dispose(); } }); }
       this.cache.delete(k);
     }
   }
@@ -137,6 +139,28 @@ function prepModel(name, scene, gfx) {
     it.h = it.hi.y - it.lo.y; it.r = Math.max(it.hi.x - it.lo.x, it.hi.z - it.lo.z) / 2; items.push(it);
   }
   return { name, scene, items };
+}
+/** Куда прилегает шерсть: от носа к хвосту, на ногах вниз. */
+const FLOW = n => /leg|paw|foot|arm|ank/i.test(n) ? [0, -1, -.12] : /head|jaw|ear/i.test(n) ? [0, -.10, -1] : /neck/i.test(n) ? [0, -.55, -.80] : /tail/i.test(n) ? [0, -.55, -.80] : [0, -.42, -1];
+/** Шерсть «Ультра»: тело рисуется N раз, каждый раз чуть толще, и в каждом слое остаются только прядки. */
+function makeFur(T, [off, n, L], bin, N) {
+  let b = null; T.scene.traverse(o => { if (o.userData.body) b = o; }); const g = b.geometry, P = g.attributes.position, A = g.attributes; if (P.count !== n || !b.isSkinnedMesh) { console.warn('шерсть: не совпали вершины', T.name); return null; }
+  const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9], v = [0, 0, 0]; for (let i = 0; i < n; i++) { v[0] = P.getX(i); v[1] = P.getY(i); v[2] = P.getZ(i); for (let k = 0; k < 3; k++) { if (v[k] < lo[k]) lo[k] = v[k]; if (v[k] > hi[k]) hi[k] = v[k]; } }
+  const M = T.meta.s, ax = M.indexOf(Math.max(...M)), sc = M[ax] / (hi[ax] - lo[ax]), F = new Float32Array(n * 4), fl = b.skeleton.bones.map(q => FLOW(q.name)), t = new THREE.Vector3(), nr = new THREE.Vector3();
+  for (let i = 0; i < n; i++) { const h = bin[off + n + i] / 255; t.set(0, 0, 0); for (let k = 0; k < 4; k++) { const w = A.skinWeight.getComponent(i, k), f = fl[A.skinIndex.getComponent(i, k)]; if (w) { t.x += f[0] * w; t.y += f[1] * w; t.z += f[2] * w; } } t.normalize(); t.y -= h * 1.6; nr.fromBufferAttribute(A.normal, i).normalize(); t.addScaledVector(nr, -t.dot(nr)); const l = t.length(); t.multiplyScalar(l > .05 ? Math.min(1, l * 1.6) * (1 + h * .5) / l : 0); F[i * 4] = t.x; F[i * 4 + 1] = t.y; F[i * 4 + 2] = t.z; F[i * 4 + 3] = bin[off + i] / 255; }
+  const G = new THREE.InstancedBufferGeometry(); for (const k in A) G.setAttribute(k, A[k]); G.setAttribute('aFur', new THREE.BufferAttribute(F, 4)); G.setAttribute('aSh', new THREE.InstancedBufferAttribute(Float32Array.from({ length: N }, (_, i) => (i + 1) / N), 1));
+  const ix = g.index.array, q = []; for (let i = 0; i < ix.length; i += 3) if (Math.max(F[ix[i] * 4 + 3], F[ix[i + 1] * 4 + 3], F[ix[i + 2] * 4 + 3]) > .035) q.push(ix[i], ix[i + 1], ix[i + 2]); G.setIndex(new THREE.BufferAttribute(new Uint16Array(q), 1)); G.instanceCount = N;
+  const s = b.material, m = new THREE.MeshStandardMaterial({ map: s.map, normalMap: s.normalMap, roughness: .95, metalness: 0, name: 'fur' }); m.alphaToCoverage = true; m.envMapIntensity = .35; m.normalScale.copy(s.normalScale);
+  patch(m, {
+    id: 'fur', fuzz: .55, uni: { uFur: { value: new THREE.Vector3(L / sc, sc, Math.min(.0125, Math.max(.0022, L * .16))) } },
+    vPars: 'attribute vec4 aFur; attribute float aSh; uniform vec3 uFur; varying vec3 vFp; varying vec2 vFs;',
+    vPre: 'transformed += (normal * (1. - .35 * aSh) + aFur.xyz * aSh * .95) * aFur.w * uFur.x * aSh; vFp = position * uFur.y; vFs = vec2(aSh, aFur.w);',
+    fPars: 'uniform vec3 uFur; varying vec3 vFp; varying vec2 vFs; vec3 fh3(vec3 p){ p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yxz + 33.33); return fract((p.xxy + p.yxx) * p.zyx); }',
+    fColor: `{ if (vFs.y < .03) discard; vec3 q = vFp / uFur.z; float fw = max(length(dFdx(q)), length(dFdy(q))); vec3 r = fh3(floor(q) + 101.), f = fract(q) - .5; float hl = .45 + .55 * r.x, h = vFs.x / hl;
+      float d = length(f - (r - .5) * .5) * 1.75, a = clamp((1.30 * (1. - pow(min(h, 1.), 1.5)) - d) / max(fw * 1.6, .05) + .5, 0., 1.) * step(h, 1.), av = (1. - vFs.x) * (1. - vFs.x) * .9; a = mix(a, av, smoothstep(.40, 1.0, fw)); if (a < .04) discard;
+      diffuseColor.a = a; diffuseColor.rgb *= mix(.52, 1.16, pow(vFs.x, .8)) * (.84 + .32 * r.y); }`,
+  });
+  return { geo: G, mat: m, N, L };
 }
 export const cloneAnimal = tpl => skClone(tpl.scene);
 
