@@ -90,7 +90,7 @@ def direct(T, P, N, G, lv, lr, ln, la, lc, ns, nsun, sd, sc, sr):
                 q = math.sqrt(r1); u = 1 - q; v = r2 * q; x = lv[k, 0, 0] * u + lv[k, 1, 0] * v + lv[k, 2, 0] * (1 - u - v) - ox; y = lv[k, 0, 1] * u + lv[k, 1, 1] * v + lv[k, 2, 1] * (1 - u - v) - oy; z = lv[k, 0, 2] * u + lv[k, 1, 2] * v + lv[k, 2, 2] * (1 - u - v) - oz
                 d2 = x * x + y * y + z * z; d = math.sqrt(d2) + 1e-9; x /= d; y /= d; z /= d; cp = x * nx + y * ny + z * nz
                 if cp <= 0: continue
-                cl = abs(x * ln[k, 0] + y * ln[k, 1] + z * ln[k, 2]); f = cp * cl / max(d2, .015) * la[k] * tot / w[k] / ns
+                cl = abs(x * ln[k, 0] + y * ln[k, 1] + z * ln[k, 2]); f = cp * cl / max(d2, .015 + la[k] * .07) * la[k] * tot / w[k] / ns
                 if f * lum[k] < 1e-7: continue
                 hit, tt = trace(T, ox, oy, oz, x, y, z, d - .012, True, st)
                 if hit < 0: a += f * lr[k, 0]; b += f * lr[k, 1]; c += f * lr[k, 2]
