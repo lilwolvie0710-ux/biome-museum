@@ -125,6 +125,6 @@ export class UI {
       $$('.op button', bx).forEach(b => b.onclick = () => { if (q.done) return; q.done = 1; const i = +b.dataset.o; $$('.op button', bx)[q.a].classList.add('y'); if (i === q.a) { ok++; g.audio.ui('good'); } else { b.classList.add('n'); g.audio.ui('bad'); } $('.ex', bx).textContent = q.e; const nx = el(`<button class="pb lt" style="margin-top:14px">${n + 1 < Q.length ? 'Следующий вопрос' : 'Итог'}</button>`); bx.append(nx); nx.focus({ preventScroll: true }); nx.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); nx.onclick = () => { n++; ask(); }; });
     }; ask();
   }
-  photoHud(on, a) { this.show(this.photoEl, on); if (on) $('.nf', this.photoEl).innerHTML = a ? `<b>${a}</b>${this.g.input.touch ? '' : 'клик — снять, колесо — приблизить, F — выйти'}` : (this.g.input.touch ? 'Наведите рамку на животное' : 'Наведите рамку на животное. Клик — снять, F — выйти'); }
+  photoHud(on, a) { this.show(this.photoEl, on); if (on) $('.nf', this.photoEl).innerHTML = a ? `<b>${a}</b>${this.g.input.touch ? '' : 'клик — снять, колесо — приблизить, F — выйти'}` : (this.g.input.touch ? 'Наведите рамку на животное. Два пальца — приблизить' : 'Наведите рамку на животное. Клик — снять, F — выйти'); }
   doFlash() { this.flash.style.transition = 'none'; this.flash.style.opacity = .85; requestAnimationFrame(() => requestAnimationFrame(() => { this.flash.style.transition = 'opacity .4s'; this.flash.style.opacity = 0; })); }
 }

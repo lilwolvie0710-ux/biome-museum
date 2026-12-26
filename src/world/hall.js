@@ -46,6 +46,13 @@ export class Hall {
     for (const s of this.solids) { const r = s.r ||= (s.geo.boundingSphere || s.geo.computeBoundingSphere(), s.geo.boundingSphere.center.length() + s.geo.boundingSphere.radius); for (const m of s.ms) { const e = m.elements, k = Math.max(Math.hypot(e[0], e[1], e[2]), Math.hypot(e[8], e[9], e[10])); if (Math.hypot(e[12] - x, e[14] - z) > r * k) continue; t.geometry = s.geo; t.matrixWorld.copy(m); ray.set(V3(x, 80, z), V3(0, -1, 0)); const q = []; t.raycast(ray, q); for (const i of q) y = Math.max(y, i.point.y); } }
     return y;
   }
+  /** Закрыт ли отрезок a → b землёй или камнем. */
+  blocked(a, b) {
+    const d = V3().subVectors(b, a), L = d.length(); d.multiplyScalar(1 / L); if (this.def.height) for (let i = 1; i < 14; i++) { const u = L * i / 14; if (a.y + d.y * u < this.h(a.x + d.x * u, a.z + d.z * u) - .1) return true; }
+    const ray = this.ray ||= new THREE.Raycaster(), t = this.rayM ||= new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }));
+    for (const s of this.solids) { const r = s.r ||= (s.geo.boundingSphere || s.geo.computeBoundingSphere(), s.geo.boundingSphere.center.length() + s.geo.boundingSphere.radius); for (const m of s.ms) { const e = m.elements, k = Math.max(Math.hypot(e[0], e[1], e[2]), Math.hypot(e[4], e[5], e[6]), Math.hypot(e[8], e[9], e[10])), X = e[12] - a.x, Y = e[13] - a.y, Z = e[14] - a.z, q = Math.min(L, Math.max(0, X * d.x + Y * d.y + Z * d.z)); if (Math.hypot(X - d.x * q, Y - d.y * q, Z - d.z * q) > r * k) continue; t.geometry = s.geo; t.matrixWorld.copy(m); ray.set(a, d); ray.far = L - .2; const o = []; t.raycast(ray, o); ray.far = Infinity; if (o.length) return true; } }
+    return false;
+  }
   /** Звери с пометкой on встают на камень под собой: берём несколько точек под телом. */
   settle() {
     for (const a of this.animals) { if (!a.o.on) continue; const L = a.meta.s[2] * a.scale * .30, W = a.meta.s[0] * a.scale * .22, s = Math.sin(a.yaw), c = Math.cos(a.yaw), Y = [[0, 0], [0, L], [0, -L], [W, L * .5], [-W, L * .5], [W, -L * .5], [-W, -L * .5]].map(([p, q]) => this.surface(a.pos.x + q * s + p * c, a.pos.z + q * c - p * s)).sort((p, q) => p - q), y = a.top < .9 ? this.surface(a.pos.x, a.pos.z) : Y[a.o.lie ? 4 : 3]; a.o.y = a.pos.y = a.home.y = y - Math.min(.03, a.top * .02); }
