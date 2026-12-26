@@ -46,7 +46,7 @@ export class UI {
     const k = p ? p.key : ''; if (k === this.pk) return; this.pk = k; this.dot.classList.toggle('on', !!p); $('[data-b=act]', this.tb).style.visibility = p ? 'visible' : 'hidden'; if (!p) { this.show(this.prompt, false); return; }
     $('b', this.prompt).textContent = p.n; const i = $('i', this.prompt); i.textContent = p.s || ''; i.className = p.fresh ? 'new' : ''; this.show(this.prompt, true);
   }
-  toast(n, s, { img, icon, gold } = {}) { const d = el(`<div class="${gold ? 'gold' : ''}">${img ? `<img src="${img}" alt="" onerror="this.remove()">` : icon || ''}<span><b>${n}</b><i>${s || ''}</i></span></div>`); this.toastEl.append(d); while (this.toastEl.children.length > 3) this.toastEl.firstChild.remove(); setTimeout(() => { d.style.opacity = 0; setTimeout(() => d.remove(), 450); }, 3800); }
+  toast(n, s, { img, icon, gold } = {}) { const d = el(`<div class="${gold ? 'gold' : ''}">${img ? `<img src="${img}" alt="" onerror="this.remove()">` : I[icon] || icon || ''}<span><b>${n}</b><i>${s || ''}</i></span></div>`); this.toastEl.append(d); while (this.toastEl.children.length > 3) this.toastEl.firstChild.remove(); setTimeout(() => { d.style.opacity = 0; setTimeout(() => d.remove(), 450); }, 3800); }
   // ------------------------------------------------------------- табличка
   showInfo(o) {
     const s = o.sp, S = s && STATUS[s.s]; const scale = ['LC', 'NT', 'VU', 'EN', 'CR', 'EX'];

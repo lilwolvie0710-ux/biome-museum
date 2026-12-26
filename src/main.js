@@ -23,14 +23,14 @@ class Game {
   constructor() {
     this.save = load(); this.fresh = !Object.keys(this.save.visited).length; this.canvas = document.getElementById('c');
     try { this.gfx = new Gfx(this.canvas); } catch (e) { document.getElementById('ui').innerHTML = '<p class="empty" style="inset:0;margin:auto;height:max-content">Музею нужен WebGL 2, а этот браузер его не включил. Попробуйте свежий Chrome, Firefox, Edge или Safari.</p>'; throw e; }
-    const q = Q.get('q') || this.save.set.q || detectQuality(this.gfx.r); this.gfx.setQuality(QUALITY[q] ? q : 'mid'); this.assets = new Assets(this.gfx); this.audio = new Audio(); this.input = new Input(this.canvas); if (this.input.touch) document.body.classList.add('touch');
+    const q = Q.get('q') || this.save.set.q || this.save.set.aq || detectQuality(this.gfx.r); this.gfx.setQuality(QUALITY[q] ? q : 'mid'); this.assets = new Assets(this.gfx); this.audio = new Audio(); this.input = new Input(this.canvas); if (this.input.touch) document.body.classList.add('touch');
     this.cam = new THREE.PerspectiveCamera(68, innerWidth / innerHeight, .07, 700); this.player = new Player(this.cam); this.player.eye0 = 1.66; this.gfx.onResize = (w, h) => { this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); }; this.ui = new UI(this); this.halls = new Map(); this.world = null; this.state = 'boot'; this.t = 0; this.ro = V3(); this.rd = V3(); this.tgt = null; this.applySet();
     addEventListener('resize', () => this.gfx.resize()); this.bind(); this.player.onStep = r => this.audio.step(this.surf(), r);
     document.addEventListener('visibilitychange', () => { if (this.audio.c) document.hidden ? this.audio.c.suspend() : this.audio.c.resume(); });
   }
   store() { try { localStorage.setItem(KEY, JSON.stringify(this.save)); } catch { while (this.save.photos.length > 4) { this.save.photos.pop(); try { localStorage.setItem(KEY, JSON.stringify(this.save)); return; } catch { } } } }
   applySet() { const s = this.save.set; this.audio.setVol(s.vol); this.audio.setMus(s.mus); this.input.sens = s.sens; this.player.fov = innerWidth < innerHeight ? Math.min(100, s.fov + 14) : s.fov; }
-  setQuality(k) { this.save.set.q = k; this.store(); this.gfx.setQuality(k); for (const [id, h] of this.halls) if (h !== this.world) { h.dispose(); this.halls.delete(id); } if (this.world) { const h = this.world; h.q = this.gfx.q; h.sun?.shadow.map?.dispose(); if (h.sun) { h.sun.shadow.map = null; h.sun.shadow.mapSize.set(h.q.shadow, h.q.shadow); } this.gfx.forceShadow = true; } this.ui.toast(QUALITY[k].name + ' качество', 'Новые залы откроются уже с ним', { icon: I.star }); }
+  setQuality(k, auto) { if (auto) this.save.set.aq = k; else { this.save.set.q = k; delete this.save.set.aq; } this.store(); this.gfx.setQuality(k); for (const [id, h] of this.halls) if (h !== this.world) { h.dispose(); this.halls.delete(id); } if (this.world) { const h = this.world; h.q = this.gfx.q; h.sun?.shadow.map?.dispose(); if (h.sun) { h.sun.shadow.map = null; h.sun.shadow.mapSize.set(h.q.shadow, h.q.shadow); } this.gfx.forceShadow = true; } this.ui.toast(auto ? 'Упростили графику' : QUALITY[k].name + ' качество', auto ? 'Так музей пойдёт плавнее. Вернуть можно в настройках' : 'Новые залы откроются уже с ним', { icon: I.star }); }
   surf() { const p = this.player.pos, w = this.world; if (!w) return 'grass'; if (w.wat && p.y < w.wat.y - .03 && !w.def.swimTop) return 'water'; const s = w.def.step; return typeof s === 'function' ? s(p.x, p.z) : s || 'grass'; }
   // ------------------------------------------------------------- управление
   bind() {
@@ -106,7 +106,7 @@ class Game {
     w.def.tick?.(this, w, dt, this.t);
   }
   loop(now) {
-    requestAnimationFrame(n => this.loop(n)); if (this.halt) return; const ms = Math.min(100, now - (this.last || now)); this.last = now; if (!this.world || this.state === 'trans' && !this.render2) return; if (document.hidden) return; this.step(Math.min(.05, ms / 1000)); if (this.state === 'menu' && (this.sk = !this.sk)) return; this.world.pre?.(this.gfx, this.cam); this.gfx.render(this.world.scene, this.cam, ms / 1000, this.t, this.world.sunDir); if (this.state === 'play') this.gfx.adapt(ms);
+    requestAnimationFrame(n => this.loop(n)); if (this.halt) return; const ms = Math.min(100, now - (this.last || now)); this.last = now; if (!this.world || this.state === 'trans' && !this.render2) return; if (document.hidden) return; this.step(Math.min(.05, ms / 1000)); if (this.state === 'menu' && (this.sk = !this.sk)) return; this.world.pre?.(this.gfx, this.cam); this.gfx.render(this.world.scene, this.cam, ms / 1000, this.t, this.world.sunDir); if (this.state === 'play' && this.gfx.adapt(ms) && !this.save.set.q && !Q.get('q') && this.gfx.qk !== 'low') this.setQuality(this.gfx.qk === 'high' ? 'mid' : 'low', true);
   }
   async boot() {
     await Promise.all(['400 30px "Old Standard"', 'italic 400 30px "Old Standard"', '400 20px Golos', '600 20px Golos'].map(f => document.fonts.load(f, 'Музей Museum'))).catch(() => { });

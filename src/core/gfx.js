@@ -52,7 +52,7 @@ export class Gfx {
   }
   setQuality(k) {
     this.qk = k; this.q = QUALITY[k];
-    this.scale = 1; this.resize(true);
+    this.scale = this.top = 1; this.low = 0; this.ft = 16; this.resize(true);
   }
   resize(force) {
     const w = innerWidth, h = innerHeight, d = Math.min(devicePixelRatio || 1, this.q.dpr) * this.scale;
@@ -103,9 +103,10 @@ export class Gfx {
   /** Подстройка разрешения под частоту кадров. */
   adapt(ms) {
     this.ft += (Math.min(ms, 100) - this.ft) * .04;
-    this.low = this.ft > 21 ? this.low + 1 : this.ft < 13.5 ? this.low - 1 : 0;
-    if (this.low > 90 && this.scale > .55) { this.scale = Math.max(.55, this.scale - .12); this.low = 0; this.resize(); }
-    else if (this.low < -400 && this.scale < 1) { this.scale = Math.min(1, this.scale + .08); this.low = 0; this.resize(); }
+    this.low = this.ft > 21 ? Math.max(0, this.low) + 1 : this.ft < 17.8 ? Math.min(0, this.low) - 1 : 0;
+    if (this.low > 90 && this.scale > .55) { if (this.up && this.frame - this.up < 900) this.top = Math.max(.55, this.scale - .08); this.scale = Math.max(.55, this.scale - .12); this.low = 0; this.resize(); }
+    else if (this.low < -480 && this.scale < this.top - .01) { this.scale = Math.min(this.top, this.scale + .08); this.up = this.frame; this.low = 0; this.resize(); }
+    return this.scale <= .56 && this.low > 150 && this.ft > 30; // разрешение уже урезано, а кадры всё равно не успевают
   }
 }
 
@@ -116,5 +117,6 @@ export function detectQuality(r) {
   if (/swiftshader|llvmpipe|software/i.test(n)) return 'low';
   if (touch) return /apple gpu|adreno \(tm\) (7|8)|mali-g7[1-9]|immortalis/i.test(n) ? 'mid' : 'low';
   if (/nvidia|geforce|rtx|radeon (rx|pro)|apple m/i.test(n)) return 'high';
+  if (/hd graphics|uhd graphics 6|mali|videocore/i.test(n)) return 'low';
   return 'mid';
 }
