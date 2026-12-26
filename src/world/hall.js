@@ -93,8 +93,8 @@ export class Hall {
     return this.placed;
   }
   /** Трава и цветы карточками, порезано на клетки для отсечения. */
-  async grass(cardName, { n = 1200, r1 = this.R + 5, r0 = 0, w = .9, h = .8, pad = .15, test, scale = [.7, 1.3], color, trans = .7, cards = 3, clump = 0, wind = 'grass', cell = 13, tintv = .18, at, poi, sink = .03, dens = true, caus, up = 1 } = {}) {
-    const t = await this.card(cardName), g = tuftGeo(cards, w, h, 3), m = leafMat(t, { wind, trans, color, cut: t.image.height, id: 'g', caus }); const N = at ? at.length : Math.round(n * (dens ? this.q.grass : 1)), C = new Map(); let k = 0, i = 0;
+  async grass(cardName, { n = 1200, r1 = this.R + 5, r0 = 0, w = .9, h = .8, pad = .15, test, scale = [.7, 1.3], color, trans = .7, cards = 3, clump = 0, wind = 'grass', cell = 13, tintv = .18, at, poi, sink = .03, dens = true, caus, up = 1, emissive, ei } = {}) {
+    const t = await this.card(cardName), g = tuftGeo(cards, w, h, 3), m = leafMat(t, { wind, trans, color, cut: t.image.height, id: 'g', caus, emissive, ei }); const N = at ? at.length : Math.round(n * (dens ? this.q.grass : 1)), C = new Map(); let k = 0, i = 0;
     while (i < N && k++ < N * 12) {
       let x, z; if (at) { [x, z] = at[i]; } else { const a = this.r() * TAU, q = Math.sqrt(lerp(r0 * r0, r1 * r1, this.r())); x = Math.sin(a) * q; z = Math.cos(a) * q; if (clump && noise(x * .16 + clump, z * .16 - clump) < -.02) continue; if (pad > -5 && this.pathD(x, z) < pad) continue; if (test && !test(x, z)) continue; }
       i++; const s = lerp(...scale, this.r()), y = this.h(x, z), e = .5, nx = (this.h(x - e, z) - this.h(x + e, z)), nz = (this.h(x, z - e) - this.h(x, z + e)); const mm = M(x, y - sink, z, nz * .5, this.r() * TAU, 0, s, s * (.85 + this.r() * .3) * up, s), key = Math.round(x / cell) * 100 + Math.round(z / cell); const v = 1 + (this.r() - .5) * 2 * tintv + noise(x * .12, z * .12) * .18; if (!C.has(key)) C.set(key, []); C.get(key).push({ m: mm, c: new THREE.Color(v, v, v * .96) }); void nx;

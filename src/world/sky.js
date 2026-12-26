@@ -10,12 +10,13 @@ export function makeSky(o = {}, noiseTex) {
     cl: { value: new THREE.Vector4(o.cloud ?? .5, o.cloudScale ?? 1, o.cloudSpeed ?? 1, o.cloudSharp ?? .35) }, clA: { value: c(o.cloudA || '#ffffff').multiplyScalar(o.gain ?? 1) }, clB: { value: c(o.cloudB || '#9fb2c4').multiplyScalar(o.gain ?? 1) },
     stars: { value: o.stars ?? 0 }, aur: { value: o.aurora ?? 0 }, aurA: { value: c(o.aurA || '#2fffa0') }, aurB: { value: c(o.aurB || '#b04cff') },
     m1: { value: new THREE.Vector4(...(o.moon || [0, 1, 0, 0])) }, m1c: { value: c(o.moonC || '#dfe6f0').multiplyScalar(o.moonI ?? 1) }, m2: { value: new THREE.Vector4(...(o.moon2 || [0, 1, 0, 0])) }, m2c: { value: c(o.moon2C || '#dfe6f0').multiplyScalar(o.moonI ?? 1) },
+    s2: { value: new THREE.Vector4(...(o.sun2 || [0, 1, 0, 0])) }, s2c: { value: c(o.sun2C || '#ffb070').multiplyScalar(o.sun2I ?? 6) },
     ridge: { value: new THREE.Vector4(...(o.ridge || [0, 1, 0, 0])) }, rcA: { value: c(o.ridgeC || '#7f95a8') }, rcB: { value: c(o.ridgeC2 || o.ridgeC || '#7f95a8') }, tN: { value: noiseTex }, snow: { value: o.ridgeSnow ?? 0 },
   };
   const m = shader({
     uni, side: THREE.BackSide, depthWrite: false, fog: false, toneMapped: true,
     vert: 'varying vec3 vD; void main(){ vD = normalize(position); vec4 p = projectionMatrix * mat4(mat3(modelViewMatrix)) * vec4(position, 1.); gl_Position = p.xyww; }',
-    frag: /* glsl */`varying vec3 vD; uniform vec3 top, mid, hor, bot, sunC, clA, clB, aurA, aurB, m1c, m2c, rcA, rcB, uSunDir; uniform float sunR, halo, stars, aur, uTime, snow; uniform vec4 cl, m1, m2, ridge; uniform sampler2D tN;
+    frag: /* glsl */`varying vec3 vD; uniform vec3 top, mid, hor, bot, sunC, clA, clB, aurA, aurB, m1c, m2c, s2c, rcA, rcB, uSunDir; uniform float sunR, halo, stars, aur, uTime, snow; uniform vec4 cl, m1, m2, s2, ridge; uniform sampler2D tN;
     float h31(vec3 p){ p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
     float n1(float x, float s){ return texture2D(tN, vec2(x, s)).r; }
     vec3 moon(vec3 col, vec3 d, vec4 m, vec3 mc){ float a = dot(d, normalize(m.xyz)); float r = m.w; if (r <= 0.) return col; float e = acos(clamp(a, -1., 1.)) / r; if (e < 1.) { vec3 z = normalize(m.xyz), x = normalize(cross(vec3(0., 1., 0.), z)), y = cross(z, x); vec2 p = vec2(dot(d, x), dot(d, y)) / sin(r); vec3 n = vec3(p, sqrt(max(0., 1. - dot(p, p)))); vec3 L = normalize(vec3(dot(uSunDir, x), dot(uSunDir, y), dot(uSunDir, z) + .25)); float t = texture2D(tN, p * .22 + .5).r * .6 + texture2D(tN, p * .7).g * .4; float l = smoothstep(-.1, .5, dot(n, L)); return mix(col, mc * (.45 + .75 * t) * (.06 + l), smoothstep(1., .985, e)); } return col + mc * .10 * exp(-(e - 1.) * 2.2); }
@@ -27,7 +28,7 @@ export function makeSky(o = {}, noiseTex) {
       c = moon(c, d, m1, m1c); c = moon(c, d, m2, m2c);
       float disk = smoothstep(sunR, sunR * .82, ang); 
       if (cl.x > 0. && y > .01) { vec2 p = d.xz / (y + .16) * .085 * cl.y; float t = uTime * .0011 * cl.z; float n = texture2D(tN, p + t).r * .58 + texture2D(tN, p * 2.3 - t * 1.3).r * .27 + texture2D(tN, p * 5.1 + t * .7).g * .15; float k = smoothstep(1. - cl.x, 1. - cl.x + cl.w, n); float n2 = texture2D(tN, p + t + uSunDir.xz * .012).r; float lit = clamp(.55 + (n - n2) * 4. + .3 * (1. - k), 0., 1.); vec3 cc = mix(clB, clA, lit) + sunC * .05 * pow(max(sd, 0.), 10.); float a = k * smoothstep(.01, .16, y); c = mix(c, cc, a * .92); disk *= 1. - a * .9; }
-      c += sunC * disk;
+      c += sunC * disk; if (s2.w > 0.) { float q = max(dot(d, normalize(s2.xyz)), 0.); c += s2c * (smoothstep(s2.w, s2.w * .82, acos(min(q, 1.))) + .03 * halo * pow(q, 8.) + .07 * halo * pow(q, 70.)); }
       if (ridge.x > 0.) { float az = atan(d.x, d.z) / 6.2831853; for (int i = 0; i < 2; i++) { float fi = float(i); float n = n1(az * 2. + fi * .31, .13 + fi * .3) * .6 + n1(az * 7. + fi * .2, .37) * .28 + n1(az * 23., .71 + fi * .1) * .12; float h = ridge.y + (n - .32) * ridge.x * (1. - fi * .45); float e = smoothstep(h + .0018, h - .0018, y); vec3 rc = mix(rcA, rcB, fi); if (snow > 0.) { float sn = texture2D(tN, vec2(az * 26., y * 9.)).g; rc = mix(rc, vec3(.93, .96, 1.) * (.62 + .45 * sn), snow * smoothstep(h - ridge.x * .75, h - ridge.x * .12, y + sn * .02) * step(fi, .5)); } rc = mix(rc, hor, smoothstep(.05, -.03, y) * (.55 - fi * .25)); c = mix(c, rc, e * step(-.2, y)); } }
       gl_FragColor = vec4(max(c, 0.), 1.);
       #include <tonemapping_fragment>
