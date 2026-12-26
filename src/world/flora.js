@@ -54,7 +54,7 @@ export const TREES = {
   maple: { bark: 'bark_oak', leaf: 'maple', h: [9, 12], r: .30, bare: .28, n: [9, 5], el: [.4, 1.05], len: .45, card: 1.8, k: 3, wob: .2, crown: 1.05 },
   birch: { bark: 'bark_birch', leaf: 'birch', h: [11, 15], r: .17, bare: .34, n: [13, 3], el: [.5, 1.0], len: .26, card: 1.6, k: 3, wob: .12, crown: 1.6, droop: .5 },
   acacia: { bark: 'bark_oak', leaf: 'acacia', h: [6.5, 8.5], r: .24, umbrella: 1, n: [7, 6], len: .74, card: 1.75, k: 4, wob: .4 },
-  euca: { bark: 'bark_euca', leaf: 'euca', h: [12, 17], r: .34, bare: .45, n: [7, 5], el: [.55, 1.15], len: .40, card: 1.8, k: 2, wob: .35, crown: 1, tuft: 1 },
+  euca: { bark: 'bark_euca', leaf: 'euca', h: [12, 17], r: .34, bare: .45, n: [8, 6], el: [.55, 1.15], len: .40, card: 2.3, k: 4, wob: .35, crown: 1, tuft: 1 },
   jungle: { bark: 'bark_smooth', leaf: 'jungle', h: [13, 18], r: .32, bare: .5, n: [8, 5], el: [.2, .9], len: .36, card: 2.3, k: 3, wob: .2, crown: .85 },
   kapok: { bark: 'bark_smooth', leaf: 'jungle', h: [24, 28], r: .85, bare: .66, n: [9, 6], el: [.12, .7], len: .40, card: 3.6, k: 3, wob: .12, crown: .6, buttress: 6 },
   mangrove: { bark: 'bark_smooth', leaf: 'mangrove', h: [6, 8.5], r: .20, bare: .45, n: [8, 4], el: [.2, .8], len: .50, card: 1.6, k: 3, wob: .4, crown: .8, stilt: 9 },

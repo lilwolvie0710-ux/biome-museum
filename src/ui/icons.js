@@ -1,0 +1,12 @@
+const s = (p, o = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${o}>${p}</svg>`;
+export const I = {
+  book: s('<path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/>'),
+  map: s('<path d="M3.5 6.5 9 4l6 2.5L20.5 4v13.5L15 20l-6-2.5L3.5 20z"/><path d="M9 4v13.5M15 6.5V20"/>'),
+  cam: s('<path d="M4 8h3.2L9 5.5h6L16.8 8H20a1 1 0 0 1 1 1v9.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.6"/>'),
+  menu: s('<path d="M4 7h16M4 12h16M4 17h16"/>'), x: s('<path d="m6 6 12 12M18 6 6 18"/>'),
+  paw: s('<ellipse cx="7" cy="9" rx="1.7" ry="2.3"/><ellipse cx="17" cy="9" rx="1.7" ry="2.3"/><ellipse cx="10.3" cy="5.8" rx="1.5" ry="2.2"/><ellipse cx="13.7" cy="5.8" rx="1.5" ry="2.2"/><path d="M12 11.5c-3 0-5 3-5 5 0 1.7 1.3 2.5 2.7 2.2 1.6-.4 3-.4 4.6 0 1.4.3 2.7-.5 2.7-2.2 0-2-2-5-5-5z"/>'),
+  seed: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c4 4 6 7.5 6 11.5a6 6 0 0 1-12 0c0-4 2-7.5 6-11.5z" fill="#e9b949"/><path d="M10 9c-1.3 2-1.9 3.7-1.7 6" stroke="#fff3cf" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>`,
+  hand: s('<path d="M8 12V5.5a1.5 1.5 0 0 1 3 0V11m0-.5v-6a1.5 1.5 0 0 1 3 0V11m0-4.5a1.5 1.5 0 0 1 3 0V13c0 5-2 8-6 8-3.5 0-4.7-1.7-6.7-5.2L3.2 13a1.5 1.5 0 0 1 2.5-1.6L8 14"/>'),
+  up: s('<path d="M12 19V5M6 11l6-6 6 6"/>'), down: s('<path d="M12 5v14M6 13l6 6 6-6"/>'), snd: s('<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>'),
+  star: s('<path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/>'), globe: s('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/>'), leaf: s('<path d="M5 19C4 9 10 4 20 4c.5 9-4 15-12 14M5 19c1.5-4 4.5-7 8.5-9"/>'), tree: s('<path d="M12 21v-6M12 15c-5 0-7-2.5-7-5 0-2 1.5-3.5 3-4 .5-1.8 2-3 4-3s3.5 1.2 4 3c1.5.5 3 2 3 4 0 2.5-2 5-7 5z"/>'), quiz: s('<circle cx="12" cy="12" r="8.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 16.5v.1"/>'), moon: s('<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>'), wave: s('<path d="M3 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>'), door: s('<path d="M6 21V9a6 6 0 0 1 12 0v12M3.5 21h17M14.5 14v1"/>'),
+};

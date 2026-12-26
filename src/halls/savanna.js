@@ -8,15 +8,14 @@ const height = (x, z) => {
   y = lerp(-1.1, y, ss(3.5, 9.5, pond(x, z))); y += Math.exp(-(((x + 17) / 7) ** 2 + ((z + 15) / 6) ** 2)) * 2.6; return y;
 };
 export default {
-  id: 'savanna', name: 'Саванна', sub: 'Африка, Серенгети', wing: 'W', temp: '+20…+35 °C', rain: '500–1000 мм в год', color: '#d99a3c',
-  text: 'Золотое море травы с редкими зонтиками акаций. Полгода здесь льют дожди, полгода — засуха, и миллионы зверей кочуют вслед за водой. Нигде больше на суше нет столько крупных животных.',
+  id: 'savanna',
   seed: 11, R: 38, height,
   paths: [{ w: 1.3, pts: [[0, 36], [2, 27], [-6, 18], [-19, 12], [-26, -2], [-20, -24], [-4, -29], [12, -24], [25, -14], [28, 2], [20, 14], [8, 19]] }],
   sun: { dir: [-.55, .42, -.45], col: '#ffd9a0', i: 4.0 }, amb: { sky: '#c9d6ea', gr: '#a07c48', i: 1.55 },
   sky: { top: '#3a72b8', mid: '#9cc0dc', hor: '#f4dcb4', bot: '#cfa870', cloud: .46, cloudScale: .9, cloudSharp: .3, cloudB: '#b7a79c', sunI: 9, halo: 1.2, ridge: [.05, .012, 0, 0], ridgeC: '#a79a90', ridgeC2: '#8d8478' },
   fog: { d: .0052, h: .05, col: '#e8cfa6', sun: '#ffdca0', max: .85 }, wind: [.8, .5, .5, 1], exposure: .70, look: { bloom: .55, shafts: .22, sat: 1.08 }, ground_: 'grass',
   ground: {
-    layers: [{ t: 'grass_dry', size: 2.6 }, { t: 'dirt', size: 3.2, tint: '#ffdcb4' }, { t: 'clay', size: 3.6 }, { t: 'mud', size: 3 }],
+    layers: [{ t: 'grass_dry', size: 2.6 }, { t: 'dirt', size: 3.2, tint: '#ffdcb4' }, { t: 'clay', size: 2.6 }, { t: 'mud', size: 3 }],
     w: (x, z, y, sl, h) => { const p = h.pathD(x, z), d = pond(x, z), n = fbm(x * .12, z * .12, 3); const path = 1 - ss(-.4, .9, p + n * .8); return [1 - path, path * .9 + ss(.15, .45, n) * .7, ss(11, 7.5, d) * ss(5.0, 7.5, d) * 1.6, ss(6.8, 5.2, d) * 3]; },
   },
   sound: { wind: .30, insects: .5, birds: .35, bed: 'savanna' }, voice: 1,

@@ -10,6 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/golos-text": "^6.0.0",
+    "@fontsource/old-standard-tt": "^6.0.0",
     "three": "^0.188.0"
   },
   "devDependencies": {
