@@ -235,7 +235,7 @@
   "author": "Beeld en Geluid",
   "lic": "CC BY-SA 3.0",
   "link": "https://creativecommons.org/licenses/by-sa/3.0/",
-  "who": "Озёрная чайка"
+  "who": "Озёрные чайки"
  },
  "Sound of the jungle in Thailand.flac": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0d/Sound_of_the_jungle_in_Thailand.flac/Sound_of_the_jungle_in_Thailand.flac.mp3",
@@ -274,7 +274,7 @@
  },
  "Manchotiere hiver.ogv": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/49/Manchotiere_hiver.ogv/Manchotiere_hiver.ogv.240p.vp9.webm",
-  "author": "English: This illustration is part of Matthieu Weber 's travels . If you see a media on hi",
+  "author": "Matthieu Weber",
   "lic": "общественное достояние",
   "link": "",
   "who": "Императорские пингвины, птенцы императорского пингвина"
@@ -288,7 +288,7 @@
  },
  "11 boomkikker koor Hyla arborea choir.wav": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d7/11_boomkikker_koor_Hyla_arborea_choir.wav/11_boomkikker_koor_Hyla_arborea_choir.wav.mp3",
-  "author": "Odé, Baudewijn This work is free and may be used by anyone for any purpose. If you wish to",
+  "author": "Baudewijn Odé",
   "lic": "CC BY-SA 4.0",
   "link": "https://creativecommons.org/licenses/by-sa/4.0/",
   "who": "Обыкновенные квакши"
@@ -340,7 +340,7 @@
   "author": "Beeld en Geluid",
   "lic": "CC BY-SA 3.0",
   "link": "https://creativecommons.org/licenses/by-sa/3.0/",
-  "who": "Южный морской слон"
+  "who": "Морские слоны"
  },
  "Grus virgo - Demoiselle Crane XC156368.mp3": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/32/Grus_virgo_-_Demoiselle_Crane_XC156368.mp3/Grus_virgo_-_Demoiselle_Crane_XC156368.mp3.ogg",
@@ -369,5 +369,82 @@
   "lic": "CC BY-SA 3.0",
   "link": "https://creativecommons.org/licenses/by-sa/3.0/",
   "who": "Онцилла"
+ },
+ "Herd of goats bleating.ogg": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/bc/Herd_of_goats_bleating.ogg/Herd_of_goats_bleating.ogg.mp3",
+  "author": "stephan",
+  "lic": "общественное достояние",
+  "link": "",
+  "who": "Домашние козы"
+ },
+ "Bubo virginianus - Great Horned Owl XC156403.mp3": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e8/Bubo_virginianus_-_Great_Horned_Owl_XC156403.mp3/Bubo_virginianus_-_Great_Horned_Owl_XC156403.mp3.ogg",
+  "author": "Bushman",
+  "lic": "CC BY-SA 3.0",
+  "link": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "who": "Виргинский филин"
+ },
+ "Great Spotted Woodpecker (Picoides major) (W1CDR0001405 BD15).ogg": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5a/Great_Spotted_Woodpecker_%28Picoides_major%29_%28W1CDR0001405_BD15%29.ogg/Great_Spotted_Woodpecker_%28Picoides_major%29_%28W1CDR0001405_BD15%29.ogg.mp3",
+  "author": "British Library",
+  "lic": "CC BY-SA 4.0",
+  "link": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "who": "Большой пёстрый дятел"
+ },
+ "Het knorren van varkens - SoundCloud - Beeld en Geluid.ogg": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/61/Het_knorren_van_varkens_-_SoundCloud_-_Beeld_en_Geluid.ogg/Het_knorren_van_varkens_-_SoundCloud_-_Beeld_en_Geluid.ogg.mp3",
+  "author": "Beeld en Geluid",
+  "lic": "CC BY-SA 3.0",
+  "link": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "who": "Домашняя свинья"
+ },
+ "Rattlesnake.ogg": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/22/Rattlesnake.ogg/Rattlesnake.ogg.mp3",
+  "author": "U.S. Fish and Wildlife Service",
+  "lic": "общественное достояние",
+  "link": "",
+  "who": "Гремучая змея"
+ },
+ "Magpiesong.ogg": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/19/Magpiesong.ogg/Magpiesong.ogg.mp3",
+  "author": "Meganesia",
+  "lic": "CC BY-SA 4.0",
+  "link": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "who": "Чёрноспинная певчая ворона"
+ },
+ "Sterna paradisaea - Arctic Tern XC564600.mp3": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e7/Sterna_paradisaea_-_Arctic_Tern_XC564600.mp3/Sterna_paradisaea_-_Arctic_Tern_XC564600.mp3.ogg",
+  "author": "Doug Hynes",
+  "lic": "CC BY-SA 4.0",
+  "link": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "who": "Полярная крачка"
+ },
+ "Cri du chameau.wav": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b0/Cri_du_chameau.wav/Cri_du_chameau.wav.mp3",
+  "author": "J.P Longre. S. Mercier. M.Harry. P. Louisons. C. Ferry. G. Muys. K. Lens. B. Picard. V. Sa",
+  "lic": "CC BY-SA 3.0",
+  "link": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "who": "Двугорбый верблюд"
+ },
+ "Rotaugenlaubfrosch Paarungsruf.ogg": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/08/Rotaugenlaubfrosch_Paarungsruf.ogg/Rotaugenlaubfrosch_Paarungsruf.ogg.mp3",
+  "author": "Klemens Bottig",
+  "lic": "свободное использование",
+  "link": "",
+  "who": "Красноглазая квакша"
+ },
+ "Red-throated Diver (Gavia stellata) (W GAVIA STELLATA R3 C8).ogg": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c2/Red-throated_Diver_%28Gavia_stellata%29_%28W_GAVIA_STELLATA_R3_C8%29.ogg/Red-throated_Diver_%28Gavia_stellata%29_%28W_GAVIA_STELLATA_R3_C8%29.ogg.mp3",
+  "author": "British Library",
+  "lic": "CC BY-SA 4.0",
+  "link": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "who": "Краснозобая гагара"
+ },
+ "Kittiwake (Rissa tridactyla) (W1CDR0001389 BD30).ogg": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/23/Kittiwake_%28Rissa_tridactyla%29_%28W1CDR0001389_BD30%29.ogg/Kittiwake_%28Rissa_tridactyla%29_%28W1CDR0001389_BD30%29.ogg.mp3",
+  "author": "British Library",
+  "lic": "CC BY-SA 4.0",
+  "link": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "who": "Моевка"
  }
 }

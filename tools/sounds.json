@@ -1207,7 +1207,7 @@
   ]
  },
  "gull": {
-  "who": "Озёрная чайка",
+  "who": "Озёрные чайки",
   "src": [
    [
     "Het krijsen van meeuwen - SoundCloud - Beeld en Geluid.ogg",
@@ -1633,7 +1633,7 @@
   ]
  },
  "elephant_seal": {
-  "who": "Южный морской слон",
+  "who": "Морские слоны",
   "src": [
    [
     "Zeeolifanten - SoundCloud - Beeld en Geluid.ogg",
@@ -1751,6 +1751,248 @@
   "fade": [
    0.06,
    0.25
+  ]
+ },
+ "goat": {
+  "who": "Домашние козы",
+  "src": [
+   [
+    "Herd of goats bleating.ogg",
+    12.3,
+    17.35
+   ]
+  ],
+  "lo": 150,
+  "dn": 8,
+  "fade": [
+   0.05,
+   0.3
+  ]
+ },
+ "horned_owl": {
+  "who": "Виргинский филин",
+  "src": [
+   [
+    "Bubo virginianus - Great Horned Owl XC156403.mp3",
+    42.7,
+    44.75
+   ],
+   [
+    "Bubo virginianus - Great Horned Owl XC156403.mp3",
+    50.6,
+    53.5,
+    {
+     "at": 2.6
+    }
+   ]
+  ],
+  "lo": 300,
+  "hi": 560,
+  "dn": 20,
+  "q": 40,
+  "fade": [
+   0.1,
+   0.3
+  ]
+ },
+ "woodpecker": {
+  "who": "Большой пёстрый дятел",
+  "src": [
+   [
+    "Great Spotted Woodpecker (Picoides major) (W1CDR0001405 BD15).ogg",
+    0.6,
+    1.95
+   ],
+   [
+    "Great Spotted Woodpecker (Picoides major) (W1CDR0001405 BD15).ogg",
+    5.75,
+    7.1,
+    {
+     "at": 1.9
+    }
+   ],
+   [
+    "Great Spotted Woodpecker (Picoides major) (W1CDR0001405 BD15).ogg",
+    10.8,
+    12.2,
+    {
+     "at": 3.8
+    }
+   ]
+  ],
+  "lo": 350,
+  "dn": 10,
+  "fade": [
+   0.05,
+   0.3
+  ]
+ },
+ "boar": {
+  "who": "Домашняя свинья",
+  "src": [
+   [
+    "Het knorren van varkens - SoundCloud - Beeld en Geluid.ogg",
+    59.75,
+    66.95
+   ]
+  ],
+  "lo": 90,
+  "dn": 10,
+  "fade": [
+   0.05,
+   0.3
+  ]
+ },
+ "rattlesnake": {
+  "who": "Гремучая змея",
+  "src": [
+   [
+    "Rattlesnake.ogg",
+    0.8,
+    5.4
+   ]
+  ],
+  "lo": 900,
+  "dn": 6,
+  "fade": [
+   0.25,
+   0.8
+  ]
+ },
+ "magpie": {
+  "who": "Чёрноспинная певчая ворона",
+  "src": [
+   [
+    "Magpiesong.ogg",
+    2.65,
+    7.95
+   ]
+  ],
+  "lo": 350,
+  "dn": 10,
+  "fade": [
+   0.08,
+   0.3
+  ]
+ },
+ "tern": {
+  "who": "Полярная крачка",
+  "src": [
+   [
+    "Sterna paradisaea - Arctic Tern XC564600.mp3",
+    2.75,
+    3.4
+   ],
+   [
+    "Sterna paradisaea - Arctic Tern XC564600.mp3",
+    5.95,
+    6.7,
+    {
+     "at": 0.95
+    }
+   ],
+   [
+    "Sterna paradisaea - Arctic Tern XC564600.mp3",
+    7.6,
+    8.3,
+    {
+     "at": 2.0
+    }
+   ],
+   [
+    "Sterna paradisaea - Arctic Tern XC564600.mp3",
+    9.85,
+    11.0,
+    {
+     "at": 2.95
+    }
+   ]
+  ],
+  "lo": 900,
+  "dn": 10,
+  "fade": [
+   0.04,
+   0.15
+  ]
+ },
+ "camel": {
+  "who": "Двугорбый верблюд",
+  "src": [
+   [
+    "Cri du chameau.wav",
+    0.02,
+    5.5
+   ]
+  ],
+  "lo": 70,
+  "fade": [
+   0.04,
+   0.15
+  ]
+ },
+ "treefrog": {
+  "who": "Красноглазая квакша",
+  "src": [
+   [
+    "Rotaugenlaubfrosch Paarungsruf.ogg",
+    8.95,
+    9.6
+   ],
+   [
+    "Rotaugenlaubfrosch Paarungsruf.ogg",
+    13.6,
+    15.2,
+    {
+     "at": 0.9
+    }
+   ],
+   [
+    "Rotaugenlaubfrosch Paarungsruf.ogg",
+    20.1,
+    21.4,
+    {
+     "at": 2.9,
+     "db": 2
+    }
+   ]
+  ],
+  "lo": 650,
+  "dn": 12,
+  "fade": [
+   0.05,
+   0.2
+  ]
+ },
+ "diver": {
+  "who": "Краснозобая гагара",
+  "src": [
+   [
+    "Red-throated Diver (Gavia stellata) (W GAVIA STELLATA R3 C8).ogg",
+    14.1,
+    18.7
+   ]
+  ],
+  "lo": 600,
+  "dn": 10,
+  "fade": [
+   0.1,
+   0.3
+  ]
+ },
+ "kittiwake": {
+  "who": "Моевка",
+  "src": [
+   [
+    "Kittiwake (Rissa tridactyla) (W1CDR0001389 BD30).ogg",
+    28.7,
+    35.3
+   ]
+  ],
+  "lo": 600,
+  "dn": 10,
+  "fade": [
+   0.15,
+   0.5
   ]
  }
 }
