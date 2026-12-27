@@ -8,7 +8,7 @@ export default {
   sky: { top: '#6aa8c8', mid: '#a8ccc0', hor: '#b8d0a8', bot: '#3f5a34', cloud: .6, cloudSharp: .5, sunI: 7, halo: 1 }, envGround: '#28361a',
   fog: { d: .016, h: .03, col: '#a4bf98', sun: '#e8efb8', max: .9, sk: .9 }, wind: [.6, .7, .22, .8], exposure: 1.0, look: { bloom: .7, shafts: .35, sat: 1.12, vig: .4 },
   ground: { layers: [{ t: 'jungle', size: 2.6 }, { t: 'mud', size: 2.4, tint: [1.95, 1.6, 1.25] }, { t: 'moss', size: 2.2 }, { t: 'gravel', size: 2 }], w: (x, z, y, sl, h) => { const p = h.pathD(x, z), s = stream(x, z), n = fbm(x * .15, z * .15, 3); return [1, (1 - ss(-.4, .7, p + n)) * 1.6 + ss(4.4, 2.6, s) * 1.4, ss(.05, .4, n) * .9 + ss(.12, .3, sl) * .5, ss(2.2, 1, s) * 3]; } },
-  sound: { leaves: .4, stream: .28, drip: .2, loop: [['jungle', .5], ['frogs', .1]], life: [['piha', .55], ['oropendola', .5], ['amazon', .45], ['howler', .35], ['solitaire', .4], ['toucan', .25]], every: 4.5, bed: 'forest', reverb: .3 },
+  sound: { leaves: .4, stream: .28, drip: .2, loop: [['jungle', .5], ['frogs', .1]], life: [['piha', .55], ['oropendola', .5], ['amazon', .45], ['howler', .35], ['solitaire', .4], ['toucan', .25], ['macaw', .2]], every: 4.5, bed: 'forest', reverb: .3 },
   async build(h) {
     const off = (x, z) => stream(x, z) > 4.6; h.wetLimit = -.3;
     await h.trees('kapok', { at: [[-8, 7], [11, 5], [-24, -14], [3, -24], [24, 19]], scale: [.9, 1.05], trunkK: 1.5, far: 12, farR: [37, 60] });

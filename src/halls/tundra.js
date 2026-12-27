@@ -7,7 +7,7 @@ export default {
   sky: { top: '#5a80b8', mid: '#a8b8d0', hor: '#f8cfa0', bot: '#a88468', cloud: .58, cloudSharp: .4, cloudB: '#a890a0', sunI: 7, halo: 1.8, ridge: [.05, .012, 0, 0], ridgeC: '#8a94ac', ridgeC2: '#75809a', ridgeSnow: .7 }, envGround: '#7a5a44',
   fog: { d: .0055, h: .06, col: '#dcc8b8', sun: '#ffd8a8', max: .85 }, wind: [.9, .3, .6, 1.1], exposure: .72, look: { bloom: .55, sat: 1.12 },
   ground: { R: 125, layers: [{ t: 'moss', size: 3.6, tint: [2.1, .78, .85], bump: .5 }, { t: 'moss', size: 2.7, tint: [1.75, 1.35, .95], bump: .5 }, { t: 'gravel', size: 2.4, tint: [1.15, 1.12, 1.1] }, { t: 'mud', size: 2.4, tint: [1.6, 1.5, 1.4] }], w: (x, z, y, sl) => { const n = fbm(x * .12, z * .12, 3), m = fbm(x * .07 + 7, z * .07, 3); return [1, ss(.05, .3, n) * 1.3, ss(.12, .36, m), ss(1.15, .95, lk(x, z)) * 3]; } },
-  sound: { wind: .6, windF: 360, life: [['diver', .4], ['plover', .55], ['whimbrel', .5], ['ptarmigan', .45], ['gull', .25]], every: 5.5, bed: 'cold' },
+  sound: { wind: .6, windF: 360, life: [['diver', .4], ['plover', .55], ['whimbrel', .5], ['ptarmigan', .45], ['gull', .25], ['tern', .3], ['wolf', .1]], every: 5.5, bed: 'cold' },
   async build(h) {
     h.wetLimit = -.3; const dry = (x, z) => lk(x, z) > 1.35, c = (s, k) => (x, z) => dry(x, z) && noise(x * .11 + s, z * .11) > k;
     await Promise.all([

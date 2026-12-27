@@ -1994,5 +1994,360 @@
    0.15,
    0.5
   ]
+ },
+ "capercaillie": {
+  "who": "Глухарь",
+  "src": [
+   [
+    "Auerhahn.ogg",
+    3.0,
+    9.35
+   ]
+  ],
+  "lo": 230,
+  "dn": 12,
+  "fade": [
+   0.04,
+   0.25
+  ]
+ },
+ "mongoose": {
+  "who": "Полосатый мангуст",
+  "src": [
+   [
+    "Segmental-concatenation-of-individual-signatures-and-context-cues-in-banded-mongoose-(Mungos-mungo)-1741-7007-10-97-S1.oga",
+    0.055,
+    0.17,
+    {
+     "at": 0,
+     "rate": 1,
+     "db": 0,
+     "fade": [
+      0.012,
+      0.02
+     ]
+    }
+   ],
+   [
+    "Segmental-concatenation-of-individual-signatures-and-context-cues-in-banded-mongoose-(Mungos-mungo)-1741-7007-10-97-S1.oga",
+    0.055,
+    0.17,
+    {
+     "at": 0.42,
+     "rate": 1.03,
+     "db": -1,
+     "fade": [
+      0.012,
+      0.02
+     ]
+    }
+   ],
+   [
+    "Segmental-concatenation-of-individual-signatures-and-context-cues-in-banded-mongoose-(Mungos-mungo)-1741-7007-10-97-S1.oga",
+    0.055,
+    0.17,
+    {
+     "at": 0.95,
+     "rate": 0.97,
+     "db": 0,
+     "fade": [
+      0.012,
+      0.02
+     ]
+    }
+   ],
+   [
+    "Segmental-concatenation-of-individual-signatures-and-context-cues-in-banded-mongoose-(Mungos-mungo)-1741-7007-10-97-S1.oga",
+    0.055,
+    0.17,
+    {
+     "at": 1.3,
+     "rate": 1.0,
+     "db": -2,
+     "fade": [
+      0.012,
+      0.02
+     ]
+    }
+   ],
+   [
+    "Segmental-concatenation-of-individual-signatures-and-context-cues-in-banded-mongoose-(Mungos-mungo)-1741-7007-10-97-S1.oga",
+    0.055,
+    0.17,
+    {
+     "at": 1.95,
+     "rate": 1.05,
+     "db": 0,
+     "fade": [
+      0.012,
+      0.02
+     ]
+    }
+   ],
+   [
+    "Segmental-concatenation-of-individual-signatures-and-context-cues-in-banded-mongoose-(Mungos-mungo)-1741-7007-10-97-S1.oga",
+    0.055,
+    0.17,
+    {
+     "at": 2.4,
+     "rate": 0.98,
+     "db": -1,
+     "fade": [
+      0.012,
+      0.02
+     ]
+    }
+   ]
+  ],
+  "lo": 220
+ },
+ "seal_pup": {
+  "who": "Детёныш обыкновенного тюленя",
+  "src": [
+   [
+    "Artis, jonge zeehond op het wad - SoundCloud - Beeld en Geluid.ogg",
+    14.7,
+    16.0
+   ],
+   [
+    "Artis, jonge zeehond op het wad - SoundCloud - Beeld en Geluid.ogg",
+    20.15,
+    21.5,
+    {
+     "at": 1.7
+    }
+   ],
+   [
+    "Artis, jonge zeehond op het wad - SoundCloud - Beeld en Geluid.ogg",
+    30.3,
+    31.7,
+    {
+     "at": 3.5
+    }
+   ]
+  ],
+  "lo": 230,
+  "dn": 12,
+  "fade": [
+   0.1,
+   0.3
+  ]
+ },
+ "howler": {
+  "who": "Колумбийский ревун",
+  "src": [
+   [
+    "Mantled Howler Monkey (Alouatta palliata) (W ALOUATTA PALLIATA R1 C2).ogg",
+    1.0,
+    4.6
+   ],
+   [
+    "Mantled Howler Monkey (Alouatta palliata) (W ALOUATTA PALLIATA R1 C2).ogg",
+    14.5,
+    17.5,
+    {
+     "at": 4.0
+    }
+   ]
+  ],
+  "lo": 130,
+  "dn": 10,
+  "fade": [
+   0.05,
+   0.3
+  ]
+ },
+ "serval": {
+  "who": "Сервал",
+  "src": [
+   [
+    "Artis, serval kat - SoundCloud - Beeld en Geluid.ogg",
+    5.45,
+    7.75
+   ],
+   [
+    "Artis, serval kat - SoundCloud - Beeld en Geluid.ogg",
+    18.1,
+    22.1,
+    {
+     "at": 2.6
+    }
+   ]
+  ],
+  "lo": 230,
+  "dn": 12,
+  "fade": [
+   0.05,
+   0.3
+  ]
+ },
+ "hedgehog": {
+  "who": "Обыкновенный ёж",
+  "src": [
+   [
+    "Braunigel Drohgeräusche.ogg",
+    25.2,
+    30.75
+   ]
+  ],
+  "lo": 130,
+  "dn": 6,
+  "fade": [
+   0.1,
+   0.2
+  ]
+ },
+ "chough": {
+  "who": "Альпийская галка",
+  "src": [
+   [
+    "Pyrrhocorax graculus - Alpine Chough XC482782.mp3",
+    18.9,
+    22.8
+   ],
+   [
+    "Pyrrhocorax graculus - Alpine Chough XC482782.mp3",
+    28.3,
+    31.4,
+    {
+     "at": 4.0
+    }
+   ]
+  ],
+  "lo": 1300,
+  "dn": 12,
+  "fade": [
+   0.2,
+   0.4
+  ]
+ },
+ "impala": {
+  "who": "Импала",
+  "src": [
+   [
+    "Impala (Aepyceros melampus) (W1CDR0000514 BD37).ogg",
+    31.5,
+    37.45
+   ]
+  ],
+  "lo": 130,
+  "dn": 10,
+  "fade": [
+   0.05,
+   0.3
+  ]
+ },
+ "pigeon": {
+  "who": "Нильгирийский голубь",
+  "src": [
+   [
+    "Columba elphinstonii - Nilgiri Wood Pigeon XC122770.ogg",
+    4.1,
+    9.1
+   ]
+  ],
+  "lo": 225,
+  "hi": 470,
+  "dn": 22,
+  "q": 40,
+  "fade": [
+   0.1,
+   0.3
+  ]
+ },
+ "marmot": {
+  "who": "Альпийский сурок",
+  "src": [
+   [
+    "2006, Murmeldjur BHW 2006.ogg",
+    1.5,
+    5.95
+   ]
+  ],
+  "lo": 600,
+  "fade": [
+   0.05,
+   0.2
+  ]
+ },
+ "ant": {
+  "who": "Муравьи-матабеле",
+  "src": [
+   [
+    "Megaponera analis, stridulerende kolonne, 2023-05-10 16h16, Skrikfontein, a.mp3",
+    7.1,
+    12.0
+   ]
+  ],
+  "lo": 900,
+  "dn": 8,
+  "fade": [
+   0.15,
+   0.4
+  ]
+ },
+ "chaffinch": {
+  "who": "Зяблик",
+  "src": [
+   [
+    "Chaffinch (Fringilla coelebs) (W1CDR0001527 BD14).ogg",
+    24.9,
+    28.1
+   ]
+  ],
+  "lo": 1200,
+  "dn": 10,
+  "fade": [
+   0.05,
+   0.3
+  ]
+ },
+ "piha": {
+  "who": "Крикливая пиха",
+  "src": [
+   [
+    "Screaming Piha (Lipaugus vociferans) (W1CDR0000523 BD5).ogg",
+    1.2,
+    5.3
+   ]
+  ],
+  "lo": 450,
+  "dn": 12,
+  "fade": [
+   0.05,
+   0.5
+  ]
+ },
+ "squirrel": {
+  "who": "Серая белка",
+  "src": [
+   [
+    "Grey Squirrel (Sciurus carolinensis) (W1CDR0001470 BD12).ogg",
+    6.65,
+    8.2
+   ],
+   [
+    "Grey Squirrel (Sciurus carolinensis) (W1CDR0001470 BD12).ogg",
+    13.25,
+    14.8,
+    {
+     "at": 1.9
+    }
+   ],
+   [
+    "Grey Squirrel (Sciurus carolinensis) (W1CDR0001470 BD12).ogg",
+    17.95,
+    19.5,
+    {
+     "at": 3.8
+    }
+   ]
+  ],
+  "lo": 1000,
+  "dn": 14,
+  "fade": [
+   0.05,
+   0.25
+  ]
  }
 }

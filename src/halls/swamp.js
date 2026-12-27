@@ -7,7 +7,7 @@ export default {
   sky: { top: '#5f8ca8', mid: '#a8bcae', hor: '#e8d8b0', bot: '#8a8a60', cloud: .6, cloudSharp: .5, sunI: 7, halo: 1.6 }, envGround: '#3c4024',
   fog: { d: .0135, h: .10, col: '#b4bc90', sun: '#ffdc98', max: .9 }, wind: [.5, .8, .25, .8], exposure: .82, look: { bloom: .75, shafts: .3, sat: 1.14, con: 1.06, vig: .38 },
   ground: { layers: [{ t: 'mud', size: 2.6 }, { t: 'moss', size: 2.4, tint: '#d8d0a0' }, { t: 'leaves', size: 2.4, tint: '#b8b088' }, { t: 'grass', size: 2.4 }], w: (x, z, y) => { const n = fbm(x * .16, z * .16, 3); return [ss(.28, .0, y) * 1.6 + .25, ss(-.1, .2, y) * ss(-.2, .3, n), ss(.1, .3, y) * ss(.0, .3, -n) * 1.3, ss(.12, .32, y) * .7]; } },
-  sound: { stream: .08, drip: .2, bubbles: .15, loop: [['frogs', .4], ['crickets', .2]], life: [['screamer', .4], ['pauraque', .45], ['sora', .45], ['bittern', .5], ['alligator', .15]], every: 5.5, bed: 'forest' },
+  sound: { stream: .08, drip: .2, bubbles: .15, loop: [['frogs', .4], ['crickets', .2]], life: [['screamer', .4], ['pauraque', .45], ['sora', .45], ['bittern', .5], ['alligator', .15], ['heron', .2], ['gull', .15]], every: 5.5, bed: 'forest' },
   async build(h) {
     h.wetLimit = -.12; const land = (x, z) => height(x, z) > .05, shore = (x, z) => { const y = height(x, z); return y > -.55 && y < -.02; }, wet = (x, z) => height(x, z) < -.5;
     await h.trees('mangrove', { n: 26, r0: 7, r1: 36, min: 3.6, pad: -9, test: (x, z) => height(x, z) < .1 && height(x, z) > -.85, far: 60, farR: [37, 62], scale: [.8, 1.25], trunkK: 1.3 });
