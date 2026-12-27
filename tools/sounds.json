@@ -32,7 +32,7 @@
   ]
  },
  "tiger": {
-  "who": "Амурский тигр",
+  "who": "Тигр",
   "src": [
    [
     "439280 schots angry-tiger.wav",
@@ -164,5 +164,877 @@
   ],
   "lo": 700,
   "dn": 16
+ },
+ "elephant": {
+  "who": "Азиатский слон",
+  "src": [
+   [
+    "Elephant voice - trumpeting.ogg",
+    0.1,
+    1.5,
+    {
+     "fade": [
+      0.01,
+      0.25
+     ]
+    }
+   ],
+   [
+    "Elephant voice - trumpeting.ogg",
+    0.1,
+    1.5,
+    {
+     "at": 1.75,
+     "rate": 0.94,
+     "db": -3,
+     "fade": [
+      0.01,
+      0.3
+     ]
+    }
+   ]
+  ],
+  "lo": 200,
+  "dn": 6
+ },
+ "brown_bear": {
+  "who": "Бурый медведь",
+  "src": [
+   [
+    "Yellowstone sound library - Grizzly Bears Roar - 001.mp3",
+    0.8,
+    7.4
+   ]
+  ],
+  "lo": 45,
+  "dn": 8,
+  "fade": [
+   0.15,
+   0.8
+  ]
+ },
+ "horse": {
+  "who": "Лошадь",
+  "src": [
+   [
+    "Het hinniken van een paard - SoundCloud - Beeld en Geluid.ogg",
+    1.35,
+    4.0
+   ]
+  ],
+  "lo": 90,
+  "fade": [
+   0.03,
+   0.3
+  ]
+ },
+ "giraffe": {
+  "who": "Жираф",
+  "src": [
+   [
+    "Giraffe Hum.oga",
+    1.6,
+    9.2
+   ]
+  ],
+  "lo": 60,
+  "hi": 1800,
+  "dn": 14,
+  "fade": [
+   0.3,
+   0.8
+  ]
+ },
+ "moose": {
+  "who": "Лось",
+  "src": [
+   [
+    "Moose mate.ogg",
+    56.4,
+    59.5
+   ],
+   [
+    "Moose mate.ogg",
+    70.2,
+    73.0,
+    {
+     "at": 3.6,
+     "db": 1
+    }
+   ]
+  ],
+  "lo": 90,
+  "hi": 2600,
+  "dn": 16,
+  "q": 40,
+  "fade": [
+   0.06,
+   0.3
+  ]
+ },
+ "hippo": {
+  "who": "Бегемот",
+  "src": [
+   [
+    "Various.ungulates.ogg",
+    13.75,
+    20.95
+   ]
+  ],
+  "lo": 45,
+  "fade": [
+   0.15,
+   0.4
+  ]
+ },
+ "bull": {
+  "who": "Бык",
+  "src": [
+   [
+    "Various.ungulates.ogg",
+    3.9,
+    6.25
+   ],
+   [
+    "Various.ungulates.ogg",
+    7.15,
+    9.35,
+    {
+     "at": 2.7
+    }
+   ]
+  ],
+  "lo": 60
+ },
+ "bison": {
+  "who": "Зубр",
+  "src": [
+   [
+    "Various.ungulates.ogg",
+    21.2,
+    24.1
+   ]
+  ],
+  "lo": 45
+ },
+ "sheep": {
+  "who": "Ягнёнок",
+  "src": [
+   [
+    "Various.ungulates.ogg",
+    26.75,
+    29.2
+   ]
+  ],
+  "lo": 120
+ },
+ "humpback": {
+  "who": "Горбатый кит",
+  "src": [
+   [
+    "Humpback-Whale-Song-and-Foraging-Behavior-on-an-Antarctic-Feeding-Ground-pone.0051214.s001.oga",
+    37.0,
+    46.9
+   ]
+  ],
+  "lo": 110,
+  "dn": 10,
+  "fade": [
+   0.1,
+   0.6
+  ]
+ },
+ "humpback2": {
+  "who": "Горбатый кит",
+  "src": [
+   [
+    "Humpback-Whale-Song-and-Foraging-Behavior-on-an-Antarctic-Feeding-Ground-pone.0051214.s001.oga",
+    22.0,
+    30.6
+   ]
+  ],
+  "lo": 110,
+  "dn": 12,
+  "fade": [
+   0.2,
+   0.8
+  ]
+ },
+ "humpback3": {
+  "who": "Горбатый кит",
+  "src": [
+   [
+    "Humpback-Whale-Song-and-Foraging-Behavior-on-an-Antarctic-Feeding-Ground-pone.0051214.s001.oga",
+    5.3,
+    16.0
+   ]
+  ],
+  "lo": 110,
+  "dn": 12,
+  "fade": [
+   0.3,
+   0.8
+  ]
+ },
+ "red_deer": {
+  "who": "Благородный олень",
+  "src": [
+   [
+    "Red Deer (Cervus elaphus) (W1CDR0001424 BD3).ogg",
+    32.9,
+    41.9
+   ]
+  ],
+  "lo": 140,
+  "dn": 12,
+  "fade": [
+   0.05,
+   0.4
+  ]
+ },
+ "x_bantha": {
+  "who": "бурый медведь, замедленный почти вдвое",
+  "src": [
+   [
+    "Yellowstone sound library - Grizzly Bears Roar - 001.mp3",
+    0.9,
+    5.6
+   ]
+  ],
+  "rate": 0.58,
+  "lo": 35,
+  "dn": 6,
+  "fade": [
+   0.2,
+   0.6
+  ]
+ },
+ "x_oliphaunt": {
+  "who": "азиатский слон, замедленный вдвое",
+  "src": [
+   [
+    "Elephant voice - trumpeting.ogg",
+    0.1,
+    1.5,
+    {
+     "rate": 0.5,
+     "fade": [
+      0.01,
+      0.3
+     ]
+    }
+   ],
+   [
+    "Elephant voice - trumpeting.ogg",
+    0.1,
+    1.5,
+    {
+     "at": 3.0,
+     "rate": 0.44,
+     "db": -2,
+     "fade": [
+      0.01,
+      0.4
+     ]
+    }
+   ]
+  ],
+  "lo": 90,
+  "dn": 6
+ },
+ "koala": {
+  "who": "Коала",
+  "src": [
+   [
+    "Perception-of-Male-Caller-Identity-in-Koalas-(Phascolarctos-cinereus)-Acoustic-Analysis-and-pone.0020329.s001.ogv",
+    15.1,
+    24.55
+   ]
+  ],
+  "lo": 80,
+  "dn": 8,
+  "fade": [
+   0.1,
+   0.3
+  ]
+ },
+ "alligator": {
+  "who": "Миссисипский аллигатор",
+  "src": [
+   [
+    "Alligatorbellow1.ogg",
+    1.4,
+    4.25
+   ],
+   [
+    "Alligatorbellow1.ogg",
+    7.85,
+    11.35,
+    {
+     "at": 3.3
+    }
+   ]
+  ],
+  "lo": 60,
+  "hi": 2200,
+  "dn": 10,
+  "fade": [
+   0.08,
+   0.4
+  ]
+ },
+ "x_trex": {
+  "who": "азиатский слон, тигр и аллигатор",
+  "src": [
+   [
+    "439280 schots angry-tiger.wav",
+    59.3,
+    62.6,
+    {
+     "rate": 0.62,
+     "lo": 60,
+     "fade": [
+      0.15,
+      0.6
+     ],
+     "db": -3
+    }
+   ],
+   [
+    "Elephant voice - trumpeting.ogg",
+    0.1,
+    1.5,
+    {
+     "at": 0.55,
+     "rate": 0.5,
+     "lo": 180,
+     "fade": [
+      0.05,
+      0.5
+     ],
+     "db": 0
+    }
+   ],
+   [
+    "Alligatorbellow1.ogg",
+    7.85,
+    11.35,
+    {
+     "at": 0.7,
+     "rate": 0.72,
+     "lo": 50,
+     "hi": 1800,
+     "fade": [
+      0.2,
+      0.9
+     ],
+     "db": 1
+    }
+   ]
+  ],
+  "dn": 8
+ },
+ "x_trike": {
+  "who": "домашний бык, замедленный почти вдвое",
+  "src": [
+   [
+    "Various.ungulates.ogg",
+    7.15,
+    9.35
+   ]
+  ],
+  "rate": 0.56,
+  "lo": 45,
+  "fade": [
+   0.1,
+   0.4
+  ]
+ },
+ "x_brachio": {
+  "who": "горбатый кит и азиатский слон",
+  "src": [
+   [
+    "Humpback-Whale-Song-and-Foraging-Behavior-on-an-Antarctic-Feeding-Ground-pone.0051214.s001.oga",
+    22.0,
+    26.6,
+    {
+     "rate": 0.62,
+     "lo": 110,
+     "dn": 14,
+     "fade": [
+      0.4,
+      1.0
+     ]
+    }
+   ],
+   [
+    "Elephant voice - trumpeting.ogg",
+    0.1,
+    1.5,
+    {
+     "at": 1.4,
+     "rate": 0.36,
+     "lo": 120,
+     "fade": [
+      0.5,
+      1.4
+     ],
+     "db": -5
+    }
+   ]
+  ],
+  "dn": 8
+ },
+ "x_dragon": {
+  "who": "лев, благородный олень и аллигатор",
+  "src": [
+   [
+    "Het grommen en brullen van een leeuw - SoundCloud - Beeld en Geluid.ogg",
+    148.15,
+    151.0,
+    {
+     "rate": 0.58,
+     "lo": 45,
+     "fade": [
+      0.05,
+      0.9
+     ]
+    }
+   ],
+   [
+    "Red Deer (Cervus elaphus) (W1CDR0001424 BD3).ogg",
+    33.0,
+    35.5,
+    {
+     "at": 0.35,
+     "rate": 0.5,
+     "lo": 110,
+     "fade": [
+      0.2,
+      0.9
+     ],
+     "db": -3
+    }
+   ],
+   [
+    "Alligatorbellow1.ogg",
+    14.1,
+    17.2,
+    {
+     "at": 0.2,
+     "rate": 0.66,
+     "lo": 45,
+     "hi": 1600,
+     "fade": [
+      0.3,
+      0.8
+     ],
+     "db": -2
+    }
+   ]
+  ],
+  "dn": 8
+ },
+ "flamingo": {
+  "who": "Розовый фламинго",
+  "src": [
+   [
+    "Phoenicopterus roseus - Greater Flamingo XC432217.mp3",
+    6.2,
+    6.68
+   ],
+   [
+    "Phoenicopterus roseus - Greater Flamingo XC432217.mp3",
+    1.98,
+    2.42,
+    {
+     "at": 0.62,
+     "db": -2
+    }
+   ],
+   [
+    "Phoenicopterus roseus - Greater Flamingo XC432217.mp3",
+    6.2,
+    6.68,
+    {
+     "at": 1.3,
+     "rate": 0.95,
+     "db": -1
+    }
+   ],
+   [
+    "Phoenicopterus roseus - Greater Flamingo XC432217.mp3",
+    1.98,
+    2.42,
+    {
+     "at": 1.95,
+     "rate": 1.05,
+     "db": -3
+    }
+   ]
+  ],
+  "lo": 420,
+  "dn": 12,
+  "fade": [
+   0.02,
+   0.06
+  ]
+ },
+ "beluga": {
+  "who": "Белуха",
+  "src": [
+   [
+    "Beluga vocalizations.ogg",
+    5.1,
+    10.35
+   ]
+  ],
+  "lo": 650,
+  "dn": 20,
+  "fade": [
+   0.2,
+   0.4
+  ]
+ },
+ "orca": {
+  "who": "Косатка",
+  "src": [
+   [
+    "Killer whale.ogg",
+    0.65,
+    1.4
+   ],
+   [
+    "Killer whale.ogg",
+    7.35,
+    10.85,
+    {
+     "at": 0.95
+    }
+   ]
+  ],
+  "lo": 320,
+  "dn": 18,
+  "fade": [
+   0.05,
+   0.25
+  ]
+ },
+ "seal": {
+  "who": "Обыкновенный тюлень",
+  "src": [
+   [
+    "Artis, blaffen van een zeehond - SoundCloud - Beeld en Geluid.ogg",
+    1.0,
+    1.7
+   ],
+   [
+    "Artis, blaffen van een zeehond - SoundCloud - Beeld en Geluid.ogg",
+    1.0,
+    1.7,
+    {
+     "at": 0.85,
+     "rate": 0.94,
+     "db": -2
+    }
+   ],
+   [
+    "Artis, blaffen van een zeehond - SoundCloud - Beeld en Geluid.ogg",
+    1.0,
+    1.7,
+    {
+     "at": 1.9,
+     "rate": 1.05,
+     "db": -1
+    }
+   ]
+  ],
+  "lo": 90,
+  "dn": 10,
+  "fade": [
+   0.03,
+   0.12
+  ]
+ },
+ "golden_eagle": {
+  "who": "Беркут",
+  "src": [
+   [
+    "Golden Eagle (Aquila chrysaetos) (W1CDR0001387 BD6).ogg",
+    9.55,
+    14.95
+   ]
+  ],
+  "lo": 900,
+  "dn": 10
+ },
+ "eagle_owl": {
+  "who": "Филин",
+  "src": [
+   [
+    "Bubo bubo - Eurasian Eagle-Owl XC461330.mp3",
+    2.6,
+    3.75
+   ],
+   [
+    "Bubo bubo - Eurasian Eagle-Owl XC461330.mp3",
+    8.6,
+    9.8,
+    {
+     "at": 2.5
+    }
+   ],
+   [
+    "Bubo bubo - Eurasian Eagle-Owl XC461330.mp3",
+    15.45,
+    16.7,
+    {
+     "at": 5.1
+    }
+   ]
+  ],
+  "lo": 170,
+  "hi": 1100,
+  "dn": 16,
+  "fade": [
+   0.08,
+   0.3
+  ]
+ },
+ "vulture": {
+  "who": "Белоголовый сип",
+  "src": [
+   [
+    "Buitre leonado (Gyps fulvus).wav",
+    1.45,
+    4.15
+   ],
+   [
+    "Buitre leonado (Gyps fulvus).wav",
+    56.0,
+    58.95,
+    {
+     "at": 3.0
+    }
+   ]
+  ],
+  "lo": 650,
+  "hi": 7000,
+  "dn": 14,
+  "fade": [
+   0.05,
+   0.25
+  ]
+ },
+ "x_hippogriff": {
+  "who": "беркут и лошадь",
+  "src": [
+   [
+    "Golden Eagle (Aquila chrysaetos) (W1CDR0001387 BD6).ogg",
+    11.65,
+    12.25,
+    {
+     "rate": 0.6,
+     "lo": 800,
+     "db": -1
+    }
+   ],
+   [
+    "Golden Eagle (Aquila chrysaetos) (W1CDR0001387 BD6).ogg",
+    13.2,
+    13.75,
+    {
+     "at": 0.95,
+     "rate": 0.55,
+     "lo": 800,
+     "db": -1
+    }
+   ],
+   [
+    "Het hinniken van een paard - SoundCloud - Beeld en Geluid.ogg",
+    20.8,
+    23.3,
+    {
+     "at": 1.75,
+     "rate": 0.9,
+     "lo": 90,
+     "fade": [
+      0.03,
+      0.3
+     ]
+    }
+   ]
+  ],
+  "dn": 8
+ },
+ "x_ptera": {
+  "who": "беркут и белоголовый сип, замедленные вдвое",
+  "src": [
+   [
+    "Golden Eagle (Aquila chrysaetos) (W1CDR0001387 BD6).ogg",
+    11.6,
+    14.1,
+    {
+     "rate": 0.46,
+     "lo": 700,
+     "fade": [
+      0.03,
+      0.5
+     ]
+    }
+   ],
+   [
+    "Buitre leonado (Gyps fulvus).wav",
+    56.0,
+    58.4,
+    {
+     "rate": 0.5,
+     "lo": 500,
+     "hi": 6000,
+     "db": -5,
+     "fade": [
+      0.3,
+      0.8
+     ]
+    }
+   ]
+  ],
+  "dn": 12
+ },
+ "x_ikran": {
+  "who": "косатка и беркут",
+  "src": [
+   [
+    "Killer whale.ogg",
+    7.35,
+    10.85,
+    {
+     "rate": 0.82,
+     "lo": 320,
+     "dn": 18,
+     "fade": [
+      0.05,
+      0.4
+     ]
+    }
+   ],
+   [
+    "Golden Eagle (Aquila chrysaetos) (W1CDR0001387 BD6).ogg",
+    12.5,
+    14.1,
+    {
+     "at": 0.5,
+     "rate": 0.55,
+     "lo": 800,
+     "dn": 10,
+     "db": -3
+    }
+   ]
+  ]
+ },
+ "x_direhorse": {
+  "who": "лошадь, замедленная в полтора раза",
+  "src": [
+   [
+    "Het hinniken van een paard - SoundCloud - Beeld en Geluid.ogg",
+    13.3,
+    16.1
+   ]
+  ],
+  "rate": 0.66,
+  "lo": 60,
+  "fade": [
+   0.03,
+   0.5
+  ]
+ },
+ "x_raptor": {
+  "who": "гепард, косатка и беркут",
+  "src": [
+   [
+    "Acoustic-Structure-and-Contextual-Use-of-Calls-by-Captive-Male-and-Female-Cheetahs-(Acinonyx-pone.0158546.s001.oga",
+    12.1,
+    13.75,
+    {
+     "rate": 0.55,
+     "lo": 90
+    }
+   ],
+   [
+    "Killer whale.ogg",
+    0.65,
+    1.4,
+    {
+     "at": 1.55,
+     "rate": 0.62,
+     "lo": 320,
+     "dn": 18,
+     "db": 1
+    }
+   ],
+   [
+    "Golden Eagle (Aquila chrysaetos) (W1CDR0001387 BD6).ogg",
+    11.65,
+    12.25,
+    {
+     "at": 1.6,
+     "rate": 0.36,
+     "lo": 600,
+     "db": -2
+    }
+   ],
+   [
+    "Acoustic-Structure-and-Contextual-Use-of-Calls-by-Captive-Male-and-Female-Cheetahs-(Acinonyx-pone.0158546.s001.oga",
+    12.1,
+    13.0,
+    {
+     "at": 3.2,
+     "rate": 0.5,
+     "lo": 90,
+     "db": -2,
+     "fade": [
+      0.05,
+      0.4
+     ]
+    }
+   ]
+  ],
+  "dn": 8
+ },
+ "x_stego": {
+  "who": "зубр и лось, замедленные вдвое",
+  "src": [
+   [
+    "Various.ungulates.ogg",
+    21.2,
+    24.1,
+    {
+     "rate": 0.6,
+     "lo": 40,
+     "fade": [
+      0.05,
+      0.5
+     ]
+    }
+   ],
+   [
+    "Moose mate.ogg",
+    56.4,
+    59.45,
+    {
+     "at": 0.4,
+     "rate": 0.5,
+     "lo": 80,
+     "hi": 2200,
+     "dn": 16,
+     "q": 40,
+     "db": -2,
+     "fade": [
+      0.4,
+      0.8
+     ]
+    }
+   ]
+  ]
  }
 }

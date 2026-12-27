@@ -8,8 +8,8 @@ export const VOICE = {
   brown_bear: { s: 'brown_bear', far: 6 }, polar_bear: kin('brown_bear', 'Звучит ближайший родич белого медведя, бурый', { r: .92, far: 6 }),
   zebra: { s: 'zebra' }, przewalski: kin('horse', 'Звучит ближайший родич, домашняя лошадь'), giraffe: { s: 'giraffe' }, saiga: kin('springbok', 'Звучит антилопа-прыгун: сайгак тоже кричит в нос'), oryx: kin('springbok', 'Звучит другая антилопа, прыгун', { r: .8 }), wildebeest: kin('bull', 'Звучит дальний родич гну, домашний бык', { r: 1.1 }),
   red_deer: { s: 'red_deer', far: 7 }, moose: { s: 'moose', far: 6 }, reindeer: kin('fallow', 'Звучит лань: северный олень хоркает похоже'), megaloceros: kin('fallow', 'Большерогого оленя уже не услышать. Вместо него ближайший живой родич, лань, только басом', { r: .72, far: 7 }),
-  bison: { s: 'bison' }, yak: kin('bison', 'Звучит зубр: як тоже не мычит, а хрюкает', { r: .9 }), musk_ox: kin('sheep', 'Звучит родич овцебыка, овца, только басом', { r: .55 }), ibex: kin('goat', 'Звучит родич козерога, домашняя коза'), boar: { s: 'boar' },
-  elephant: { s: 'elephant', far: big }, mammoth: kin('elephant', 'Голос мамонта неизвестен. Вместо него слон, чуть ниже обычного', { r: .82, far: big }), hippo: { s: 'hippo', far: 7 }, camel: { s: 'camel' },
+  bison: { s: 'bison' }, yak: kin('bison', 'Звучит зубр: як тоже не мычит, а хрюкает', { r: .9 }), musk_ox: kin('sheep', 'Звучит родич овцебыка, овца, только басом', { r: .55 }), ibex: kin('goat', 'Звучит родич козерога, домашняя коза'), boar: kin('boar', 'Звучит домашняя свинья, потомок кабана'),
+  elephant: { s: 'elephant', far: big }, mammoth: kin('elephant', 'Голос мамонта неизвестен. Вместо него слон, чуть ниже обычного', { r: .82, far: big }), hippo: { s: 'hippo', far: 7 }, camel: kin('camel', 'Звучит двугорбый родич дромадера, бактриан'),
   koala: { s: 'koala' }, gorilla: kin('chimp', 'Свободной записи гориллы не нашлось. Звучит шимпанзе'), capybara: { s: 'capybara' }, marmot: kin('marmot', 'Звучит альпийский сурок'), meerkat: kin('mongoose', 'Звучит родич суриката, полосатый мангуст'), squirrel: { s: 'squirrel' }, hedgehog: kin('hedgehog', 'Звучит европейский ёж'), badger: { s: 'badger' },
   walrus: kin('elephant_seal', 'Звучит другой великан среди ластоногих, морской слон', { far: 6 }), seal: kin('seal', 'Звучит ближайший родич ларги, обыкновенный тюлень'), seal_pup: kin('seal_pup', 'Звучит детёныш обыкновенного тюленя'),
   emu: { s: 'emu' }, penguin: { s: 'penguin' }, penguin_chick: { s: 'penguin_chick' }, flamingo: { s: 'flamingo' }, heron: { s: 'heron' }, crane: { s: 'crane' }, toucan: { s: 'toucan' }, macaw: { s: 'macaw' }, macaw_fly: { s: 'macaw' }, cockatoo: { s: 'cockatoo' },
@@ -29,6 +29,6 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 /** Подпись под табличкой: чей это голос и кто его записал. */
 export function voiceNote(n) {
   const w = VOICE[n]; if (!w) return ''; const c = CL.clips[w.s]; if (!c) return w.t + '.';
-  const S = c.c.map(i => CL.src[i]), mix = w.s.startsWith('x_') ? `Голос ${S.length > 1 ? 'собран из настоящих' : 'сделан из настоящего'}: ${S.map(x => x[4][0].toLowerCase() + x[4].slice(1)).join(', ')}. ` : '';
+  const S = c.c.map(i => CL.src[i]), mix = c.w ? `Голос ${S.length > 1 ? 'собран из настоящих' : 'сделан из настоящего'}: ${c.w}. ` : '';
   return `${w.t ? w.t + '. ' : ''}${mix}${S.length > 1 ? 'Записали' : 'Записал'}: ${S.map(([f, a, l]) => `<a href="${page(f)}" target="_blank" rel="noopener">${esc(a)}, ${l}</a>`).join('; ')}.`;
 }

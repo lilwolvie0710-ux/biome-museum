@@ -11,7 +11,7 @@
   "author": "schots",
   "lic": "CC0",
   "link": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "who": "Амурский тигр"
+  "who": "Тигр"
  },
  "Jaguar saw.flac": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b4/Jaguar_saw.flac/Jaguar_saw.flac.mp3",
@@ -30,7 +30,7 @@
  "Wolf howls.ogg": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/87/Wolf_howls.ogg/Wolf_howls.ogg.mp3",
   "author": "U.S. Fish and Wildlife Service",
-  "lic": "Public domain",
+  "lic": "общественное достояние",
   "link": "",
   "who": "Волк"
  },
@@ -51,8 +51,127 @@
  "Fennec Singing.ogg": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5f/Fennec_Singing.ogg/Fennec_Singing.ogg.mp3",
   "author": "Eosin-Y",
-  "lic": "Public domain",
+  "lic": "общественное достояние",
   "link": "",
   "who": "Фенек"
+ },
+ "Elephant voice - trumpeting.ogg": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/40/Elephant_voice_-_trumpeting.ogg/Elephant_voice_-_trumpeting.ogg.mp3",
+  "author": "தகவலுழவன்",
+  "lic": "CC0",
+  "link": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "who": "Азиатский слон"
+ },
+ "Yellowstone sound library - Grizzly Bears Roar - 001.mp3": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ef/Yellowstone_sound_library_-_Grizzly_Bears_Roar_-_001.mp3/Yellowstone_sound_library_-_Grizzly_Bears_Roar_-_001.mp3.ogg",
+  "author": "NPS & MSU Acoustic Atlas / Jennifer Jerrett",
+  "lic": "общественное достояние",
+  "link": "",
+  "who": "Бурый медведь"
+ },
+ "Het hinniken van een paard - SoundCloud - Beeld en Geluid.ogg": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/32/Het_hinniken_van_een_paard_-_SoundCloud_-_Beeld_en_Geluid.ogg/Het_hinniken_van_een_paard_-_SoundCloud_-_Beeld_en_Geluid.ogg.mp3",
+  "author": "Beeld en Geluid",
+  "lic": "CC BY-SA 3.0",
+  "link": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "who": "Лошадь"
+ },
+ "Giraffe Hum.oga": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a8/Giraffe_Hum.oga/Giraffe_Hum.oga.mp3",
+  "author": "Anton Baotic, Florian Sicks and Angela S. Stoeger",
+  "lic": "CC BY-SA 4.0",
+  "link": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "who": "Жираф"
+ },
+ "Moose mate.ogg": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/fd/Moose_mate.ogg/Moose_mate.ogg.mp3",
+  "author": "Bwells",
+  "lic": "общественное достояние",
+  "link": "",
+  "who": "Лось"
+ },
+ "Various.ungulates.ogg": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/23/Various.ungulates.ogg/Various.ungulates.ogg.mp3",
+  "author": "LokYYs",
+  "lic": "CC BY-SA 4.0",
+  "link": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "who": "Бегемот, бык, зубр, ягнёнок"
+ },
+ "Humpback-Whale-Song-and-Foraging-Behavior-on-an-Antarctic-Feeding-Ground-pone.0051214.s001.oga": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/12/Humpback-Whale-Song-and-Foraging-Behavior-on-an-Antarctic-Feeding-Ground-pone.0051214.s001.oga/Humpback-Whale-Song-and-Foraging-Behavior-on-an-Antarctic-Feeding-Ground-pone.0051214.s001.oga.mp3",
+  "author": "Stimpert A, Peavey L, Friedlaender A, Nowacek D",
+  "lic": "CC BY 2.5",
+  "link": "https://creativecommons.org/licenses/by/2.5/",
+  "who": "Горбатый кит"
+ },
+ "Red Deer (Cervus elaphus) (W1CDR0001424 BD3).ogg": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9b/Red_Deer_%28Cervus_elaphus%29_%28W1CDR0001424_BD3%29.ogg/Red_Deer_%28Cervus_elaphus%29_%28W1CDR0001424_BD3%29.ogg.mp3",
+  "author": "British Library",
+  "lic": "CC BY-SA 4.0",
+  "link": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "who": "Благородный олень"
+ },
+ "Perception-of-Male-Caller-Identity-in-Koalas-(Phascolarctos-cinereus)-Acoustic-Analysis-and-pone.0020329.s001.ogv": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/be/Perception-of-Male-Caller-Identity-in-Koalas-%28Phascolarctos-cinereus%29-Acoustic-Analysis-and-pone.0020329.s001.ogv/Perception-of-Male-Caller-Identity-in-Koalas-%28Phascolarctos-cinereus%29-Acoustic-Analysis-and-pone.0020329.s001.ogv.240p.vp9.webm",
+  "author": "Charlton B, Ellis W, McKinnon A, Brumm J, Nilsson K, Fitch W",
+  "lic": "CC BY 2.5",
+  "link": "https://creativecommons.org/licenses/by/2.5/",
+  "who": "Коала"
+ },
+ "Alligatorbellow1.ogg": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1a/Alligatorbellow1.ogg/Alligatorbellow1.ogg.mp3",
+  "author": "U.S. Fish and Wildlife Service",
+  "lic": "общественное достояние",
+  "link": "",
+  "who": "Миссисипский аллигатор"
+ },
+ "Phoenicopterus roseus - Greater Flamingo XC432217.mp3": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5d/Phoenicopterus_roseus_-_Greater_Flamingo_XC432217.mp3/Phoenicopterus_roseus_-_Greater_Flamingo_XC432217.mp3.ogg",
+  "author": "Joost van Bruggen",
+  "lic": "CC BY-SA 4.0",
+  "link": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "who": "Розовый фламинго"
+ },
+ "Beluga vocalizations.ogg": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9f/Beluga_vocalizations.ogg/Beluga_vocalizations.ogg.mp3",
+  "author": "Recorded by Fisheries Research Agency, Japan, with contract support from NOAA to Hubbs-Sea",
+  "lic": "общественное достояние",
+  "link": "",
+  "who": "Белуха"
+ },
+ "Killer whale.ogg": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/79/Killer_whale.ogg/Killer_whale.ogg.mp3",
+  "author": "U.S. National Park Service",
+  "lic": "общественное достояние",
+  "link": "",
+  "who": "Косатка"
+ },
+ "Artis, blaffen van een zeehond - SoundCloud - Beeld en Geluid.ogg": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8b/Artis%2C_blaffen_van_een_zeehond_-_SoundCloud_-_Beeld_en_Geluid.ogg/Artis%2C_blaffen_van_een_zeehond_-_SoundCloud_-_Beeld_en_Geluid.ogg.mp3",
+  "author": "Beeld en Geluid",
+  "lic": "CC BY-SA 3.0",
+  "link": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "who": "Обыкновенный тюлень"
+ },
+ "Golden Eagle (Aquila chrysaetos) (W1CDR0001387 BD6).ogg": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/cf/Golden_Eagle_%28Aquila_chrysaetos%29_%28W1CDR0001387_BD6%29.ogg/Golden_Eagle_%28Aquila_chrysaetos%29_%28W1CDR0001387_BD6%29.ogg.mp3",
+  "author": "British Library",
+  "lic": "CC BY-SA 4.0",
+  "link": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "who": "Беркут"
+ },
+ "Bubo bubo - Eurasian Eagle-Owl XC461330.mp3": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/be/Bubo_bubo_-_Eurasian_Eagle-Owl_XC461330.mp3/Bubo_bubo_-_Eurasian_Eagle-Owl_XC461330.mp3.ogg",
+  "author": "Mirko Tomasi",
+  "lic": "CC BY-SA 4.0",
+  "link": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "who": "Филин"
+ },
+ "Buitre leonado (Gyps fulvus).wav": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e3/Buitre_leonado_%28Gyps_fulvus%29.wav/Buitre_leonado_%28Gyps_fulvus%29.wav.mp3",
+  "author": "Thomas SIGNEAU",
+  "lic": "CC BY-SA 4.0",
+  "link": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "who": "Белоголовый сип"
  }
 }
