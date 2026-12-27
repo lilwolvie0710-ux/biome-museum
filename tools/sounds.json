@@ -685,15 +685,35 @@
   "src": [
    [
     "Beluga vocalizations.ogg",
-    5.1,
-    10.35
+    5.35,
+    6.35,
+    {
+     "db": -2
+    }
+   ],
+   [
+    "Beluga vocalizations.ogg",
+    8.2,
+    10.2,
+    {
+     "at": 1.1
+    }
+   ],
+   [
+    "Beluga vocalizations.ogg",
+    13.0,
+    14.3,
+    {
+     "at": 3.2,
+     "db": -2
+    }
    ]
   ],
-  "lo": 650,
-  "dn": 20,
+  "lo": 700,
+  "dn": 26,
   "fade": [
-   0.2,
-   0.4
+   0.15,
+   0.25
   ]
  },
  "orca": {
@@ -1035,6 +1055,702 @@
      ]
     }
    ]
+  ]
+ },
+ "badger": {
+  "who": "Барсук",
+  "src": [
+   [
+    "European Badger (Meles meles) (W1CDR0001490 BD4).ogg",
+    3.75,
+    6.35
+   ]
+  ],
+  "lo": 150,
+  "dn": 14,
+  "fade": [
+   0.04,
+   0.3
+  ]
+ },
+ "toucan": {
+  "who": "Большой тукан",
+  "src": [
+   [
+    "Toco Toucan call (Ramphastos toco).ogg",
+    6.3,
+    9.6
+   ]
+  ],
+  "lo": 900,
+  "dn": 14,
+  "fade": [
+   0.05,
+   0.2
+  ]
+ },
+ "bat": {
+  "who": "Малый подковонос",
+  "src": [
+   [
+    "Petit rhinolophe.ogg",
+    2.35,
+    6.75
+   ]
+  ],
+  "lo": 500,
+  "dn": 16,
+  "fade": [
+   0.1,
+   0.3
+  ]
+ },
+ "clownfish": {
+  "who": "Томатный клоун",
+  "src": [
+   [
+    "Amphiprion frenatus aggressive sounds - journal.pone.0049179.s001.ogv",
+    1.2,
+    2.5
+   ],
+   [
+    "Amphiprion frenatus aggressive sounds - journal.pone.0049179.s001.ogv",
+    3.75,
+    4.65,
+    {
+     "at": 1.6
+    }
+   ],
+   [
+    "Amphiprion frenatus aggressive sounds - journal.pone.0049179.s001.ogv",
+    6.85,
+    7.45,
+    {
+     "at": 2.9
+    }
+   ]
+  ],
+  "lo": 250,
+  "dn": 14,
+  "fade": [
+   0.03,
+   0.1
+  ]
+ },
+ "crickets": {
+  "who": "Сверчки",
+  "src": [
+   [
+    "Crickets choir.ogg",
+    14,
+    31
+   ]
+  ],
+  "lo": 900,
+  "loop": 14,
+  "lufs": -21
+ },
+ "chimp": {
+  "who": "Шимпанзе",
+  "src": [
+   [
+    "Chimpanzee-Alarm-Call-Production-Meets-Key-Criteria-for-Intentionality-pone.0076674.s003.ogv",
+    7.75,
+    9.05
+   ],
+   [
+    "Chimpanzee-Alarm-Call-Production-Meets-Key-Criteria-for-Intentionality-pone.0076674.s003.ogv",
+    9.95,
+    11.8,
+    {
+     "at": 1.45
+    }
+   ]
+  ],
+  "lo": 260,
+  "dn": 10,
+  "fade": [
+   0.03,
+   0.15
+  ]
+ },
+ "zebra": {
+  "who": "Домашний осёл",
+  "src": [
+   [
+    "Домашний Осёл, Киприотский.ogg",
+    3.15,
+    9.45
+   ]
+  ],
+  "lo": 130,
+  "dn": 8,
+  "fade": [
+   0.04,
+   0.2
+  ]
+ },
+ "kookaburra": {
+  "who": "Кукабара",
+  "src": [
+   [
+    "LaughingKookaburra.ogg",
+    6.3,
+    15.0
+   ]
+  ],
+  "lo": 450,
+  "dn": 10,
+  "fade": [
+   0.2,
+   0.5
+  ]
+ },
+ "gull": {
+  "who": "Озёрная чайка",
+  "src": [
+   [
+    "Het krijsen van meeuwen - SoundCloud - Beeld en Geluid.ogg",
+    1.72,
+    6.9
+   ]
+  ],
+  "lo": 900,
+  "dn": 10,
+  "fade": [
+   0.05,
+   0.3
+  ]
+ },
+ "jungle": {
+  "who": "Джунгли Таиланда",
+  "src": [
+   [
+    "Sound of the jungle in Thailand.flac",
+    3.25,
+    28.0
+   ]
+  ],
+  "lo": 300,
+  "loop": 22,
+  "lufs": -22
+ },
+ "cockatoo": {
+  "who": "Малый корелла",
+  "src": [
+   [
+    "Cacatua sanguinea - Little Corella XC459074.mp3",
+    6.3,
+    7.1
+   ],
+   [
+    "Cacatua sanguinea - Little Corella XC459074.mp3",
+    2.8,
+    3.42,
+    {
+     "at": 1.0,
+     "db": -1
+    }
+   ],
+   [
+    "Cacatua sanguinea - Little Corella XC459074.mp3",
+    39.4,
+    40.5,
+    {
+     "at": 1.95
+    }
+   ],
+   [
+    "Cacatua sanguinea - Little Corella XC459074.mp3",
+    6.3,
+    7.1,
+    {
+     "at": 3.3,
+     "rate": 0.95,
+     "db": -1
+    }
+   ]
+  ],
+  "lo": 1300,
+  "dn": 18,
+  "q": 40,
+  "fade": [
+   0.05,
+   0.1
+  ]
+ },
+ "emu": {
+  "who": "Эму",
+  "src": [
+   [
+    "Emu vocalization.ogv",
+    0.06,
+    1.04
+   ],
+   [
+    "Emu vocalization.ogv",
+    0.06,
+    1.04,
+    {
+     "at": 1.2,
+     "rate": 0.95,
+     "db": -1
+    }
+   ]
+  ],
+  "lo": 60,
+  "dn": 8
+ },
+ "sperm_whale": {
+  "who": "Кашалот",
+  "src": [
+   [
+    "Sperm Whale Normal Clicks.ogg",
+    0.5,
+    7.4
+   ]
+  ],
+  "lo": 1300,
+  "dn": 12,
+  "fade": [
+   0.05,
+   0.3
+  ]
+ },
+ "heron": {
+  "who": "Серая цапля",
+  "src": [
+   [
+    "Grey Heron (Ardea cinerea) (W ARDEA CINEREA R1 C19).ogg",
+    16.0,
+    20.4
+   ]
+  ],
+  "lo": 230,
+  "dn": 12,
+  "fade": [
+   0.05,
+   0.25
+  ]
+ },
+ "penguin": {
+  "who": "Императорские пингвины",
+  "src": [
+   [
+    "Manchotiere hiver.ogv",
+    17.05,
+    21.0
+   ],
+   [
+    "Manchotiere hiver.ogv",
+    50.0,
+    54.2,
+    {
+     "at": 4.1
+    }
+   ]
+  ],
+  "lo": 230,
+  "dn": 8,
+  "fade": [
+   0.25,
+   0.5
+  ]
+ },
+ "penguin_chick": {
+  "who": "Птенцы императорского пингвина",
+  "src": [
+   [
+    "Manchotiere hiver.ogv",
+    37.6,
+    41.4
+   ]
+  ],
+  "lo": 1700,
+  "hi": 7000,
+  "dn": 8,
+  "fade": [
+   0.15,
+   0.35
+  ]
+ },
+ "dolphin": {
+  "who": "Афалина",
+  "src": [
+   [
+    "Dolfinarium, kreten van dolfijnen - SoundCloud - Beeld en Geluid.ogg",
+    1.45,
+    2.75
+   ],
+   [
+    "Dolfinarium, kreten van dolfijnen - SoundCloud - Beeld en Geluid.ogg",
+    13.65,
+    15.1,
+    {
+     "at": 1.7
+    }
+   ],
+   [
+    "Dolfinarium, kreten van dolfijnen - SoundCloud - Beeld en Geluid.ogg",
+    22.6,
+    23.8,
+    {
+     "at": 3.5
+    }
+   ]
+  ],
+  "lo": 450,
+  "dn": 10,
+  "fade": [
+   0.03,
+   0.3
+  ]
+ },
+ "frogs": {
+  "who": "Обыкновенные квакши",
+  "src": [
+   [
+    "11 boomkikker koor Hyla arborea choir.wav",
+    14.5,
+    37.5
+   ]
+  ],
+  "lo": 450,
+  "loop": 20,
+  "lufs": -22
+ },
+ "cicada": {
+  "who": "Ясеневые цикады",
+  "src": [
+   [
+    "Cicada orni.ogg",
+    7.0,
+    25.0
+   ]
+  ],
+  "lo": 1500,
+  "loop": 15,
+  "lufs": -24
+ },
+ "skylark": {
+  "who": "Полевой жаворонок",
+  "src": [
+   [
+    "Eurasian Skylark (Alauda arvensis) (W1CDR0001421 BD2).ogg",
+    21.6,
+    30.2
+   ]
+  ],
+  "lo": 1300,
+  "dn": 10,
+  "fade": [
+   0.2,
+   0.6
+  ]
+ },
+ "cuckoo": {
+  "who": "Обыкновенная кукушка",
+  "src": [
+   [
+    "Common Cuckoo (Cuculus canorus) (W1CDR0001463 BD1).ogg",
+    4.35,
+    11.9
+   ]
+  ],
+  "lo": 430,
+  "hi": 1050,
+  "dn": 12,
+  "fade": [
+   0.05,
+   0.3
+  ]
+ },
+ "raven": {
+  "who": "Ворон",
+  "src": [
+   [
+    "Common Raven (Corvus corax) (W1CDR0001449 BD6).ogg",
+    50.3,
+    54.45
+   ]
+  ],
+  "lo": 250,
+  "dn": 10,
+  "fade": [
+   0.05,
+   0.25
+  ]
+ },
+ "field": {
+  "who": "Полевые сверчки",
+  "src": [
+   [
+    "Gryllus campestris 02 (HS).ogg",
+    0.25,
+    6.65,
+    {
+     "at": 0,
+     "rate": 1,
+     "db": 0,
+     "fade": [
+      0.02,
+      0.02
+     ]
+    }
+   ],
+   [
+    "Gryllus campestris 02 (HS).ogg",
+    0.25,
+    6.65,
+    {
+     "at": 6.35,
+     "rate": 1,
+     "db": 0,
+     "fade": [
+      0.02,
+      0.02
+     ]
+    }
+   ],
+   [
+    "Gryllus campestris 02 (HS).ogg",
+    0.25,
+    6.65,
+    {
+     "at": 12.7,
+     "rate": 1,
+     "db": 0,
+     "fade": [
+      0.02,
+      0.02
+     ]
+    }
+   ],
+   [
+    "Gryllus campestris 02 (HS).ogg",
+    0.25,
+    6.65,
+    {
+     "at": 1.1,
+     "rate": 0.94,
+     "db": -7,
+     "fade": [
+      0.02,
+      0.02
+     ]
+    }
+   ],
+   [
+    "Gryllus campestris 02 (HS).ogg",
+    0.25,
+    6.65,
+    {
+     "at": 7.95,
+     "rate": 0.94,
+     "db": -7,
+     "fade": [
+      0.02,
+      0.02
+     ]
+    }
+   ],
+   [
+    "Gryllus campestris 02 (HS).ogg",
+    0.25,
+    6.65,
+    {
+     "at": 14.7,
+     "rate": 0.94,
+     "db": -7,
+     "fade": [
+      0.02,
+      0.02
+     ]
+    }
+   ],
+   [
+    "Gryllus campestris 02 (HS).ogg",
+    0.25,
+    6.65,
+    {
+     "at": 0.5,
+     "rate": 1.05,
+     "db": -9,
+     "fade": [
+      0.02,
+      0.02
+     ]
+    }
+   ],
+   [
+    "Gryllus campestris 02 (HS).ogg",
+    0.25,
+    6.65,
+    {
+     "at": 6.7,
+     "rate": 1.05,
+     "db": -9,
+     "fade": [
+      0.02,
+      0.02
+     ]
+    }
+   ],
+   [
+    "Gryllus campestris 02 (HS).ogg",
+    0.25,
+    6.65,
+    {
+     "at": 12.9,
+     "rate": 1.05,
+     "db": -9,
+     "fade": [
+      0.02,
+      0.02
+     ]
+    }
+   ]
+  ],
+  "lo": 1800,
+  "dn": 8,
+  "loop": 14,
+  "lufs": -25
+ },
+ "fallow": {
+  "who": "Лань",
+  "src": [
+   [
+    "Fallow Deer (Dama dama) (W1CDR0001444 BD17).ogg",
+    11.1,
+    16.95
+   ]
+  ],
+  "lo": 110,
+  "dn": 10,
+  "fade": [
+   0.05,
+   0.3
+  ]
+ },
+ "elephant_seal": {
+  "who": "Южный морской слон",
+  "src": [
+   [
+    "Zeeolifanten - SoundCloud - Beeld en Geluid.ogg",
+    1.25,
+    5.95
+   ]
+  ],
+  "lo": 70,
+  "dn": 8,
+  "fade": [
+   0.05,
+   0.3
+  ]
+ },
+ "crane": {
+  "who": "Журавли-красавки",
+  "src": [
+   [
+    "Grus virgo - Demoiselle Crane XC156368.mp3",
+    14.0,
+    20.0
+   ]
+  ],
+  "lo": 560,
+  "dn": 12,
+  "fade": [
+   0.1,
+   0.5
+  ]
+ },
+ "macaw": {
+  "who": "Красный ара",
+  "src": [
+   [
+    "Scarlet macaw 01.wav",
+    0.02,
+    0.62
+   ],
+   [
+    "Scarlet macaw 01.wav",
+    11.1,
+    11.95,
+    {
+     "at": 1.0
+    }
+   ],
+   [
+    "Scarlet macaw 01.wav",
+    12.5,
+    13.25,
+    {
+     "at": 2.3
+    }
+   ]
+  ],
+  "lo": 650,
+  "dn": 12,
+  "fade": [
+   0.02,
+   0.12
+  ]
+ },
+ "blackbird": {
+  "who": "Чёрный дрозд",
+  "src": [
+   [
+    "Common Blackbird (Turdus merula) (W1CDR0001425 BD22).ogg",
+    15.05,
+    18.1
+   ],
+   [
+    "Common Blackbird (Turdus merula) (W1CDR0001425 BD22).ogg",
+    35.25,
+    38.7,
+    {
+     "at": 4.0
+    }
+   ]
+  ],
+  "lo": 900,
+  "dn": 12,
+  "fade": [
+   0.1,
+   0.3
+  ]
+ },
+ "wildcat": {
+  "who": "Онцилла",
+  "src": [
+   [
+    "Artis, tijgerkat - SoundCloud - Beeld en Geluid.ogg",
+    19.85,
+    21.95
+   ],
+   [
+    "Artis, tijgerkat - SoundCloud - Beeld en Geluid.ogg",
+    30.6,
+    32.5,
+    {
+     "at": 2.3
+    }
+   ],
+   [
+    "Artis, tijgerkat - SoundCloud - Beeld en Geluid.ogg",
+    38.5,
+    39.95,
+    {
+     "at": 4.4
+    }
+   ]
+  ],
+  "lo": 240,
+  "hi": 5000,
+  "dn": 16,
+  "fade": [
+   0.06,
+   0.25
   ]
  }
 }
