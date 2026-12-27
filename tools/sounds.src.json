@@ -95,7 +95,7 @@
   "author": "LokYYs",
   "lic": "CC BY-SA 4.0",
   "link": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "who": "Бегемот, бык, зубр, ягнёнок"
+  "who": "Бегемот, бык, бизон, ягнёнок"
  },
  "Humpback-Whale-Song-and-Foraging-Behavior-on-an-Antarctic-Feeding-Ground-pone.0051214.s001.oga": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/12/Humpback-Whale-Song-and-Foraging-Behavior-on-an-Antarctic-Feeding-Ground-pone.0051214.s001.oga/Humpback-Whale-Song-and-Foraging-Behavior-on-an-Antarctic-Feeding-Ground-pone.0051214.s001.oga.mp3",
@@ -134,7 +134,7 @@
  },
  "Beluga vocalizations.ogg": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9f/Beluga_vocalizations.ogg/Beluga_vocalizations.ogg.mp3",
-  "author": "Recorded by Fisheries Research Agency, Japan, with contract support from NOAA to Hubbs-Sea",
+  "author": "Fisheries Research Agency, Japan / NOAA / Hubbs-SeaWorld Research Institute",
   "lic": "общественное достояние",
   "link": "",
   "who": "Белуха"
@@ -421,7 +421,7 @@
  },
  "Cri du chameau.wav": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b0/Cri_du_chameau.wav/Cri_du_chameau.wav.mp3",
-  "author": "J.P Longre. S. Mercier. M.Harry. P. Louisons. C. Ferry. G. Muys. K. Lens. B. Picard. V. Sa",
+  "author": "J.P Longre, S. Mercier, M. Harry, P. Louisons, C. Ferry, G. Muys, K. Lens, B. Picard, V. S",
   "lic": "CC BY-SA 3.0",
   "link": "https://creativecommons.org/licenses/by-sa/3.0/",
   "who": "Двугорбый верблюд"
@@ -614,5 +614,47 @@
   "lic": "CC BY 4.0",
   "link": "https://creativecommons.org/licenses/by/4.0/",
   "who": "Оропендола Монтесумы"
+ },
+ "Eastern Whipbird (Psophodes olivaceus) (W PSOPHODES OLIVACEUS R1 C2).ogg": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0d/Eastern_Whipbird_%28Psophodes_olivaceus%29_%28W_PSOPHODES_OLIVACEUS_R1_C2%29.ogg/Eastern_Whipbird_%28Psophodes_olivaceus%29_%28W_PSOPHODES_OLIVACEUS_R1_C2%29.ogg.mp3",
+  "author": "British Library",
+  "lic": "CC BY 4.0",
+  "link": "https://creativecommons.org/licenses/by/4.0/",
+  "who": "Восточный бичевой певун"
+ },
+ "Nucifraga caryocatactes - Spotted Nutcracker XC249299.mp3": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8c/Nucifraga_caryocatactes_-_Spotted_Nutcracker_XC249299.mp3/Nucifraga_caryocatactes_-_Spotted_Nutcracker_XC249299.mp3.ogg",
+  "author": "Zdeněk Vermouzek",
+  "lic": "CC BY-SA 4.0",
+  "link": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "who": "Кедровка"
+ },
+ "Barking Gecko (Ptenopus garrulus) (W1CDR0000666 BD5).ogg": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/40/Barking_Gecko_%28Ptenopus_garrulus%29_%28W1CDR0000666_BD5%29.ogg/Barking_Gecko_%28Ptenopus_garrulus%29_%28W1CDR0000666_BD5%29.ogg.mp3",
+  "author": "British Library",
+  "lic": "CC BY 4.0",
+  "link": "https://creativecommons.org/licenses/by/4.0/",
+  "who": "Лающий геккон"
+ },
+ "Erithacus rubecula - European Robin XC103717.mp3": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5b/Erithacus_rubecula_-_European_Robin_XC103717.mp3/Erithacus_rubecula_-_European_Robin_XC103717.mp3.ogg",
+  "author": "Alexander Kurthy",
+  "lic": "CC BY-SA 4.0",
+  "link": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "who": "Зарянка"
+ },
+ "Puff adder puffing.ogv": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7a/Puff_adder_puffing.ogv/Puff_adder_puffing.ogv.240p.vp9.webm",
+  "author": "Gouldingken",
+  "lic": "CC BY-SA 3.0",
+  "link": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "who": "Шумящая гадюка"
+ },
+ "Upupa epops - Eurasian Hoopoe XC108366.mp3": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b6/Upupa_epops_-_Eurasian_Hoopoe_XC108366.mp3/Upupa_epops_-_Eurasian_Hoopoe_XC108366.mp3.ogg",
+  "author": "Alexander Kurthy",
+  "lic": "CC BY-SA 4.0",
+  "link": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "who": "Удод"
  }
 }

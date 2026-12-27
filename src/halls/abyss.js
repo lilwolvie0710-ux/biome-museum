@@ -7,7 +7,7 @@ export default {
   sky: { top: '#04142a', mid: '#041226', hor: '#051a38', bot: '#030e20', botW: .6, cloud: 0, sunI: 0, halo: 0 }, envGround: '#02060e',
   fog: { d: .033, h: .02, col: '#051a38', sun: '#051a38', max: .99 }, exposure: 1.05, look: { bloom: 1.25, thr: .55, water: .8, sat: 1.15, vig: .6, con: 1.05 },
   ground: { layers: [{ t: 'sand_sea', size: 3.4, tint: '#a8b0b8' }, { t: 'rock_dark', size: 4 }, { t: 'mud', size: 3, tint: '#8a8a94' }], w: (x, z, y, sl) => { const n = fbm(x * .13, z * .13, 3); const v = Math.hypot(x + 14, z + 7); return [1, ss(9, 4, v + n * 5) * 2 + ss(.16, .35, sl) * 2, ss(.05, .3, n)]; } },
-  sound: { under: 1.5, hum: .35, bubbles: .12, life: [['sperm_whale', .4], ['humpback2', .2]], every: 14, bed: 'deep', reverb: .7 },
+  sound: { under: 1.5, hum: .35, bubbles: .12, life: [['sperm_whale', .4], ['humpback2', .2], ['humpback3', .2]], every: 14, bed: 'deep', reverb: .7 },
   async build(h) {
     const R = h.r; lamp(h, { col: '#cfe6ff', i: 74, d: 28, a: .62, pen: .85 }); const rk = await h.tex('rock_dark'), rm = surfMat(rk, { id: 'rock' });
     { // чёрные курильщики
