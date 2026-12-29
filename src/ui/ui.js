@@ -13,7 +13,7 @@ export const pano = id => `${BASE}pano/${id}.webp`;
 export const plural = (n, a, b, c) => { const m = n % 100, k = n % 10; return m > 10 && m < 20 ? c : k === 1 ? a : k > 1 && k < 5 ? b : c; };
 const PH = new Set(Object.keys(STATUS));
 void PH;
-export const ALL = [...new Set([...HALLS.map(h => h.id), 'museum', ...KORPUS.map(h => h.id)].flatMap(h => CENSUS[h] || []))];
+export const ALL = [...new Set([...HALLS.map(h => h.id), 'museum', ...KORPUS.map(h => h.id)].flatMap(h => CENSUS[h] || []))].filter(i => SP[i]);
 const HN = id => HALL[id]?.name || 'Атриум музея';
 
 export const ACH = [

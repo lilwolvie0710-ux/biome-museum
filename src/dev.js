@@ -1,11 +1,12 @@
 // Служебные крючки: скриншоты залов, миниатюры, панорамы, перепись видов. В обычной игре не загружаются.
+import { SP } from './data/species.js';
 export function install(g, Q, { THREE, U }) {
   const w = g.world, P = g.player, gfx = g.gfx; g.state = 'play'; g.save.set.bob = 0; if (!Q.has('ui')) document.getElementById('ui').style.display = 'none';
   const sim = n => { for (let i = 0; i < n; i++) { g.t += .033; U.uTime.value = g.t; w.update(.033, g.t, P.pos); } }, shot = () => { P.camera(.001, g.t, true); g.cam.updateMatrixWorld(); w.update(.001, g.t, P.pos); w.pre?.(gfx, g.cam); gfx.forceShadow = true; gfx.render(w.scene, g.cam, .001, g.t, w.sunDir); };
   sim(+(Q.get('sim') || 40)); if (Q.has('cam')) { const [x, y, z] = Q.get('cam').split(',').map(Number); P.pos.set(x, y - P.eye, z); } P.speed = 0; P.bob = 0; P.zoom = +(Q.get('zoom') || 1); P.fk = P.zoom; if (Q.has('look')) { const [x, y, z] = Q.get('look').split(',').map(Number), dx = x - P.pos.x, dy = y - P.pos.y - P.eye, dz = z - P.pos.z; P.yaw = Math.atan2(-dx, -dz); P.pitch = Math.atan2(dy, Math.hypot(dx, dz)); }
   if (Q.has('at')) { const L = w.animals.filter(a => a.name === Q.get('at') || a.o.id === Q.get('at')), a = L[+(Q.get('n') || 0)]; if (a) { const D = +(Q.get('dist') || 1.9) * Math.max(...a.meta.s) * a.scale + .6, an = a.yaw + (+(Q.get('ang') || 35)) * Math.PI / 180; const x = a.pos.x + Math.sin(an) * D, z = a.pos.z + Math.cos(an) * D; const y = Math.max(a.pos.y + a.top * .75, w.h(x, z) + .3); P.pos.set(x, y - P.eye, z); const dy = a.pos.y + a.top * .5 - y; P.yaw = Math.atan2(x - a.pos.x, z - a.pos.z); P.pitch = Math.atan2(dy, D); } }
   shot(); shot(); g.sim = sim; g.shot = shot; g.THREE = THREE;
-  g.census = () => [...new Set(w.poi.filter(p => !p.act && !p.label).map(p => p.id))];
+  g.census = () => [...new Set(w.poi.filter(p => !p.act && !p.label && SP[p.id]).map(p => p.id))];
   g.keysList = () => [...w.keys].flatMap(k => { const [t, n] = [k[0], k.slice(2)]; return t === 't' ? [n] : t === 'a' ? [`animals/${n}.glb`] : [`models/${n}.glb`]; });
   /** Равнопромежуточная панорама из точки. */
   g.pano = (x, y, z, W = 1536, q = .8) => {

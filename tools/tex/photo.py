@@ -47,7 +47,6 @@ T = dict(
     corrugated=('corrugated_iron', 'src', dict(k=1.0, s=.9, lf=.5, n=1.0, r=.6)),
     rooftile=('clay_roof_tiles_02', 'src', dict(k=1.0, s=1.0, lf=.5, n=1.1, r=.85)),
     castle=('castle_brick_07', 'src', dict(k=1.0, s=1.0, lf=.5, n=1.1, r=.9)),
-    leather=('leather_red_02', 'src', dict(k=1.0, s=1.0, lf=.5, n=1.0, r=.5)),
     hessian=('hessian_230', 'src', dict(k=1.0, s=1.0, lf=.5, n=1.0, r=.95)),
     tiles=('long_white_tiles', 'src', dict(k=1.0, s=1.0, lf=.5, n=1.0, r=.3)),
     terrazzo=('terrazzo_tiles', 'src', dict(k=1.0, s=1.0, lf=.3, n=1.0, r=.35)),

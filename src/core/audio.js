@@ -124,7 +124,7 @@ export class Audio {
   /** Голос животного: запись или, у выдуманных, синтез. an — сам зверь, чтобы пасть двигалась в такт. */
   async voice(name, pos, sc = 1, an = null) {
     const w = VOICE[name]; if (!w || !this.c || this.c.state !== 'running') return; const T = this.c.currentTime, who = an || name; for (const o of this.on) if (o.who === who) this.hush(o);
-    if (SYN[w.s]) { const o = this.gain(w.v || 1); o.connect(this.at3(pos, w.far || 4.5)); an?.call(SYN[w.s](this, o, T)); return; }
+    if (SYN[w.s]) { const o = this.gain(w.v || 1); o.connect(this.at3(pos, w.far || 4.5)); const q = SYN[w.s](this, o, T); an?.call(q); return; }
     const e = await this.clip(w.s); if (!e || this.c.currentTime - T > 2.5) return; const k = (w.r || 1) * rr(.97, 1.03), p = this.at3(pos, w.far || 4.5); this.on.push(Object.assign(this.play(e.b, p, w.v || 1, k), { who, p, pos })); an?.call(e.b.duration / k, e.env, k);
   }
   /** Громкое событие в зале: гейзер, разряд, выстрел требушета. */

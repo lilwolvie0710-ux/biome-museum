@@ -3759,8 +3759,8 @@
   "src": [
    [
     "WWS Dentaldrill.ogg",
-    2,
-    7
+    28.2,
+    34.2
    ]
   ],
   "lo": 250,
@@ -3876,6 +3876,37 @@
   "dn": 6,
   "fade": [
    0.2,
+   1.5
+  ]
+ },
+ "rin": {
+  "who": "Рин, чаша-колокол буддийского храма",
+  "src": [
+   [
+    "Japanese rin played as struck idiophone.ogg",
+    2.2,
+    16.0
+   ]
+  ],
+  "lo": 200,
+  "dn": 8,
+  "fade": [
+   0.02,
+   2.5
+  ]
+ },
+ "shore": {
+  "who": "Прибой на камнях",
+  "src": [
+   [
+    "Water over rocks as tide recedes.ogg",
+    2.2,
+    13.2
+   ]
+  ],
+  "lo": 60,
+  "fade": [
+   0.8,
    1.5
   ]
  }
