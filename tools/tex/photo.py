@@ -37,6 +37,20 @@ T = dict(
     needles=('forest_leaves_04', (.35, .25, .15), dict(k=1.1, s=.8, lf=.6, n=1.0, r=.9)),
     planks=('old_planks_02', (.54, .445, .35), dict(k=1.0, s=.9, lf=.35, n=1.0, r=.84)),
     plaster=('plastered_wall', (.895, .863, .803), dict(k=.8, s=.5, lf=.7, n=1.0, r=.9)),
+    asphalt=('asphalt_02', 'src', dict(k=1.0, s=.8, lf=.6, n=1.0, r=.86)),
+    brick=('red_brick_03', 'src', dict(k=1.0, s=1.0, lf=.5, n=1.1, r=.88)),
+    cobble=('cobblestone_floor_04', 'src', dict(k=1.0, s=.9, lf=.6, n=1.1, r=.8)),
+    concrete=('concrete_floor_worn_001', 'src', dict(k=1.0, s=.8, lf=.6, n=1.0, r=.8)),
+    concrete2=('brushed_concrete', 'src', dict(k=1.0, s=.8, lf=.6, n=1.0, r=.7)),
+    plate=('metal_plate', 'src', dict(k=1.0, s=.8, lf=.5, n=1.0, r=.5)),
+    rust=('rusty_metal_02', 'src', dict(k=1.0, s=1.0, lf=.5, n=1.0, r=.75)),
+    corrugated=('corrugated_iron', 'src', dict(k=1.0, s=.9, lf=.5, n=1.0, r=.6)),
+    rooftile=('clay_roof_tiles_02', 'src', dict(k=1.0, s=1.0, lf=.5, n=1.1, r=.85)),
+    castle=('castle_brick_07', 'src', dict(k=1.0, s=1.0, lf=.5, n=1.1, r=.9)),
+    leather=('leather_red_02', 'src', dict(k=1.0, s=1.0, lf=.5, n=1.0, r=.5)),
+    hessian=('hessian_230', 'src', dict(k=1.0, s=1.0, lf=.5, n=1.0, r=.95)),
+    tiles=('long_white_tiles', 'src', dict(k=1.0, s=1.0, lf=.5, n=1.0, r=.3)),
+    terrazzo=('terrazzo_tiles', 'src', dict(k=1.0, s=1.0, lf=.3, n=1.0, r=.35)),
     coral_rock=('coral_mud_01', 'own', dict(k=.8, s=.5, lf=.7, n=1.1, r=.9)),
 )
 HEAVY = dict(gravel=66, leaves=64, jungle=64, needles=62, dirt=70, clay=72, coral_rock=68)
@@ -50,6 +64,7 @@ def make(name, out):
     if 'fl' in o: L = np.maximum(L, o['fl']); c = np.repeat(L, 3, -1)     # чистый снег: без тёмных следов и веточек
     c = L ** o['k'] * np.maximum(c / L, 1e-3) ** o['s']
     if mean == 'own': f = lin(np.asarray(Image.open(ROOT / 'raw/tex_own' / f'{name}_a.webp').convert('RGB').resize((N, N)), np.float32) / 255); t = np.stack([gaussian_filter(f[..., i], N / 73, mode='wrap') for i in range(3)], -1); want = f.mean((0, 1))
+    elif mean == 'src': want = m; t = want
     else: want = lin(np.array(mean, np.float32)); t = want
     c = c * t
     for _ in range(3): c = np.clip(c * (want / c.mean((0, 1))), 0, 1)     # после обрезки тон держим точно

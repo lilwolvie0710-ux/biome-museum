@@ -60,6 +60,7 @@ export const TREES = {
   mangrove: { bark: 'bark_smooth', leaf: 'mangrove', h: [6, 8.5], r: .20, bare: .45, n: [8, 4], el: [.2, .8], len: .50, card: 1.6, k: 3, wob: .4, crown: .8, stilt: 9 },
   willow: { bark: 'bark_oak', leaf: 'broad', h: [9, 11], r: .42, bare: .25, n: [9, 4], el: [.35, .9], len: .46, card: 1.5, k: 2, wob: .3, crown: .9, hang: 'willow' },
   baobab: { bark: 'bark_smooth', leaf: 'broad', h: [11, 13], r: 1.75, baobab: 1, n: [11, 5], el: [.25, .9], len: .34, card: 1.25, k: 2, wob: .3, crown: .7 },
+  grandidier: { bark: 'bark_smooth', leaf: 'broad', h: [14, 17], r: 1.12, baobab: 1, n: [12, 5], el: [.05, .55], len: .24, card: 1.2, k: 3, wob: .25, crown: .7 },
   spruce: { bark: 'bark_pine', leaf: 'spruce', h: [11, 17], r: .22, conifer: 1, w: .20, card: 1, droop: .32, step: .52, low: .10 },
   fir: { bark: 'bark_pine', leaf: 'spruce', h: [8, 12], r: .20, conifer: 1, w: .25, card: 1, droop: .10, step: .50, low: .06 },
   larch: { bark: 'bark_pine', leaf: 'larch', h: [10, 15], r: .20, conifer: 1, w: .19, card: 1, droop: .06, step: .75, low: .16 },

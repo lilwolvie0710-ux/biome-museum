@@ -2,7 +2,7 @@
 export const RA = 15, RC = 12.4, HC = 8.6, HW = 5, HS = 5.4, VH = 2.8, P0 = 20, PZ = 8, PW = 2.9, PH = 4.1, REC = .42, ZS = 16;
 export const OW = 3.7, OH = 7.7, NW = 2.7, NH = 6.3;                       // арка крыла: полуширина и высота; арка ниши
 export const DOME = { R: 12, y: 13.6, oc: 5 }, SUNDIR = [-.16, .955, .25];
-export const WG = { S: { a: 0, n: 4 }, E: { a: Math.PI / 2, n: 3 }, N: { a: Math.PI, n: 3 }, W: { a: -Math.PI / 2, n: 3 } };
+export const WG = { S: { a: 0, n: 4 }, E: { a: Math.PI / 2, n: 4 }, N: { a: Math.PI, n: 4 }, W: { a: -Math.PI / 2, n: 4 } };
 export const zEnd = w => P0 + (WG[w].n - 1) * PZ + 4.6;
 /** Из системы крыла (z — от центра наружу, x — поперёк) в мир. */
 export const toW = (w, x, z) => { const a = typeof w === 'number' ? w : WG[w].a, c = Math.cos(a), s = Math.sin(a); return [x * c + z * s, -x * s + z * c]; };
