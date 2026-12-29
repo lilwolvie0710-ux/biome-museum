@@ -3909,5 +3909,205 @@
    0.8,
    1.5
   ]
+ },
+ "fireworks": {
+  "who": "Салют",
+  "src": [
+   [
+    "Fireworks nijmegen 2009.ogg",
+    11.0,
+    24.0
+   ]
+  ],
+  "lo": 40,
+  "fade": [
+   0.05,
+   2.0
+  ]
+ },
+ "orenda": {
+  "who": "Двигатель «Оренда» истребителя «Сейбр»",
+  "src": [
+   [
+    "Musée défense aérienne - Orenda turbojet.ogg",
+    1.6,
+    13.6
+   ]
+  ],
+  "lo": 60,
+  "fade": [
+   0.3,
+   1.5
+  ]
+ },
+ "ge404": {
+  "who": "Турбореактивный двигатель GE F404",
+  "src": [
+   [
+    "Musée défense aérienne - GE-404 turbojet.ogg",
+    2.0,
+    14.0
+   ]
+  ],
+  "lo": 60,
+  "fade": [
+   0.5,
+   1.5
+  ]
+ },
+ "chinook": {
+  "who": "Вертолёт «Чинук» над Лондоном",
+  "src": [
+   [
+    "Chinook helicopter flying over Greenwich in London.ogg",
+    36.0,
+    54.0
+   ]
+  ],
+  "lo": 40,
+  "dn": 6,
+  "fade": [
+   1.0,
+   2.0
+  ]
+ },
+ "dive": {
+  "who": "Сигнал «Срочное погружение»",
+  "src": [
+   [
+    "Alarm - Diving - H8.ogg",
+    0,
+    4.05
+   ]
+  ],
+  "lo": 120,
+  "fade": [
+   0.03,
+   0.2
+  ]
+ },
+ "tank": {
+  "who": "Танк K2 «Чёрная пантера»",
+  "src": [
+   [
+    "대한민국 육군 K2 흑표전차 탱크 기동장면.webm",
+    24.2,
+    37.2
+   ]
+  ],
+  "lo": 35,
+  "fade": [
+   0.6,
+   1.5
+  ]
+ },
+ "cannon": {
+  "who": "Холостой выстрел 25-фунтовой гаубицы",
+  "src": [
+   [
+    "25 pounder firing a blank.ogv",
+    7.0,
+    10.4
+   ]
+  ],
+  "lo": 30,
+  "fade": [
+   0.05,
+   0.8
+  ]
+ },
+ "noongun": {
+  "who": "Полуденная пушка в Кейптауне",
+  "src": [
+   [
+    "Cape Town Noon Gun.ogv",
+    11.85,
+    14.4
+   ]
+  ],
+  "lo": 30,
+  "fade": [
+   0.05,
+   0.9
+  ]
+ },
+ "spitfire": {
+  "who": "«Спитфайр» пролетает над аэродромом",
+  "src": [
+   [
+    "Spitfire fly past at RAF Halton.ogg",
+    2.5,
+    18.0
+   ]
+  ],
+  "lo": 45,
+  "dn": 6,
+  "fade": [
+   1.0,
+   2.0
+  ]
+ },
+ "leopard": {
+  "who": "«Леопарды 2» на параде в Турку",
+  "src": [
+   [
+    "Lippujuhlan päivän paraati 2016 19 Panssariprikaati.webm",
+    2.0,
+    15.0
+   ]
+  ],
+  "lo": 45,
+  "dn": 4,
+  "fade": [
+   0.8,
+   2.0
+  ]
+ },
+ "gvozdika": {
+  "who": "Гаубицы 2С1 «Гвоздика» на параде в Турку",
+  "src": [
+   [
+    "Lippujuhlan päivän paraati 2016 19 Panssariprikaati.webm",
+    37.0,
+    50.0
+   ]
+  ],
+  "lo": 45,
+  "dn": 4,
+  "fade": [
+   0.8,
+   2.0
+  ]
+ },
+ "himars": {
+  "who": "Установка HIMARS поднимает пакет ракет",
+  "src": [
+   [
+    "Joint Warfighting Assessment 2019 - M142 HIMARS.webm",
+    9.0,
+    23.0
+   ]
+  ],
+  "lo": 45,
+  "dn": 4,
+  "fade": [
+   0.8,
+   2.0
+  ]
+ },
+ "merkava": {
+  "who": "Выстрел танка «Меркава»",
+  "src": [
+   [
+    "Merkava III Showoff.ogv",
+    1.3,
+    5.3
+   ]
+  ],
+  "lo": 30,
+  "fade": [
+   0.05,
+   1.2
+  ]
  }
 }

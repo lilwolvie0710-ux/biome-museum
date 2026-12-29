@@ -41,6 +41,23 @@ Object.assign(VOICE, {
 });
 /** Столик со стетоскопом в зале медицины и бормашина. */
 Object.assign(VOICE, { st_heart: { s: 'heart', far: 6 }, st_hrun: { s: 'hrun', far: 6 }, st_murmur: { s: 'murmur', far: 6 }, st_wheeze: { s: 'wheeze', far: 6 }, st_crackles: { s: 'crackles', far: 6 }, st_dentist: { s: 'dentist', far: 6 } });
+/** Военный корпус. Своя запись есть у немногих машин, остальные говорят голосом ровесников и соседей по строю. */
+const many = (ids, o) => { for (const i of ids.split(' ')) VOICE['v_' + i] = o; };
+many('t72uz t80uz akatsiyauz giatsint pion gvozdika bat2 imr2 bmd1uz btrd nona is3 m48 t62 t64 t72 t55 m60 leclerc leo1 leo2 abrams challenger2 merkava altay ztz99 t90m t14 t3485 kv1 kv2 sherman tiger1 panther stug3 maus', { s: 'tank', far: 7, t: 'Звучит корейский танк K2 на учениях' });
+many('k2', { s: 'tank', far: 7, t: 'Тот самый танк на учениях корейской армии' });
+many('su25uz mig29uz su17uz l39uz me262 mig15 mig21 f104 f4 harrier f14 su27 rafale f35 j20 sr71', { s: 'jet', far: big, t: 'Мимо пролетает реактивный истребитель «Дракен»' });
+many('f86', { s: 'orenda', far: 7, t: 'Двигатель «Оренда»: его ставили на канадские «Сейбры»' });
+many('f117', { s: 'ge404', far: 7, t: 'Двигатель GE F404, как у «Ночного ястреба», на испытаниях' }); many('gripen', { s: 'ge404', far: 7, t: 'Двигатель GE F404: из него сделали мотор «Грипена»' });
+many('c295 an26uz tucanouz mushshak camel dr1 i16 hurricane bf109 p51 yak9 zero ju87 il2 b17 tb2 anka wingloong', { s: 'prop', far: big, t: 'Звучит другой винтовой самолёт' });
+many('mi35uz h215uz mi24 uh1 apache ka52 mi26', { s: 'helicopter', far: big, t: 'Звучит другой вертолёт' }); many('chinook', { s: 'chinook', far: big, t: '«Чинук» пролетает над Лондоном' }); many('osprey', { s: 'chinook', far: big, t: 'Звучит «Чинук»: у него тоже два больших винта' });
+many('uboat7 ohio akula', { s: 'dive', far: 7, t: 'Сигнал «Срочное погружение» с подводной лодки' }); many('yamato hood missouri nimitz bismarck burke hornet type055 degaulle hmsaurora', { s: 'foghorn', far: big, t: 'Звучит туманный горн с маяка' }); many('victory', { s: 'gulls', far: 7, t: 'Чайки над гаванью' });
+many('d30uz akatsiyauz giatsint pion nona', { s: 'cannon', far: big, t: 'Звучит холостой выстрел другой гаубицы, британской 25-фунтовой' }); many('victory', { s: 'noongun', far: big, t: 'Звучит полуденная пушка Кейптауна' });
+many('hurricane p51', { s: 'spitfire', far: big, t: 'Пролетает «Спитфайр»: у него тоже мотор «Мерлин»' }); many('bf109 yak9 ju87 il2', { s: 'spitfire', far: big, t: 'Звучит ровесник, британский «Спитфайр»' });
+many('leo2', { s: 'leopard', far: 7, t: 'Танки «Леопард 2» идут на параде' }); many('leo1 challenger2 altay leclerc', { s: 'leopard', far: 7, t: 'Звучит «Леопард 2» на параде' });
+many('gvozdika', { s: 'gvozdika', far: 7, t: '«Гвоздики» идут на параде' });
+many('merkava', { s: 'merkava', far: big, t: 'Танк «Меркава» стреляет на показательных учениях' }); many('himars', { s: 'himars', far: 7, t: 'Установка поднимает пакет ракет на учениях' });
+many('m270 bm13 uraganuz smerch grad pantsir buk irondome scud iskander tochkauz patriot s400 hq9uz hwasong17 tor', { s: 'himars', far: 7, t: 'Звучит другая установка, HIMARS: она поднимает пакет ракет' });
+VOICE.salute = { s: 'fireworks', far: 30, v: 1.3 };
 /** Голоса, которых в природе нет: их делает сам браузер (core/audio.js). */
 const MADE = ['ent', 'droid', 'shroom', 'tesla'];
 for (const n in VOICE) if (!CL.clips[VOICE[n].s] && !MADE.includes(VOICE[n].s)) delete VOICE[n]; // записи нет — и кнопки «Голос» нет

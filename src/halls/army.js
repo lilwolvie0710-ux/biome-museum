@@ -13,13 +13,13 @@ export default {
   from: Object.fromEntries(PAV.map(([id, a]) => [id, [...at(a, 42), PI - a, 0]])), paths: [],
   sun: { dir: [-.46, .56, .52], col: '#ffe8c4', i: 3.5 }, amb: { sky: '#bcd4f0', gr: '#a08c6c', i: 1.35 }, sky: { top: '#2468c0', mid: '#80b4e8', hor: '#ecead8', cloud: .35, ridge: [.17, .075, .5, 0], ridgeC: '#8a9cb4', ridgeC2: '#a89878' }, envGround: '#a09078',
   fog: { d: .0028, h: .03, col: '#dcdccc' }, wind: [.8, .3, .3, .7], exposure: .90, look: { bloom: .5 },
-  ground: { layers: [{ t: 'asphalt', size: 5, tint: '#ffffff' }, { t: 'grass_dry', size: 3, tint: '#c8b888' }, { t: 'plaster', size: 7, tint: '#a8a08e' }, { t: 'tiles', size: 3, tint: '#dccfb4' }], w: (x, z) => { const d = pave(x, z), al = Math.abs(x) < 6.5 && z < 48 && z > -42 ? 1 : 0, ap = Math.abs(x) > 24 ? 1 : 0; return [d < 0 && !al && !ap ? 2 : 0, ss(-.1, .4, d) * 2, d < 0 && ap ? 2 : 0, d < 0 && al ? 2 : 0]; } },
+  ground: { layers: [{ t: 'asphalt', size: 5, tint: '#ffffff' }, { t: 'grass_dry', size: 3, tint: '#c8b888' }, { t: 'plaster', size: 7, tint: '#a8a08e' }, { t: 'tiles', size: 3, tint: '#dccfb4' }], w: (x, z) => { const d = pave(x, z), al = Math.abs(x) < 6.5 && z < 48 && z > -42 ? 1 : 0, ap = Math.abs(x) > 24 ? 1 : 0, k = ss(-.6, .6, d), p = 2 - 2 * k; return [!al && !ap ? p : 0, k * 2, ap ? p : 0, al ? p : 0]; } },
   sound: { wind: .22, birds: .2, life: [['skylark', .3], ['jet', .10], ['helicopter', .12]], every: 14, bed: 'warm', reverb: .2 }, voice: 1,
   async build(h) {
     const jobs = []; const U = (...a) => jobs.push(unit(h, ...a));
     LEFT.forEach((id, i) => U(id, -14.5, Z(i), PI / 2)); RIGHT.forEach((id, i) => U(id, 14.5, Z(i), -PI / 2));
     U('mi35uz', -35, 34, PI / 2, { col: 'plane' }); U('su25uz', -34, 16.5, PI / 2, { col: 'plane' }); U('mig29uz', -34.5, 2.5, PI / 2, { col: 'plane' }); U('su17uz', -35, -10.5, PI / 2, { col: 'plane' }); U('l39uz', -33, -23, PI / 2, { col: 'plane' });
-    U('c295', 38, 24, -PI / 2, { col: 'plane' }); U('h215uz', 34, 4, -PI / 2, { col: 'plane' }); U('tucanouz', 33, -8, -PI / 2, { col: 'plane' }); U('mushshak', 32, -20, -PI / 2, { col: 'plane' });
+    U('c295', 38, 24, -PI / 2, { col: 'plane' }); U('an26uz', 38, -7, -PI / 2, { col: 'plane' }); U('h215uz', 33, -24.5, -PI / 2, { col: 'plane' }); U('mushshak', 33, -31.5, -PI / 2, { col: 'plane' }); U('tucanouz', -32.5, -34.5, PI / 2, { col: 'plane' });
     { // «соколы» на постаментах у входа
       const G = new Geo(); for (const [id, x] of [['lochin', -9.4], ['lochind', 9.4]]) { plinth(G, x, 0, 41, 3.6, 2.6, 1.0, '#d8c8a4'); jobs.push(unit(h, id, x, 41, x < 0 ? .5 : -.5, { y: 1.0, col: 'none', sign: { x: x * .78, z: 42.6, yaw: 0, y: 0 } })); wallPts(h, x - 1.2, 41, x + 1.2, 41, 1.5); } props(h, G, { tex: await h.tex('marble'), rough: .6, id: 'pl' }); }
     // беспилотники кружат над плацем
@@ -43,7 +43,7 @@ export default {
     await pishtaq(h, M(0, 0, 53.4, 0, PI, 0), { w: 14, H: 12, aw: 5.4, ah: 7.4, title: 'ВОЕННЫЙ КОРПУС' }); for (const s of [-1, 1]) wallPts(h, s * 2.2, 51.4, s * 8.6, 52.2, .8);
     { // салют
       const G = new Geo(), x = 0, z = -22; plinth(G, x, 0, z, 1.3, 1.0, 1.0, '#d8c8a4'); props(h, G, { tex: await h.tex('marble'), rough: .6, id: 'pl' }); const B = new Geo(); B.cyl(.17, .21, .10, M(x, 1.05, z), '#c83a2a', 28); B.cyl(.26, .28, .05, M(x, 1.02, z), '#c9a24c', 28); props(h, B, { rough: .35, metal: .3 }); h.circle(x, z, .8); const fire = salute(h, 6); let w = 0; h.on(dt => { w -= dt; });
-      h.mark('salute', x, 1.0, z, .5, .5, { label: 'Праздничный салют', sub: 'Нажать кнопку', range: 4.5, act: g => { if (w > 0) return; w = 7; g.audio?.ui('click'); const r = h.r, L = []; for (let i = 0; i < 9; i++) L.push([.3 + i * .62 + r() * .2, (r() - .5) * 50, 24 + r() * 12, -46 + r() * 14]); fire(L); g.ui.toast('Салют!', 'Настоящий дают из пушек: холостой выстрел и ракета с огоньками', { icon: '' }); } }); }
+      h.mark('salute', x, 1.0, z, .5, .5, { label: 'Праздничный салют', sub: 'Нажать кнопку', range: 4.5, act: g => { if (w > 0) return; w = 7; g.audio?.ui('click'); g.audio?.voice?.('salute', V3(0, 18, -40)); const r = h.r, L = []; for (let i = 0; i < 9; i++) L.push([.3 + i * .62 + r() * .2, (r() - .5) * 50, 24 + r() * 12, -46 + r() * 14]); fire(L); g.ui.toast('Салют!', 'Настоящий дают из пушек: холостой выстрел и ракета с огоньками', { icon: '' }); } }); }
     { // деревья и тени: чинары вдоль ограды
       const L = []; for (let i = 0; i < 26; i++) { const a = i / 26 * TAU; if (Math.abs(Math.sin(a)) < .22 || Math.cos(a) < -.72) continue; L.push([Math.sin(a) * 60, Math.cos(a) * 60, .9 + h.r() * .35]); } await h.trees('broad', { at: L, variants: 3, far: 30, farR: [66, 100] }); }
     { // клумбы и фонари вдоль аллеи

@@ -10,7 +10,7 @@ export default {
   sun: { dir: [.42, .80, .30], col: '#fff0d8', i: 3.4 }, amb: { sky: '#dce4ec', gr: '#a89880', i: 2.9 }, sky: { top: '#3a74bc', mid: '#94bce0', hor: '#e8ecec', cloud: .5, ridge: [.08, .05, 0, 0], ridgeC: '#94a4ac' }, envGround: '#8a8070',
   fog: { d: .0035, h: .02, col: '#d4d0c4', max: .5 }, wind: [.3, .3, .2, .4], exposure: .98, look: { bloom: .55, vig: .26 },
   ground: { layers: [{ t: 'plaster', size: 6, tint: '#98948a' }, { t: 'dirt', size: 3, tint: '#f0e0c8' }, { t: 'cobble', size: 2.6, tint: '#f0e8dc' }, { t: 'gravel', size: 2, tint: '#a8a498' }], w: (x, z) => { if (Math.abs(x) > HW || Math.abs(z) > HL) return [0, 0, 0, 2]; const s = Math.abs(x) > 5.4; return s && z > 34.5 ? [0, 2, 0, 0] : s && z > 2.6 ? [0, 0, 2, 0] : [2, 0, 0, 0]; } },
-  sound: { room: .6, hum: .08, life: [['springhammer', .14], ['forge', .12]], every: 22, bed: 'cold', reverb: .55 }, voice: 1,
+  sound: { room: .6, hum: .08, life: [['springhammer', .14], ['tank', .10]], every: 22, bed: 'cold', reverb: .55 }, voice: 1,
   async build(h) {
     const c0 = h.collide.bind(h); h.collide = (p, q) => { c0(p, q); p.x = clamp(p.x, -HW + .6, HW - .6); p.z = clamp(p.z, -HL + .7, HL - .8); };
     h.plates ||= []; const jobs = []; L.forEach((id, i) => jobs.push(unit(h, id, -10.8, Z0 - i * PIT, PI / 2, { sign: { x: -4.7, z: Z0 - i * PIT - 1.9, yaw: PI / 2 } }))); R.forEach((id, i) => jobs.push(unit(h, id, 10.8, Z0 - i * PIT, -PI / 2, { sign: { x: 4.7, z: Z0 - i * PIT + 1.9, yaw: -PI / 2 } })));
