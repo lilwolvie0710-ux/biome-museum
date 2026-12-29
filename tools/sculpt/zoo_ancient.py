@@ -2,6 +2,7 @@
 import numpy as np
 from core import mix, ss, solid
 from registry import animal
+from zoo_birds import bird, plume
 from zoo_hoofed import ungulate
 from zoo_korpus import _s
 
@@ -359,4 +360,28 @@ def x_ulugbek():
     S.disp = disp
     S.paint = paint
     S.detail = lambda c: .0006 * c.noise(70, 3, 4)
+    return S
+
+
+@animal
+def ibis():
+    """Священный ибис: белый, голая чёрная голова и шея, серп клюва, чёрные перья на крестце."""
+    S = bird("ibis", 1.0, [(-.27, .42, .035, .035, .04), (-.17, .45, .082, .078, .085), (-.02, .49, .100, .092, .105), (.10, .53, .076, .072, .088), (.16, .56, .044, .044, .05)],
+             [(.11, .56, .050), (.20, .58, .030), (.25, .65, .024), (.235, .72, .021), (.245, .775, .021)], (.268, .790, .028, .027, .040),
+             [(.300, .788, .014, .015), (.355, .775, .011, .012), (.405, .742, .009, .010), (.440, .695, .007, .008), (.455, .648, .004, .005)], leg=(.040, -.02, .41, .22, .025, .0115, .02, -.02),
+             wing=[(.078, .56, .09, .026, .06), (.104, .51, -.04, .029, .080), (.090, .45, -.18, .025, .062), (.040, .39, -.30, .012, .024)],
+             tail=[(-.25, .41, .03, .02), (-.34, .36, .035, .010)], eye=((.0225, .796, .284, .0070), dict(iris="#3a1c12", lid=.05)), vox=.0060, tris=7000, tex=512, headr=.30)
+    for i, (x, z, y) in enumerate([(.030, -.34, .34), (.012, -.36, .30), (.046, -.31, .37)]):
+        S.tube(f"plume{i}", [(x, .47, -.16, .018, .012), (x * 1.25, .44, -.26, .017, .010), (x * 1.3, y, z, .006, .004)], bone="chest", k=.010, mirror=True, tag="plume")
+
+    def paint(c):
+        col = mix(solid(c, "#f2efe6"), "#ddd8c8", ss(-.2, .5, c.noise(14, 3, 2)))
+        col = mix(col, "#1c2026", c.tag("wing") * ss(.90, .97, c.t("wing")))
+        col = mix(col, "#20242e", c.tag("plume"))
+        col = mix(col, "#17171a", np.clip(c.tag("head") + c.tag("neck") * ss(.585, .605, c.y), 0, 1))
+        col = mix(col, "#141416", c.tag("beak"))
+        col = mix(col, "#26221f", c.tag("foot"))
+        return col
+    S.paint = paint
+    S.detail = lambda c: plume(c, 1.0, .024, .0014) * (1 - np.clip(c.tag("head", "beak") + c.tag("neck") * ss(.585, .605, c.y), 0, 1))
     return S
