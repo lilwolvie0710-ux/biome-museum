@@ -64,7 +64,7 @@ export class Assets {
       const v = e.v;
       if (v.isTexture) v.dispose();
       else if (v.a && v.a.isTexture) { v.a.dispose(); v.n.dispose(); }
-      else { v.lod?.slice(1).forEach(g => g.dispose()); v.fur?.geo.dispose(); v.fur?.mat.dispose(); v.items?.forEach(i => i.parts.forEach(p => { p.geo.dispose(); p.far?.dispose(); p.mat.dispose(); })); (v.scene || v).traverse?.(o => { if (o.geometry) o.geometry.dispose(); const m = o.material; if (m) { for (const x of ['map', 'normalMap']) m[x]?.dispose(); m.dispose(); } }); }
+      else { v.lod?.slice(1).forEach(g => g.dispose()); v.fur?.geo.dispose(); v.fur?.mat.dispose(); v.items?.forEach(i => i.parts.forEach(p => { p.geo.dispose(); p.far?.dispose(); p.mat.dispose(); })); (v.scene || v).traverse?.(o => { if (o.geometry) o.geometry.dispose(); const m = o.material; if (m) { for (const x of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'emissiveMap']) m[x]?.dispose(); [].concat(m).forEach(q => q.dispose?.()); } }); }
       this.cache.delete(k);
     }
   }

@@ -1,5 +1,6 @@
 // id|имя|латинское название|статус МСОП|где живёт|размеры|факты
 import { EXHIBITS } from './exhibits.js';
+import { VOEN } from './voen.js';
 const RAW = `
 lion|Лев|Panthera leo|VU|Саванны Африки, лес Гир в Индии|до 230 кг, до 2,5 м|Единственные кошки, которые живут семьями — прайдами. Рык слышен за 8 километров: так лев сообщает, чья это земля. Чем темнее грива, тем сильнее и сытее самец.
 lioness|Львица|Panthera leo|VU|Саванны Африки|до 160 кг|Почти вся охота в прайде — на львицах: они окружают добычу и нападают сообща. Котят растят вместе и кормят даже чужих.
@@ -312,5 +313,6 @@ fic_orni|Орнитоптер|Ornithopter|FIC|Арракис|размах 12 м|
 `;
 export const STATUS = { LC: ['Вызывает наименьшие опасения', '#5fa85a'], NT: ['Близок к уязвимому положению', '#9dbb4a'], VU: ['Уязвимый вид', '#e0b13a'], EN: ['Вымирающий вид', '#e5823a'], CR: ['На грани исчезновения', '#d9483b'], EW: ['Исчез в дикой природе', '#8a4fa0'], EX: ['Вымер', '#4a4a52'], X: ['Экспонат', '#c98f3a'], DD: ['Недостаточно данных', '#7c8a92'], NE: ['Не оценивался', '#7c8a92'], DOM: ['Одомашнен', '#8a7458'], FIC: ['Вымышленное существо', '#7a5ad8'] };
 export const SP = {};
+for (const l of VOEN.trim().split('\n')) { const [id, n, la, w, d, f, c] = l.split('|'), [a, q, u] = (c || '').split('~'); SP[id] = { id, n, la, s: 'X', w, d, f, m: u ? `Модель: <a href="https://sketchfab.com/3d-models/none-${u}" target="_blank" rel="noopener">${a.replace(/&/g, '&amp;').replace(/</g, '&lt;')}, ${q}</a>. Подготовил музей военной техники.` : 'Модель сделана для музея военной техники.' }; }
 for (const l of EXHIBITS.trim().split('\n')) { const [id, n, la, w, d, f] = l.split('|'); SP[id] = { id, n, la, s: 'X', w, d, f }; }
 for (const l of RAW.trim().split('\n')) { const [id, n, la, s, w, d, f] = l.split('|'); SP[id] = { id, n, la, s, w, d, f }; }
