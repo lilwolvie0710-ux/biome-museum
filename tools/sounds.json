@@ -4296,6 +4296,20 @@
    3.0
   ]
  },
+ "nile": {
+  "who": "Плеск воды у берега",
+  "src": [
+   [
+    "Water over rocks as tide recedes.ogg",
+    0.6,
+    17.4
+   ]
+  ],
+  "lo": 90,
+  "hi": 5200,
+  "loop": 14,
+  "lufs": -25
+ },
  "fountain2": {
   "who": "Фонтан в Тулузе",
   "src": [

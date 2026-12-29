@@ -166,7 +166,7 @@ export class Museum extends Hall {
   // ------------------------------------------------------------ камера и отражения
   spawn(from) { if (from === 'plaza') { const [x, z] = toW(NICHE.SE, 0, RA - 1.6); return [x, z, NICHE.SE, 0, .04]; } const s = this.slots.find(q => q.id === from); if (!s) return [0, 11.4, 0, 0, .10]; const [x, z] = toW(s.wing, s.s * (HW - 1.7), s.z - .5); return [x, z, s.yaw + PI + s.s * .5, 0, .02]; }
   cine(cam, t) { const a = .55 + t * .022, r = 10.4 + sin(t * .05) * .7; cam.position.set(sin(a) * r, 2.1 + sin(t * .07) * .5, cos(a) * r); cam.lookAt(sin(a + 1.35) * 1.6, 5.7 + sin(t * .06) * .5, cos(a + 1.35) * 1.6); cam.updateMatrixWorld(); }
-  welcome(g) { if (!Object.keys(g.save.visited).length) setTimeout(() => g.ui.toast('Добро пожаловать!', 'Двери в залы — в четырёх крыльях. Подскажет сова Софья у стойки. А за стеклянными дверями — «Корпус открытий».', { icon: 'map' }), 900); }
+  welcome(g) { if (!Object.keys(g.save.visited).length) setTimeout(() => g.ui.toast('Добро пожаловать!', 'Двери в залы — в четырёх крыльях. Подскажет сова Софья у стойки. А за стеклянными дверями — площадь: наука, техника, древние города.', { icon: 'map' }), 900); }
   pre(gfx, cam) {
     this.uRo.value = gfx.q.reflect && !this.noRef && gfx.mirror(this, this.scene, cam, 0, this.floors) ? 1 : 0;
   }
