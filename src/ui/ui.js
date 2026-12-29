@@ -1,6 +1,6 @@
 import { I } from './icons.js';
 import { SP, STATUS } from '../data/species.js';
-import { HALLS, HALL, WINGS, EARTH } from '../data/halls.js';
+import { HALLS, HALL, WINGS, EARTH, KORPUS, KWING } from '../data/halls.js';
 import CENSUS from '../data/census.json';
 import { BASE } from '../core/assets.js';
 import { page } from '../core/voices.js';
@@ -13,12 +13,12 @@ export const pano = id => `${BASE}pano/${id}.webp`;
 export const plural = (n, a, b, c) => { const m = n % 100, k = n % 10; return m > 10 && m < 20 ? c : k === 1 ? a : k > 1 && k < 5 ? b : c; };
 const PH = new Set(Object.keys(STATUS));
 void PH;
-export const ALL = [...new Set([...HALLS.map(h => h.id), 'museum'].flatMap(h => CENSUS[h] || []))];
+export const ALL = [...new Set([...HALLS.map(h => h.id), 'museum', ...KORPUS.map(h => h.id)].flatMap(h => CENSUS[h] || []))];
 const HN = id => HALL[id]?.name || 'Атриум музея';
 
 export const ACH = [
   { id: 'first', n: 'Первая запись', d: 'Рассмотреть первое животное', i: 'paw', t: s => cnt(s) >= 1 }, { id: 'n25', n: 'Юный натуралист', d: 'Открыть 25 видов', i: 'book', t: s => cnt(s) >= 25 }, { id: 'n75', n: 'Полевой исследователь', d: 'Открыть 75 видов', i: 'book', t: s => cnt(s) >= 75 }, { id: 'n150', n: 'Профессор биосферы', d: 'Открыть 150 видов', i: 'star', t: s => cnt(s) >= 150 },
-  { id: 'earth', n: 'Вокруг света', d: 'Побывать во всех шестнадцати биомах Земли', i: 'globe', t: s => EARTH.every(h => s.visited[h.id]) }, { id: 'fic', n: 'Сквозь экран', d: 'Побывать во всех вымышленных мирах', i: 'door', t: s => HALLS.filter(h => h.wing === 'S').every(h => s.visited[h.id]) }, { id: 'seed5', n: 'Садовник', d: 'Найти 5 золотых семян', i: 'seed', t: s => sum(s.seeds) >= 5 }, { id: 'seed24', n: 'Хранитель Древа', d: 'Найти все 24 семени и вырастить Древо жизни', i: 'tree', t: s => sum(s.seeds) >= 24 },
+  { id: 'earth', n: 'Вокруг света', d: 'Побывать во всех двадцати четырёх биомах Земли', i: 'globe', t: s => EARTH.every(h => s.visited[h.id]) }, { id: 'fic', n: 'Сквозь экран', d: 'Побывать во всех вымышленных мирах', i: 'door', t: s => HALLS.filter(h => h.wing === 'S').every(h => s.visited[h.id]) }, { id: 'seed5', n: 'Садовник', d: 'Найти 5 золотых семян', i: 'seed', t: s => sum(s.seeds) >= 5 }, { id: 'seed24', n: 'Хранитель Древа', d: 'Найти все 32 семени и вырастить Древо жизни', i: 'tree', t: s => sum(s.seeds) >= 32 },
   { id: 'deep', n: 'Глубже некуда', d: 'Спуститься в Бездну', i: 'wave', t: s => s.visited.abyss }, { id: 'phot', n: 'Фотоохотник', d: 'Сделать снимок на пять звёзд', i: 'cam', t: s => s.photos.some(p => p.r >= 5) }, { id: 'phot10', n: 'Фотовыставка', d: 'Снять 10 разных видов', i: 'cam', t: s => new Set(s.photos.map(p => p.id)).size >= 10 }, { id: 'quiz', n: 'Знаток', d: 'Ответить на все вопросы викторины', i: 'quiz', t: s => s.quiz >= 8 },
   { id: 'red', n: 'Красная книга', d: 'Открыть 15 видов под угрозой исчезновения', i: 'leaf', t: s => Object.keys(s.seen).filter(i => ['VU', 'EN', 'CR'].includes(SP[i]?.s)).length >= 15 }, { id: 'lost', n: 'Те, кого не вернуть', d: 'Открыть 6 вымерших видов', i: 'moon', t: s => Object.keys(s.seen).filter(i => SP[i]?.s === 'EX').length >= 6 }, { id: 'bow', n: 'Вежливость прежде всего', d: 'Поклониться гиппогрифу', i: 'hand', t: s => s.flags.bow }, { id: 'coins', n: 'Дополнительная жизнь', d: 'Собрать все монетки в Грибном королевстве', i: 'star', t: s => s.flags.coins },
 ];
@@ -118,7 +118,7 @@ export class UI {
   }
   // ------------------------------------------------------------- викторина
   quiz() {
-    const g = this.g, rnd = a => a[Math.floor(Math.random() * a.length)], sh = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]); const real = ALL.filter(i => SP[i].s !== 'FIC' && !/^(p_|geo_)/.test(i)), pool = sh(real.filter(i => !/_fly|_chick|_pup/.test(i))); const Q = []; const st = ['LC', 'NT', 'VU', 'EN', 'CR', 'EX'];
+    const g = this.g, rnd = a => a[Math.floor(Math.random() * a.length)], sh = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]); const real = ALL.filter(i => !['FIC', 'X'].includes(SP[i].s) && !/^(p_|geo_)/.test(i)), pool = sh(real.filter(i => !/_fly|_chick|_pup/.test(i))); const Q = []; const st = ['LC', 'NT', 'VU', 'EN', 'CR', 'EX'];
     const mk = [() => { const a = pool.pop(), o = sh([a, ...sh(real.filter(i => i !== a && SP[i].n !== SP[a].n)).slice(0, 3)]); return { q: 'Кто на снимке?', im: a, o: o.map(i => SP[i].n), a: o.indexOf(a), e: SP[a].f }; }, () => { const say = i => SP[i].f.split(/(?<=[.!?])\s+/).filter(x => x.length > 45 && !SP[i].n.toLowerCase().split(/[\s-]+/).some(w => w.length > 2 && x.toLowerCase().includes(w.slice(0, Math.max(3, Math.min(5, w.length - 1)))))); const a = pool.find(i => say(i).length); pool.splice(pool.indexOf(a), 1); const o = sh([a, ...sh(real.filter(i => i !== a && SP[i].n !== SP[a].n)).slice(0, 3)]); return { q: `О ком это сказано? «${rnd(say(a))}»`, o: o.map(i => SP[i].n), a: o.indexOf(a), e: SP[a].n + ' — ' + SP[a].la + '. ' + SP[a].w + '.' }; }, () => { const a = pool.find(i => st.includes(SP[i].s)); pool.splice(pool.indexOf(a), 1); const s = SP[a].s, o = sh([s, ...sh(st.filter(x => x !== s)).slice(0, 3)]); return { q: `Какой охранный статус у вида «${SP[a].n}»?`, im: a, o: o.map(x => STATUS[x][0]), a: o.indexOf(s), e: SP[a].f }; }, () => { const h = rnd(EARTH.filter(x => (CENSUS[x.id] || []).length > 5)), C = CENSUS[h.id].filter(i => real.includes(i)), a = rnd(C), o = sh([h, ...sh(EARTH.filter(x => !(CENSUS[x.id] || []).includes(a))).slice(0, 3)]); return { q: `В каком зале живёт «${SP[a].n}»?`, im: a, o: o.map(x => x.name), a: o.indexOf(h), e: SP[a].w + '. ' + SP[a].f }; }];
     for (let i = 0; i < 8; i++) Q.push(mk[i % 4]()); let n = 0, ok = 0; const e = this.screen(`<header style="position:absolute;top:0;right:0"><button class="x" aria-label="Закрыть">${I.x}</button></header><div class="bx"></div>`, 'qz'), bx = $('.bx', e);
     const ask = () => {

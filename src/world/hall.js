@@ -34,6 +34,8 @@ export class Hall {
   path(pts, w = 1.5, closed = true) { const c = new THREE.CatmullRomCurve3(pts.map(p => V3(p[0], 0, p[1])), closed, 'centripetal'); this.paths = this.paths || []; this.paths.push({ p: c.getPoints(Math.max(60, pts.length * 14)), w }); return c; }
   pathD(x, z) { let d = 1e9; for (const P of this.paths || []) { const a = P.p; for (let i = 0; i < a.length - 1; i++) { const ax = a[i].x, az = a[i].z, bx = a[i + 1].x - ax, bz = a[i + 1].z - az, t = clamp(((x - ax) * bx + (z - az) * bz) / (bx * bx + bz * bz + 1e-6)); const q = Math.hypot(x - ax - bx * t, z - az - bz * t) - P.w; if (q < d) d = q; } } return d; }
   free(x, z, r, self) { if (Math.hypot(x, z) > this.R + 1) return false; for (const c of this.nearCol(x, z)) if (Math.hypot(x - c.x, z - c.z) < c.r + r) return false; if (this.wetLimit !== undefined && this.h(x, z) < this.wetLimit) return false; for (const a of this.animals) if (a !== self && a.mode !== 'path' && Math.hypot(x - a.pos.x, z - a.pos.z) < a.rad + r) return false; return true; }
+  /** Где появиться, если пришли из другого зала. */
+  spawn(from) { return this.def.from?.[from]; }
   /** Мягкий обход препятствий: поворачиваем курс, если впереди занято. */
   avoid(a, want, body) { const L = body * .7 + .8; for (const d of [0, .5, -.5, 1.0, -1.0, 1.6, -1.6]) { const w = want + d; if (this.free(a.pos.x + Math.sin(w) * L, a.pos.z + Math.cos(w) * L, a.rad * .8, a)) return w; } a.timer = -13; return want; }
   /** Случайные точки. */

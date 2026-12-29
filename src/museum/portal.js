@@ -42,7 +42,7 @@ export function climatogram(c, W = 640, H = 300, dark = '#10201b') {
 
 const GATE = new Map();
 /** Каменные ворота: стоят в каждом зале и ведут обратно в музей. */
-export async function gate(hall, { x = 0, z, y, yaw = 0, w = 3, h = 4.3, id = 'museum', label = 'В музей', tex = 'sandstone', color = '#ffffff', tint = '#ffe2a8', k = .9 } = {}) {
+export async function gate(hall, { x = 0, z, y, yaw = 0, w = 3, h = 4.3, id = 'museum', label = 'В музей', out = 'Выход в музей', tex = 'sandstone', color = '#ffffff', tint = '#ffe2a8', k = .9 } = {}) {
   z = z ?? hall.R - 1.2; y = y ?? hall.h(x, z) - .05; const t = await hall.tex(tex), G = new Geo(), r = w / 2, C = new THREE.Color(1, 1, 1), D = new THREE.Color(.86, .84, .8); void GATE;
   for (const s of [-1, 1]) { G.box(.62, h - r, .8, M(s * (r + .31), (h - r) / 2, 0), C, .5); G.box(.86, .5, 1.02, M(s * (r + .31), .25, 0), D, .5); G.box(.78, .2, .96, M(s * (r + .31), h - r, 0), D, .5); }
   const n = 11; for (let i = 0; i < n; i++) { const a = (i + .5) / n * Math.PI, R = r + .31 + (i === 5 ? .10 : 0); G.box(.62 + (i === 5 ? .2 : 0), (Math.PI * (r + .62) / n) * .985, i === 5 ? .98 : .8, M(-Math.cos(a) * R, h - r + Math.sin(a) * R, 0, 0, 0, -a + Math.PI), i % 2 ? C : D, .5); }
@@ -52,7 +52,7 @@ export async function gate(hall, { x = 0, z, y, yaw = 0, w = 3, h = 4.3, id = 'm
   const back = new THREE.Mesh(new THREE.ShapeGeometry(archShape(w, h)), new THREE.MeshBasicMaterial({ color: '#1c1814' })); back.rotation.y = Math.PI; back.position.set(0, .2, -.02); o.add(back);
   const pl = plate([{ t: label, s: 96, y: 128 }], { w: 768, h: 240, bg: '#22342d' }); const pm = patch(new THREE.MeshStandardMaterial({ map: pl, roughness: .5, metalness: .2 }), { id: 'plate' }); for (const s of [1, -1]) { const q = new THREE.Mesh(new THREE.PlaneGeometry(1.5, .47), pm); q.position.set(0, h + .86, .02 * s); if (s < 0) q.rotation.y = Math.PI; o.add(q); } const bx = new THREE.Mesh(new THREE.BoxGeometry(1.6, .56, .03), new THREE.MeshStandardMaterial({ color: '#8a6a34', roughness: .4, metalness: .8 })); patch(bx.material, { id: 'pb' }); bx.position.set(0, h + .86, 0); o.add(bx); for (const s of [-1, 1]) { const q = new THREE.Mesh(new THREE.BoxGeometry(.04, .5, .04), bx.material); q.position.set(s * .6, h + .45, 0); o.add(q); }
   hall.add(o); p.userData.setInv(); const c = Math.cos(yaw), s = Math.sin(yaw); for (const e of [-1, 1]) hall.circle(x + c * e * (r + .33), z - s * e * (r + .33), .46);
-  const E = { id, x, z, yaw, w, h, p, y }; hall.exits.push(E); hall.mark('gate', x, y, z, r * .8, h * .8, { label: 'Выход в музей', sub: 'Войти', act: g => g.go(id), range: 5 }); hall.on((dt, t, P) => { const d = Math.hypot(P.x - x, P.z - z); p.material.uniforms.on.value += ((d < 4 ? 1 : 0) - p.material.uniforms.on.value) * Math.min(1, dt * 4); }); return o;
+  const E = { id, x, z, yaw, w, h, p, y }; hall.exits.push(E); hall.mark('gate', x, y, z, r * .8, h * .8, { label: out, sub: 'Войти', act: g => g.go(id), range: 5 }); hall.on((dt, t, P) => { const d = Math.hypot(P.x - x, P.z - z); p.material.uniforms.on.value += ((d < 4 ? 1 : 0) - p.material.uniforms.on.value) * Math.min(1, dt * 4); }); return o;
 }
 
 /** Пюпитр с описанием. */
