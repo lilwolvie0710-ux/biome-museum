@@ -58,6 +58,13 @@ many('gvozdika', { s: 'gvozdika', far: 7, t: '«Гвоздики» идут на
 many('merkava', { s: 'merkava', far: big, t: 'Танк «Меркава» стреляет на показательных учениях' }); many('himars', { s: 'himars', far: 7, t: 'Установка поднимает пакет ракет на учениях' });
 many('m270 bm13 uraganuz smerch grad pantsir buk irondome scud iskander tochkauz patriot s400 hq9uz hwasong17 tor', { s: 'himars', far: 7, t: 'Звучит другая установка, HIMARS: она поднимает пакет ракет' });
 VOICE.salute = { s: 'fireworks', far: 30, v: 1.3 };
+// древние города
+Object.assign(VOICE, {
+  donkey: { s: 'zebra', far: 7 }, rome_goose: kin('goose', 'Звучит серый гусь', { far: 6 }),
+  e_chorsu: { s: 'uzbazaar', far: 7, t: 'Настоящий базар в Узбекистане' }, e_karnay: { s: 'karnay', far: big, t: 'Карнайчи играют на празднике в Душанбе' }, e_chai: { s: 'dombra', far: 6, t: 'Домбра, без неё чайхана не чайхана' }, e_ikat: { s: 'handloom', t: 'Звучит ручной станок из чилийской Ла-Лигуа: своей записи не нашлось' }, e_paper: { s: 'watermill', far: 6, t: 'Звучит водяное колесо из музея в Манчестере' },
+  e_barque: { s: 'riq', far: 6, t: 'Рик, египетский бубен. Под бубны встречали и ладью бога' }, e_mudhouse: { s: 'mahdiyya', t: 'Египетская песня, пластинка около 1914 года. Поёт Мунира аль-Махдия' },
+  e_colosseum: { s: 'arena', far: 12, t: 'Звучат трибуны велотрека в Амстердаме: римских записей, увы, нет' }, e_trajan: { s: 'carnyx', far: 7, t: 'Карникс, боевая труба кельтов и даков. Такие трубы вырезаны на подножии колонны' }, e_legion: { s: 'gallia', far: 6, t: 'Цезарь, «Записки о Галльской войне», на латыни' }, e_augustus: { s: 'aeneid', t: 'Вергилий, первые строки «Энеиды», на латыни. Поэму спас от огня сам Август' }, e_therma: { s: 'martial', t: 'Марциал, эпиграмма о враче и сотне его учеников, на латыни' }, e_quadriga: { s: 'horse', far: 6 }, e_lupa: { s: 'wolf', far: 6 },
+});
 /** Голоса, которых в природе нет: их делает сам браузер (core/audio.js). */
 const MADE = ['ent', 'droid', 'shroom', 'tesla'];
 for (const n in VOICE) if (!CL.clips[VOICE[n].s] && !MADE.includes(VOICE[n].s)) delete VOICE[n]; // записи нет — и кнопки «Голос» нет

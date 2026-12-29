@@ -86,8 +86,9 @@ export class Geo {
   }
   /** Треугольник на стыке осей развёртки получает свои вершины, иначе рисунок на круглых телах растягивается полосой. */
   seam(t, k) {
-    const N = this.n, ax = i => { const x = Math.abs(N[i * 3]), y = Math.abs(N[i * 3 + 1]), z = Math.abs(N[i * 3 + 2]); return y > x && y > z ? 0 : x > z ? (N[i * 3] > 0 ? 1 : 2) : N[i * 3 + 2] > 0 ? 3 : 4; }, a = ax(t[0]); if (a === ax(t[1]) && a === ax(t[2])) return t;
-    let nx = 0, ny = 0, nz = 0; for (const i of t) { nx += N[i * 3]; ny += N[i * 3 + 1]; nz += N[i * 3 + 2]; } const X = Math.abs(nx), Y = Math.abs(ny), Z = Math.abs(nz), q = Y > X && Y > Z ? 0 : X > Z ? (nx > 0 ? 1 : 2) : nz > 0 ? 3 : 4;
+    const N = this.n, P0 = this.p, ax = i => { const x = Math.abs(N[i * 3]), y = Math.abs(N[i * 3 + 1]), z = Math.abs(N[i * 3 + 2]); return y > x && y > z ? 0 : x > z ? (N[i * 3] > 0 ? 1 : 2) : N[i * 3 + 2] > 0 ? 3 : 4; };
+    const [a, b, c] = t.map(i => i * 3), ux = P0[b] - P0[a], uy = P0[b + 1] - P0[a + 1], uz = P0[b + 2] - P0[a + 2], vx = P0[c] - P0[a], vy = P0[c + 1] - P0[a + 1], vz = P0[c + 2] - P0[a + 2]; let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; if (nx * nx + ny * ny + nz * nz < 1e-16) return t;
+    if (nx * (N[a] + N[b] + N[c]) + ny * (N[a + 1] + N[b + 1] + N[c + 1]) + nz * (N[a + 2] + N[b + 2] + N[c + 2]) < 0) { nx = -nx; ny = -ny; nz = -nz; } const X = Math.abs(nx), Y = Math.abs(ny), Z = Math.abs(nz), q = Y > X * 1.001 && Y > Z * 1.001 ? 0 : X > Z * 1.001 ? (nx > 0 ? 1 : 2) : nz > 0 ? 3 : 4; if (ax(t[0]) === q && ax(t[1]) === q && ax(t[2]) === q) return t;
     return t.map(i => { if (ax(i) === q) return i; const P = this.p, C = this.c, x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2]; P.push(x, y, z); N.push(N[i * 3], N[i * 3 + 1], N[i * 3 + 2]); C.push(C[i * 3], C[i * 3 + 1], C[i * 3 + 2]); q === 0 ? this.u.push(x * k, -z * k) : q < 3 ? this.u.push((q === 1 ? -z : z) * k, y * k) : this.u.push((q === 3 ? x : -x) * k, y * k); for (const e in this.xs) { const s = this.xs[e], A = this.x[e]; for (let j = 0; j < s; j++) A.push(A[i * s + j]); } return P.length / 3 - 1; });
   }
   box(w, h, d, m, col, uvs) { return this.add(new THREE.BoxGeometry(w, h, d), m, col, uvs); }

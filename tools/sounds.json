@@ -4109,5 +4109,204 @@
    0.05,
    1.2
   ]
+ },
+ "uzbazaar": {
+  "who": "Базар в Узбекистане",
+  "src": [
+   [
+    "Uzbek Bazaar.webm",
+    0.05,
+    3.62
+   ]
+  ],
+  "lo": 120,
+  "dn": 4,
+  "fade": [
+   0.25,
+   0.5
+  ]
+ },
+ "karnay": {
+  "who": "Карнайчи на кинофестивале в Душанбе",
+  "src": [
+   [
+    "Karnaychi (karnay musicians) at the Didor International Film Festival, Dushanbe, Tajikistan - 20101012.ogv",
+    9.7,
+    22.7
+   ]
+  ],
+  "lo": 70,
+  "dn": 4,
+  "fade": [
+   0.3,
+   1.5
+  ]
+ },
+ "dombra": {
+  "who": "Музыкант играет на домбре в музее Фазыла Юлдаша",
+  "src": [
+   [
+    "Doʻmbira chalayotgan musiqachi.webm",
+    36.4,
+    51.4
+   ]
+  ],
+  "lo": 100,
+  "dn": 8,
+  "fade": [
+   0.3,
+   1.8
+  ]
+ },
+ "uzmusic": {
+  "who": "Узбекская народная музыка",
+  "src": [
+   [
+    "Uzbek music.ogg",
+    120.9,
+    152.0
+   ]
+  ],
+  "lo": 60,
+  "loop": 28,
+  "lufs": -22
+ },
+ "handloom": {
+  "who": "Ручной ткацкий станок в Ла-Лигуа",
+  "src": [
+   [
+    "Handloom Telar artesanal Webstuhl 01.ogv",
+    12.2,
+    22.2
+   ]
+  ],
+  "lo": 90,
+  "dn": 4,
+  "fade": [
+   0.2,
+   0.8
+  ]
+ },
+ "riq": {
+  "who": "Рик, египетский бубен",
+  "src": [
+   [
+    "Riq demo.ogg",
+    23.6,
+    34.4
+   ]
+  ],
+  "lo": 60,
+  "fade": [
+   0.05,
+   1.0
+  ]
+ },
+ "mahdiyya": {
+  "who": "Старинная египетская песня",
+  "src": [
+   [
+    "Aldahre Kata Awsali (c. 1914).ogg",
+    63.9,
+    81.9
+   ]
+  ],
+  "lo": 200,
+  "dn": 10,
+  "fade": [
+   0.4,
+   1.8
+  ]
+ },
+ "aeneid": {
+  "who": "Первые строки «Энеиды» на латыни",
+  "src": [
+   [
+    "La-cls-arma virumque cano.ogg",
+    0.3,
+    19.6
+   ]
+  ],
+  "lo": 80,
+  "dn": 4,
+  "fade": [
+   0.05,
+   0.5
+  ]
+ },
+ "martial": {
+  "who": "Эпиграмма Марциала на латыни",
+  "src": [
+   [
+    "La-cls-martial-5.9.ogg",
+    5.6,
+    19.8
+   ]
+  ],
+  "lo": 90,
+  "dn": 4,
+  "fade": [
+   0.05,
+   0.4
+  ]
+ },
+ "gallia": {
+  "who": "Начало «Записок о Галльской войне» на латыни",
+  "src": [
+   [
+    "La-cls-de-bello-gallico.ogg",
+    0.4,
+    17.8
+   ]
+  ],
+  "lo": 90,
+  "dn": 4,
+  "fade": [
+   0.05,
+   0.4
+  ]
+ },
+ "carnyx": {
+  "who": "Карникс, боевая труба",
+  "src": [
+   [
+    "Carnyx.ogg",
+    8.6,
+    20.6
+   ]
+  ],
+  "lo": 60,
+  "fade": [
+   0.05,
+   0.8
+  ]
+ },
+ "arena": {
+  "who": "Трибуны велотрека в Амстердаме",
+  "src": [
+   [
+    "Wielerstadion Amsterdam, algemene sfeer van een wielerwedstrijd - SoundCloud - Beeld en Geluid.ogg",
+    4.5,
+    21.0
+   ]
+  ],
+  "lo": 80,
+  "fade": [
+   1.2,
+   3.0
+  ]
+ },
+ "fountain2": {
+  "who": "Фонтан в Тулузе",
+  "src": [
+   [
+    "Fountain in toulouse.ogg",
+    3.6,
+    24.6
+   ]
+  ],
+  "lo": 80,
+  "loop": 18,
+  "lufs": -22
  }
 }
