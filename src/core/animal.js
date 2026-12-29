@@ -85,15 +85,18 @@ export class Animal {
   }
   brain(dt, P, d, hall) {
     const o = this.o; this.timer -= dt; let v = 0;
-    const roam = this.mode === 'roam', body = this.size * this.scale;
+    const roam = this.mode === 'roam', body = this.size * this.scale; this.run = damp(this.run || 1, this.fear > 0 ? 2.1 : 1, 3, dt); this.fear = Math.max(0, (this.fear || 0) - dt); this.wish = (this.wish ?? 3 + this.rnd() * 6) - dt;
+    // осторожные отбегают от посетителя, любопытные подходят познакомиться
+    if (roam && o.shy && d < 3.6 + body && this.wish < 0) { this.wish = 1.2; const a = Math.atan2(this.pos.x - P.x, this.pos.z - P.z), D = 4.5 + body * 1.5, lim = (o.r || 6) * 1.6 + 4; for (let k = 0; k < 9; k++) { const w = a + (k & 1 ? 1 : -1) * ((k + 1) >> 1) * .38, x = this.pos.x + Math.sin(w) * D, z = this.pos.z + Math.cos(w) * D; if (Math.hypot(x - this.home.x, z - this.home.z) < lim && (!hall || hall.free(x, z, body * .4 + .3, this))) { this.target.set(x, 0, z); this.state = 'walk'; this.fear = 2.6; this.timer = 0; this.tg.gz = this.tg.lie = this.tg.sit = 0; break; } } }
+    else if (roam && o.curious && this.wish < 0 && d > 2.6 + body && d < 13) { this.wish = 9 + this.rnd() * 14; const a = Math.atan2(this.pos.x - P.x, this.pos.z - P.z), q = 1.5 + body * .8, x = P.x + Math.sin(a) * q, z = P.z + Math.cos(a) * q; if (Math.hypot(x - this.home.x, z - this.home.z) < (o.r || 6) + 9 && (!hall || hall.free(x, z, body * .3 + .2, this))) { this.target.set(x, 0, z); this.state = 'walk'; this.timer = 0; this.meet = 1; this.tg.gz = this.tg.lie = this.tg.sit = 0; } }
     if (this.state === 'walk') {
       _a.copy(this.target).sub(this.pos); _a.y = 0; const L = _a.length();
-      if (L < .3 + body * .12 || this.timer < -12) { this.state = 'idle'; this.timer = 4 + this.rnd() * 9; }
+      if (L < .3 + body * .12 || this.timer < -12) { this.state = 'idle'; this.timer = 4 + this.rnd() * 9; if (this.meet) { this.meet = 0; this.timer = 5 + this.rnd() * 5; if (/cat|dog/.test(this.kind)) this.tg.sit = 1; if (o.voice) hall?.voice(this); } }
       else {
         let want = Math.atan2(_a.x, _a.z);
         if (hall) { const av = hall.avoid(this, want, body); want = av; }
         const da = angDiff(this.yaw, want); const tr = clamp(1.6 / Math.sqrt(Math.max(.2, body)), .5, 4);
-        this.turn = damp(this.turn, clamp(da, -1, 1), 4, dt); this.yaw += clamp(da, -1, 1) * tr * dt; v = this.vmax * (1 - .6 * clamp(Math.abs(da) - .4));
+        this.turn = damp(this.turn, clamp(da, -1, 1), 4, dt); this.yaw += clamp(da, -1, 1) * tr * this.run * dt; v = this.vmax * this.run * (1 - .6 * clamp(Math.abs(da) - .4));
         if (d < body * .7 + .9 && Math.abs(angDiff(this.yaw, Math.atan2(P.x - this.pos.x, P.z - this.pos.z))) < 1.2) { v = 0; this.timer -= dt * 3; }
       }
     } else {

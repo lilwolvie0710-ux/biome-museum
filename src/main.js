@@ -10,6 +10,7 @@ import { U } from './core/mat.js';
 import { UI, ACH, ALL, thumb, plural } from './ui/ui.js';
 import { I } from './ui/icons.js';
 import { SP } from './data/species.js';
+import { MORE } from './halls/more.js';
 import { VOICE, voiceNote } from './core/voices.js';
 import { HALL, HALLS, WINGS } from './data/halls.js';
 import { gate, lectern, climatogram } from './museum/portal.js';
@@ -80,7 +81,7 @@ class Game {
   // ------------------------------------------------------------- залы
   async make(id, tick) {
     if (id === 'museum') { const { Museum } = await import('./museum/museum.js'); const m = new Museum(this); await m.base(); await m.build(); return m; }
-    const meta = HALL[id], def = (await meta.load()).default; Object.assign(def, { ...meta, load: undefined, build: def.build }); const h = new Hall(this, def); tick?.(); await h.base(); await def.build(h); h.settle();
+    const meta = HALL[id], def = (await meta.load()).default; Object.assign(def, { ...meta, load: undefined, build: def.build }); const h = new Hall(this, def); tick?.(); await h.base(); await def.build(h); if (MORE[id]) await MORE[id](h); h.settle();
     if (def.exit !== false) await gate(h, { label: 'В музей', yaw: Math.PI, ...(def.gate || {}) });
     if (!def.noSign) { const cg = meta.clim ? climatogram(meta.clim) : null; const sx = def.sign?.x ?? 2.35, sz = def.sign?.z ?? h.R - 8.7; await lectern(h, { x: sx, z: sz, yaw: def.sign?.yaw ?? -.5, title: meta.name, sub: meta.sub, text: [meta.text, meta.tip], canvas: cg, dl: meta.clim ? [['Климат', `${meta.temp}; ${meta.rain}`], ['График', meta.clim.at + (meta.clim.p ? ': красная линия — температура, столбики — осадки' : ': температура по месяцам')]] : [['Климат', `${meta.temp}; ${meta.rain}`]] }); }
     if (this.save.seeds[id]) h.seeds.forEach(s => { s.visible = false; }); return h;
