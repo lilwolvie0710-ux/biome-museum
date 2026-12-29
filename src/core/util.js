@@ -55,12 +55,12 @@ export function M(px = 0, py = 0, pz = 0, rx = 0, ry = 0, rz = 0, sx = 1, sy = s
 }
 /** Копит примитивы в одну геометрию (position, normal, uv, color, + произвольные атрибуты). */
 export class Geo {
-  constructor(extra = {}) { this.p = []; this.n = []; this.u = []; this.c = []; this.i = []; this.x = {}; this.xs = extra; for (const k in extra) this.x[k] = []; }
+  constructor(extra = {}) { this.p = []; this.n = []; this.u = []; this.c = []; this.i = []; this.x = {}; this.xs = extra; this.duv = 0; for (const k in extra) this.x[k] = []; }
   get count() { return this.p.length / 3; }
   vert(x, y, z, nx, ny, nz, u, v, c) { this.p.push(x, y, z); this.n.push(nx, ny, nz); this.u.push(u, v); this.c.push(c.r, c.g, c.b); return this.p.length / 3 - 1; }
   tri(a, b, c) { this.i.push(a, b, c); }
   quad(a, b, c, d) { this.i.push(a, b, c, a, c, d); }
-  add(g, m = null, col = null, uvs = 0) {
+  add(g, m = null, col = null, uvs = 0) { uvs ||= this.duv;
     const o = this.count, P = g.attributes.position, N = g.attributes.normal, U = g.attributes.uv, C = g.attributes.color;
     const c = col ? (col.isColor ? col : new THREE.Color(col)) : null;
     if (m) _n3.getNormalMatrix(m);
@@ -80,9 +80,15 @@ export class Geo {
     const cnt = I ? I.count : P.count;
     for (let k = 0; k < cnt; k += 3) {
       const a = I ? I.getX(k) : k, b = I ? I.getX(k + 1) : k + 1, d = I ? I.getX(k + 2) : k + 2;
-      flip ? this.i.push(o + a, o + d, o + b) : this.i.push(o + a, o + b, o + d);
+      let t = flip ? [o + a, o + d, o + b] : [o + a, o + b, o + d]; if (uvs) t = this.seam(t, uvs); this.i.push(...t);
     }
     return this;
+  }
+  /** Треугольник на стыке осей развёртки получает свои вершины, иначе рисунок на круглых телах растягивается полосой. */
+  seam(t, k) {
+    const N = this.n, ax = i => { const x = Math.abs(N[i * 3]), y = Math.abs(N[i * 3 + 1]), z = Math.abs(N[i * 3 + 2]); return y > x && y > z ? 0 : x > z ? (N[i * 3] > 0 ? 1 : 2) : N[i * 3 + 2] > 0 ? 3 : 4; }, a = ax(t[0]); if (a === ax(t[1]) && a === ax(t[2])) return t;
+    let nx = 0, ny = 0, nz = 0; for (const i of t) { nx += N[i * 3]; ny += N[i * 3 + 1]; nz += N[i * 3 + 2]; } const X = Math.abs(nx), Y = Math.abs(ny), Z = Math.abs(nz), q = Y > X && Y > Z ? 0 : X > Z ? (nx > 0 ? 1 : 2) : nz > 0 ? 3 : 4;
+    return t.map(i => { if (ax(i) === q) return i; const P = this.p, C = this.c, x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2]; P.push(x, y, z); N.push(N[i * 3], N[i * 3 + 1], N[i * 3 + 2]); C.push(C[i * 3], C[i * 3 + 1], C[i * 3 + 2]); q === 0 ? this.u.push(x * k, -z * k) : q < 3 ? this.u.push((q === 1 ? -z : z) * k, y * k) : this.u.push((q === 3 ? x : -x) * k, y * k); for (const e in this.xs) { const s = this.xs[e], A = this.x[e]; for (let j = 0; j < s; j++) A.push(A[i * s + j]); } return P.length / 3 - 1; });
   }
   box(w, h, d, m, col, uvs) { return this.add(new THREE.BoxGeometry(w, h, d), m, col, uvs); }
   cyl(r0, r1, h, m, col, seg = 24, uvs = 0, open = false) { return this.add(new THREE.CylinderGeometry(r0, r1, h, seg, 1, open), m, col, uvs); }
