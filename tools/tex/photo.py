@@ -49,6 +49,9 @@ T = dict(
     castle=('castle_brick_07', 'src', dict(k=1.0, s=1.0, lf=.5, n=1.1, r=.9)),
     hessian=('hessian_230', 'src', dict(k=1.0, s=1.0, lf=.5, n=1.0, r=.95)),
     tiles=('long_white_tiles', 'src', dict(k=1.0, s=1.0, lf=.5, n=1.0, r=.3)),
+    ashlar=('sandstone_blocks_05', (.80, .725, .615), dict(k=.9, s=.7, lf=.6, n=1.0, r=.88)),
+    sbrick=('yellow_brick', (.78, .655, .49), dict(k=.75, s=.8, lf=.6, n=.9, r=.88)),
+    pavers=('patterned_brick_floor_02', (.78, .70, .59), dict(k=.9, s=.8, lf=.6, n=1.1, r=.86)),
     terrazzo=('terrazzo_tiles', 'src', dict(k=1.0, s=1.0, lf=.3, n=1.0, r=.35)),
     coral_rock=('coral_mud_01', 'own', dict(k=.8, s=.5, lf=.7, n=1.1, r=.9)),
 )
