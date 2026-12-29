@@ -1,0 +1,470 @@
+0¦Museum atrium¦Muzey atriumi
+1¦First entry¦Birinchi yozuv
+2¦Take a close look at your first animal¦Birinchi hayvonni ko'zdan kechirish
+3¦Young naturalist¦Yosh tabiatshunos
+4¦Discover 25 species¦25 turni ochish
+5¦Field researcher¦Dala tadqiqotchisi
+6¦Discover 75 species¦75 turni ochish
+7¦Professor of the biosphere¦Biosfera professori
+8¦Discover 150 species¦150 turni ochish
+9¦Around the world¦Dunyo bo'ylab
+10¦Visit all twenty-four biomes of the Earth¦Yerning yigirma to'rtta biomida bo'lish
+11¦Visit every pavilion of the Discovery Wing¦“Kashfiyotlar korpusi”ning barcha pavilyonlarida bo'lish
+12¦Military review¦Qo'shinlar ko'rigi
+13¦Visit every hall of the Military Wing¦“Harbiy korpus”ning barcha zallarida bo'lish
+14¦Through the ages¦Asrlar osha
+15¦Visit Samarkand, Egypt and Rome¦Samarqand, Misr va Rimda bo'lish
+16¦Tour guide¦Gid
+17¦Examine 40 exhibits in the new wings¦Yangi korpuslarda 40 ta eksponatni ko'rish
+18¦Through the screen¦Ekran ortida
+19¦Visit every fictional world¦Barcha xayoliy olamlarda bo'lish
+20¦Gardener¦Bog'bon
+21¦Find 5 golden seeds¦5 ta oltin urug' topish
+22¦Keeper of the Tree¦Daraxt posboni
+23¦Find all 32 seeds and grow the Tree of Life¦32 ta urug'ning hammasini topib, Hayot daraxtini o'stirish
+24¦As deep as it gets¦Bundan chuquri yo'q
+25¦Descend into the Abyss¦Tubsizlikka tushish
+26¦Photo hunter¦Surat ovchisi
+27¦Take a five-star photo¦Besh yulduzli surat olish
+28¦Photo exhibition¦Suratlar ko'rgazmasi
+29¦Photograph 10 different species¦10 xil turni suratga olish
+30¦Connoisseur¦Bilimdon
+31¦Answer every quiz question correctly¦Viktorinaning barcha savollariga to'g'ri javob berish
+32¦Red List¦Qizil kitob
+33¦Discover 15 threatened species¦Yo'qolish xavfidagi 15 turni ochish
+34¦Discover 6 extinct species¦Qirilib ketgan 6 turni ochish
+35¦Manners first¦Avvalo odob
+36¦Bow to the hippogriff¦Gippogrifga ta'zim qilish
+37¦Extra life¦Qo'shimcha jon
+38¦Collect every coin in the Mushroom Kingdom¦Qo'ziqorinlar qirolligidagi barcha tangalarni yig'ish
+39¦Snap¦Suratga olish
+40¦Species discovered¦Ochilgan turlar
+41¦Golden seeds¦Oltin urug'lar
+42¦Naturalist's journal¦Tabiatshunos kundaligi
+43¦Journal¦Kundalik
+44¦Museum map¦Muzey xaritasi
+45¦Map¦Xarita
+46¦Photo mode¦Surat rejimi
+47¦Photo¦Surat
+48¦Menu¦Menyu
+49¦Down¦Pastga
+50¦Jump or up¦Sakrash yoki yuqoriga
+51¦When and where¦Qachon va qayerda
+52¦Where¦Qayerda
+53¦In numbers¦Raqamlarda
+54¦Size¦O'lchami
+55¦Listen¦Tinglash
+56¦Voice¦Ovozi
+57¦Close¦Yopish
+58¦Returning to the museum¦Muzeyga qaytamiz
+59¦conditions¦sharoit
+60¦precipitation¦yog'in
+61¦temperature¦harorat
+62¦Start over¦Boshidan boshlash
+63¦Museum of the Earth¦Yer muzeyi
+64¦Yokubov¦Yoqubov nomidagi
+65¦Twenty-four living biomes, from the rainforest to the ocean abyss. Eight worlds you won't find on any map. And beyond the atrium doors: space and technology, tanks and ships, Samarkand, Egypt and Rome.¦Yomg'irli o'rmondan okean tubsizligigacha yigirma to'rtta tirik biom. Hech bir xaritada yo'q sakkizta olam. Atrium eshiklari ortida esa kosmos va texnika, tanklar va kemalar, Samarqand, Misr va Rim.
+66¦Opening the doors…¦Eshiklarni ochyapmiz…
+67¦Left thumb: walk¦Chap barmoq — yurish
+68¦Right thumb: look¦O'ng barmoq — qarash
+69¦Tap an animal to learn about it¦Hayvon haqida bilish uchun unga teging
+70¦walk¦yurish
+71¦mouse: look around¦sichqoncha — qarash
+72¦examine¦ko'rish
+73¦map¦xarita
+74¦best with sound¦ovoz bilan yaxshiroq
+75¦Continue the walk¦Sayrni davom ettirish
+76¦Enter the museum¦Muzeyga kirish
+77¦Are you sure? Your journal and seeds will be erased¦Aniqmi? Kundalik va urug'lar o'chib ketadi
+78¦Discoveries¦Kashfiyotlar
+79¦Photo album¦Suratlar albomi
+80¦Achievements¦Yutuqlar
+81¦{0} of {1} discovered¦{1} tadan {0} tasi ochildi
+82¦, seed found¦, urug' topildi
+83¦Not discovered¦Ochilmagan
+84¦{0} of {1}{2}¦{0} / {1}{2}
+85¦Museum¦Muzey
+86¦The album is still empty. Press F, frame an animal and click: the larger it is in the shot and the more willingly it looks at you, the more stars you get.¦Albom hozircha bo'sh. F tugmasini bosing, ramkani hayvonga to'g'rilang va suratga oling: u kadrda qancha yirik bo'lsa va sizga qancha qarab tursa, yulduz shuncha ko'p bo'ladi.
+87¦Water¦Suv
+88¦& depths¦va yer osti
+89¦Worlds¦Xayoliy
+90¦of¦olamlar
+91¦fiction¦ 
+92¦entrance from the plaza¦maydondan kirish
+93¦Tree of Life¦Hayot daraxti
+94¦Choose a hall to go straight there¦To'g'ri o'sha yerga o'tish uchun zalni tanlang
+95¦Back to the atrium¦Atriumga qaytish
+96¦Pause¦Pauza
+97¦Continue¦Davom etish
+98¦Settings¦Sozlamalar
+99¦Controls¦Boshqaruv
+100¦About the museum¦Muzey haqida
+101¦Low¦Past
+102¦Medium¦O'rta
+103¦High¦Yuqori
+104¦Volume¦Ovoz balandligi
+105¦Music¦Musiqa
+106¦Sensitivity¦Sezgirlik
+107¦Field of view¦Ko'rish burchagi
+108¦Graphics¦Grafika
+109¦Head bob¦Yurishda tebranish
+110¦On¦Bor
+111¦Off¦Yo'q
+112¦The left side of the screen is for walking: the further you drag your finger, the faster you go. The right side is for looking around. Tap an animal or a plant to read about it. The up arrow jumps, or swims up under water; the down arrow crouches or dives.¦Ekranning chap qismi yurish uchun: barmoqni qancha uzoqqa sursangiz, qadam shuncha tezlashadi. O'ng qismi atrofga qarash uchun. Hayvon yoki o'simlik haqida o'qish uchun unga teging. Yuqori ko'rsatkich — sakrash, suv ostida esa yuqoriga suzish; pastki ko'rsatkich — cho'kkalash yoki sho'ng'ish.
+113¦Walk¦Yurish
+114¦Run¦Yugurish
+115¦Space¦Probel
+116¦Jump; under water, swim up¦Sakrash, suv ostida esa yuqoriga suzish
+117¦Crouch; under water, dive¦Cho'kkalash, suv ostida esa pastga tushish
+118¦Examine, enter, close a label¦Ko'rish, kirish, lavhani yopish
+119¦Hear the animal's voice¦Hayvon ovozini eshitish
+120¦Photo mode, wheel to zoom¦Surat rejimi, g'ildirak — yaqinlashtirish
+121¦Map and fast travel¦Xarita va tezkor o'tish
+122¦The animals, buildings and music were made specially for this museum. The voices of animals and birds, the engines, the whistles and the first words on the Moon are real recordings from Wikimedia Commons; wind and water are generated by the browser itself. Conservation statuses follow the IUCN Red List; the list is revised regularly, and its website has the latest data. To make them easier to see, insects and small fish are shown larger than life.¦Hayvonlar, binolar va musiqa aynan shu muzey uchun yaratilgan. Hayvon va qushlarning ovozlari, motorlar, gudoklar va Oydagi ilk so'zlar — Wikimedia Commons'dagi haqiqiy yozuvlar; shamol va suv ovozini brauzerning o'zi hosil qiladi. Muhofaza maqomlari Tabiatni muhofaza qilish xalqaro ittifoqining (IUCN) Qizil ro'yxati bo'yicha ko'rsatilgan; ro'yxat muntazam qayta ko'rib chiqiladi, eng yangi ma'lumotlar uning saytida. Yaxshi ko'rinishi uchun hasharotlar va mayda baliqlar aslidan yirikroq ko'rsatilgan.
+123¦The halls of fictional worlds are a fan tribute. All names and universes belong to their rights holders; the museum is not affiliated with them and is non-commercial.¦Xayoliy olamlar zallari — muxlislar hurmati ramzi. Barcha nom va olamlar o'z huquq egalariga tegishli; muzey ular bilan bog'liq emas va notijoriydir.
+124¦Technology: three.js, the Old Standard and Golos Text typefaces (OFL licence). Ground, stone and bark textures, boulders and some of the furnishings come from the open Poly Haven library (CC0 licence). The tanks, aircraft and ships of the Military Wing were made by authors on Sketchfab: the name and licence are given on each machine's card.¦Texnologiyalar: three.js, Old Standard va Golos Text shriftlari (OFL litsenziyasi). Yer, tosh va po'stloq teksturalari, xarsanglar va jihozlarning bir qismi — ochiq Poly Haven kutubxonasidan (CC0 litsenziyasi). “Harbiy korpus”dagi tank, samolyot va kemalarni Sketchfab mualliflari yaratgan: ism va litsenziya har bir mashina kartochkasida ko'rsatilgan.
+125¦IUCN Red List¦IUCN Qizil ro'yxati
+126¦Source code¦Manba kodi
+127¦Model authors¦Modellar mualliflari
+128¦Who recorded the voices¦Ovozlarni kim yozib olgan
+129¦The recordings were trimmed, cleaned of noise and levelled in volume; some were slowed down or mixed from several.¦Yozuvlar qirqilgan, shovqindan tozalangan va balandligi tenglashtirilgan, bir qismi sekinlashtirilgan yoki bir nechtasidan yig'ilgan.
+130¦Who is in the picture?¦Suratda kim?
+131¦Who is this about? “{0}”¦Bu kim haqida? “{0}”
+132¦What is the conservation status of this species: {0}?¦“{0}” turining muhofaza maqomi qanday?
+133¦Which hall is home to: {0}?¦“{0}” qaysi zalda yashaydi?
+134¦correct answer¦ta to'g'ri javob
+135¦correct answers¦ta to'g'ri javob
+136¦correct answers¦ta to'g'ri javob
+137¦Not a single mistake. You could lead the tours!¦Birorta ham xato yo'q. Ekskursiya o'tkazsangiz bo'ladi!
+138¦Great result. Just a little more and you are an expert.¦A'lo natija. Yana ozgina — va siz bilimdonsiz.
+139¦Take a look around the halls: the labels hold all the answers.¦Zallarni aylanib chiqing: barcha javoblar lavhalarda bor.
+140¦The quiz is over¦Viktorina tugadi
+141¦{0} {1} out of {2}¦{2} savoldan {0} {1}
+142¦Play again¦Yana o'ynash
+143¦Question {0} of {1}¦{0}-savol, jami {1} ta
+144¦Next question¦Keyingi savol
+145¦Result¦Natija
+146¦click to shoot, wheel to zoom, F to leave¦bosish — suratga olish, g'ildirak — yaqinlashtirish, F — chiqish
+147¦Frame an animal. Pinch to zoom¦Ramkani hayvonga to'g'rilang. Ikki barmoq — yaqinlashtirish
+148¦Frame an animal. Click to shoot, F to leave¦Ramkani hayvonga to'g'rilang. Bosish — suratga olish, F — chiqish
+149¦The museum needs WebGL 2, and this browser has not enabled it. Try a recent Chrome, Firefox, Edge or Safari.¦Muzeyga WebGL 2 kerak, bu brauzerda esa u yoqilmagan. Chrome, Firefox, Edge yoki Safari'ning yangi versiyasini sinab ko'ring.
+150¦Graphics simplified¦Grafika soddalashtirildi
+151¦Graphics:¦Grafika:
+152¦The museum will run more smoothly this way. You can change it back in the settings¦Shunda muzey ravonroq ishlaydi. Sozlamalarda qaytarish mumkin
+153¦New halls will open with it¦Yangi zallar shu sifatda ochiladi
+154¦Silence¦Jimlik
+155¦Makes no sound¦Ovoz chiqarmaydi
+156¦New exhibit¦Yangi eksponat
+157¦New species¦Yangi tur
+158¦New journal entry¦Kundalikda yangi yozuv
+159¦Golden seed¦Oltin urug'
+160¦{0} of {1}. The Tree of Life in the atrium has grown¦{1} tadan {0} tasi. Atriumdagi Hayot daraxti o'sdi
+161¦All the seeds are found! Visit the Tree of Life¦Barcha urug'lar topildi! Hayot daraxti yoniga boring
+162¦Landscape¦Manzara
+163¦Perfect shot!¦A'lo kadr!
+164¦Come closer or pinch to zoom in¦Yaqinroq keling yoki ikki barmoq bilan yaqinlashtiring
+165¦Come closer or zoom in with the wheel¦Yaqinroq keling yoki g'ildirak bilan yaqinlashtiring
+166¦To the museum¦Muzeyga
+167¦Climate¦Iqlim
+168¦Chart¦Grafik
+169¦: the red line is temperature, the bars are precipitation¦: qizil chiziq — harorat, ustunlar — yog'in
+170¦: temperature by month¦: oylar bo'yicha harorat
+171¦The museum has been updated¦Muzey yangilandi
+172¦Opening the new version¦Yangi versiyani ochyapmiz
+173¦The hall did not open¦Zal ochilmadi
+174¦Check your connection and try again¦Aloqani tekshirib, yana urinib ko'ring
+175¦You can swim here¦Bu yerda suzish mumkin
+176¦Arrows on the right: up and down¦O'ngdagi ko'rsatkichlar: yuqoriga va pastga
+177¦Space to go up, C to go down¦Probel — yuqoriga, C — pastga
+178¦Atrium¦Atrium
+179¦Yokubov Museum of the Earth¦Yoqubov nomidagi Yer muzeyi
+180¦Museum¦Muzey
+181¦Low graphics quality is on¦Past sifat yoqilgan
+182¦You can change it in the menu, Esc key¦Menyuda o'zgartirish mumkin, Esc tugmasi
+183¦Hot belt¦Issiq mintaqa
+184¦Tropics and deserts¦Tropiklar va cho'llar
+185¦Temperate and cold belt¦Mo'tadil va sovuq mintaqa
+186¦From the steppes to the poles¦Dashtlardan qutblargacha
+187¦Water and the depths¦Suv va yer osti
+188¦Ocean, caves, the past¦Okean, g'orlar, o'tmish
+189¦Fictional worlds¦Xayoliy olamlar
+190¦From beloved games and films¦Sevimli o'yin va filmlardan
+191¦Rainforest¦Yomg'irli o'rmon
+192¦Amazon, Congo, Borneo¦Amazoniya, Kongo, Borneo
+193¦2000–4000 mm a year¦yiliga 2000–4000 mm
+194¦The richest land biome of all: a single hectare holds more tree species than the whole of Europe. The forest lives in storeys, from permanent dusk at the bottom to crowns as high as a twenty-storey building.¦Quruqlikdagi hayotga eng boy biom: bir gektarda butun Yevropadagidan ko'proq daraxt turi o'sadi. O'rmon qavat-qavat yashaydi: pastdagi doimiy g'ira-shiradan yigirma qavatli uy balandligidagi shox-shabbagacha.
+195¦Here you can meet a gorilla and a jaguar at once: the hall brings together the forests of three continents.¦Bu yerda gorilla bilan yaguarni birdaniga uchratish mumkin: zal uch qit'a o'rmonlarini jamlagan.
+196¦Manaus, Brazil¦Manaus, Braziliya
+197¦Savanna¦Savanna
+198¦Africa, Serengeti¦Afrika, Serengeti
+199¦500–1000 mm a year¦yiliga 500–1000 mm
+200¦A golden sea of grass with scattered acacia umbrellas. Part of the year it pours, part of the year there is drought, and millions of animals wander after the water. Nowhere else on land are there so many large animals.¦Siyrak akatsiya soyabonlari ko'zga tashlanadigan oltin o't dengizi. Yilning bir qismida jala quyadi, bir qismida qurg'oqchilik, va millionlab hayvon suv ortidan ko'chadi. Quruqlikning boshqa hech bir joyida yirik hayvonlar bunchalik ko'p emas.
+201¦Lions rest for up to 20 hours a day. Look for them on the red rocks.¦Sherlar sutkasiga 20 soatgacha dam oladi. Ularni qizil qoyalardan qidiring.
+202¦Serengeti, Tanzania¦Serengeti, Tanzaniya
+203¦Desert¦Cho'l
+204¦Sahara, Namib, Sonora¦Sahroi Kabir, Namib, Sonora
+205¦less than 200 mm a year¦yiliga 200 mm dan kam
+206¦By day the sand heats up to 70 degrees, and at night water in a puddle can freeze. Life here hides in burrows, drinks fog and stores water for later. Sandy deserts are a minority on Earth: most are stone and gravel.¦Kunduzi qum 70 darajagacha qiziydi, kechasi esa ko'lmakdagi suv muzlashi mumkin. Bu yerda hayot inlarga yashirinadi, tuman ichadi va suvni g'amlab qo'yadi. Yerda qumli cho'llar ozchilik: ko'pi tosh va shag'aldan iborat.
+207¦Find the oasis: you can see the palms from afar.¦Vohani toping: palmalar uzoqdan ko'rinadi.
+208¦In Salah, Algeria¦In-Solih, Jazoir
+209¦Australian bush¦Avstraliya bushi
+210¦The Red Centre and eucalyptus forests¦Qizil markaz va evkalipt o'rmonlari
+211¦250–800 mm a year¦yiliga 250–800 mm
+212¦Australia has been drifting apart from the other continents for tens of millions of years, so its animals are like no others: kangaroos carry their young in a pouch, and the platypus lays eggs.¦Avstraliya o'n millionlab yildan beri boshqa qit'alardan alohida suzib yuribdi, shuning uchun hayvonlari hech kimga o'xshamaydi: kenguru bolasini xaltasida olib yuradi, o'rdakburun esa tuxum qo'yadi.
+213¦The koala is almost always asleep. Look up.¦Koala deyarli doim uxlaydi. Boshingizni ko'taring.
+214¦Alice Springs, Australia¦Alis-Springs, Avstraliya
+215¦Swamps and mangroves¦Botqoqlar va mangrlar
+216¦Florida, the Pantanal, the Nile Delta¦Florida, Pantanal, Nil deltasi
+217¦1000–2000 mm a year¦yiliga 1000–2000 mm
+218¦The border of water and land. Mangrove roots soften storm waves and shelter young fish, and swamps filter the water of entire countries. One hectare of mangroves stores several times more carbon than a hectare of ordinary forest.¦Suv bilan quruqlik chegarasi. Mangr ildizlari bo'ron to'lqinlarini so'ndiradi va baliq chavoqlarini yashiradi, botqoqlar esa butun-butun mamlakatlar suvini tozalaydi. Bir gektar mangr oddiy o'rmonning bir gektaridan bir necha barobar ko'p uglerod to'playdi.
+219¦A log by the shore is not always a log.¦Qirg'oqdagi xoda har doim ham xoda emas.
+220¦Miami, USA¦Mayami, AQSH
+221¦Madagascar¦Madagaskar
+222¦Baobab avenue and dry forest¦Baobablar xiyoboni va quruq o'rmon
+223¦400–1300 mm a year¦yiliga 400–1300 mm
+224¦The island broke away from India 88 million years ago and has lived on its own ever since. Nine out of ten of its animals and plants are found nowhere else: all the planet's lemurs live here, and half of all chameleons.¦Orol 88 million yil oldin Hindistondan ajralgan va o'shandan beri o'zicha yashab kelgan. Undagi har o'n hayvon va o'simlikdan to'qqiztasi boshqa hech qayerda uchramaydi: sayyoradagi barcha lemurlar va xameleonlarning yarmi shu yerda yashaydi.
+225¦Lemurs are curious: stand still and they will come to you.¦Lemurlar qiziquvchan: tinch tursangiz, o'zlari yaqinlashadi.
+226¦Morondava, Madagascar¦Murundava, Madagaskar
+227¦Cloud forest¦Bulutli o'rmon
+228¦Andes, Costa Rica, Ecuador¦And tog'lari, Kosta-Rika, Ekvador
+229¦2000–6000 mm a year¦yiliga 2000–6000 mm
+230¦A forest at cloud height: the clouds cling to the slopes and water the trees with mist even when there is no rain. On every branch grows another garden of orchids, mosses and bromeliads, and frogs live in the bromeliads.¦Bulutlar balandligidagi o'rmon: ular yonbag'irlarga ilashib, yomg'irsiz ham daraxtlarni tuman bilan sug'oradi. Har bir shoxda yana bir bog' o'sadi — orxideyalar, moxlar va bromeliyalar, bromeliyalarda esa qurbaqalar yashaydi.
+231¦Freeze by the flowers: hummingbirds hover right in the air.¦Gullar yonida qimirlamay turing: kolibrilar havoda muallaq turib qoladi.
+232¦Monteverde, Costa Rica¦Monteverde, Kosta-Rika
+233¦Galápagos¦Galapagos
+234¦Volcanic islands on the equator¦Ekvatordagi vulqon orollari
+235¦200–500 mm a year¦yiliga 200–500 mm
+236¦The islands rose from the ocean as volcanoes, and everything alive got here by chance: floating on logs or blown by the wind. The local finches, tortoises and mockingbirds gave Charles Darwin the idea of evolution.¦Orollar okeandan vulqon bo'lib ko'tarilgan, barcha tirik jon esa bu yerga tasodifan kelgan: xodalarda suzib yoki shamolda uchib. Bu yerdagi vyuroklar, toshbaqalar va masxaraboz qushlar Charlz Darvinga evolyutsiya g'oyasini bergan.
+237¦Animals here have almost no fear of people: for ages they had no enemies.¦Bu yerdagi hayvonlar odamdan deyarli qo'rqmaydi: asrlar davomida dushmani bo'lmagan.
+238¦Puerto Ayora, Galápagos¦Puerto-Ayora, Galapagos
+239¦Steppe¦Dasht
+240¦From the Danube to Mongolia¦Dunaydan Mo'g'ulistongacha
+241¦250–450 mm a year¦yiliga 250–450 mm
+242¦There is too little rain here for trees, but the grasses build the most fertile soil in the world, chernozem. In spring the steppe blazes with tulips for two weeks, and in summer it turns silver with feather grass.¦Bu yerda daraxtlarga yomg'ir yetmaydi, lekin o'tlar dunyodagi eng unumdor tuproqni — qora tuproqni hosil qiladi. Bahorda dasht ikki hafta lolalar bilan yonadi, yozda esa chalov kumushdek tovlanadi.
+243¦Listen to the skylark: it sings in flight without ever landing.¦To'rg'ayni tinglang: u qo'nmasdan, parvozda sayraydi.
+244¦Orenburg, Russia¦Orenburg, Rossiya
+245¦Broadleaf forest¦Keng bargli o'rmon
+246¦Europe, Białowieża Forest¦Yevropa, Belovej o'rmoni
+247¦500–900 mm a year¦yiliga 500–900 mm
+248¦Oaks, beeches and maples that have all four seasons. In autumn the trees take everything valuable out of their leaves and drop them: under the snow the leaves turn into soil for the next spring.¦To'rt faslning hammasini ko'radigan eman, buk va zaranglar. Kuzda daraxtlar bargidagi barcha qimmatli moddani olib, keyin ularni to'kadi: qor ostida barglar kelasi bahor uchun tuproqqa aylanadi.
+249¦It is autumn in this hall, the best time to hear the red deer roar.¦Zalda kuz — bug'u bo'kirishini eshitish uchun eng yaxshi payt.
+250¦Białowieża, Poland¦Belovej, Polsha
+251¦Taiga¦Tayga
+252¦Siberia, Alaska, Scandinavia¦Sibir, Alyaska, Skandinaviya
+253¦250–700 mm a year¦yiliga 250–700 mm
+254¦The largest forest on the planet: a ring of conifers around the whole North. Winter lasts up to half a year, so spruces are cone-shaped to avoid breaking under the snow, and the animals wear the best fur coats in the world.¦Sayyoradagi eng katta o'rmon: butun Shimolni o'ragan ignabargli halqa. Qish yarim yilgacha cho'ziladi, shuning uchun archalar qor ostida sinmaslik uchun konus shaklida o'sadi, hayvonlar esa dunyodagi eng yaxshi po'stinlarni kiyadi.
+255¦Tracks in the snow will show you where to go.¦Qordagi izlar qayerga borishni ko'rsatadi.
+256¦Yakutsk, Russia¦Yakutsk, Rossiya
+257¦Tundra¦Tundra
+258¦Taymyr, Chukotka, Alaska¦Taymir, Chukotka, Alyaska
+259¦200–400 mm a year¦yiliga 200–400 mm
+260¦Summer here lasts two months, and all that time the sun never sets. The ground thaws only half a metre down; below lies permafrost. The trees creep along the ground: the dwarf birch is shorter than a mushroom.¦Bu yerda yoz ikki oy davom etadi va quyosh shu vaqt ichida botmaydi. Yer atigi yarim metr eriydi, chuqurroqda — abadiy muzloq. Daraxtlar yerga yoyilib o'sadi: pakana qayin qo'ziqorindan ham past.
+261¦A white dot on a rock may turn out to be an owl.¦Toshdagi oq nuqta boyo'g'li bo'lib chiqishi mumkin.
+262¦Khatanga, Russia¦Xatanga, Rossiya
+263¦Mountains¦Tog'lar
+264¦Himalayas, Tibet, Alps, Andes¦Himolay, Tibet, Alp, And
+265¦300–2000 mm a year¦yiliga 300–2000 mm
+266¦Climbing one kilometre is like travelling a thousand kilometres north: forests give way to meadows, and meadows to rock and ice. At the summits there is a third as much air as at sea level.¦Bir kilometr yuqoriga chiqish ming kilometr shimolga ketish bilan barobar: o'rmonlar o'tloqlarga, o'tloqlar esa tosh va muzga almashadi. Cho'qqilarda havo dengiz bo'yidagidan uch barobar kam.
+267¦Below is the pandas' bamboo forest, above is the snow leopard's trail.¦Pastda — pandalarning bambuk o'rmoni, yuqorida — qor qoploni so'qmog'i.
+268¦Lhasa, Tibet¦Lxasa, Tibet
+269¦Polar ice¦Qutb muzlari
+270¦Arctic and Antarctic¦Arktika va Antarktika
+271¦50–250 mm a year¦yiliga 50–250 mm
+272¦Two poles that never meet: polar bears live only in the north, penguins only in the south. In the museum a crevasse divides them. Formally, Antarctica is a desert: less snow falls there than rain in the Sahel.¦Hech qachon uchrashmaydigan ikki qutb: oq ayiqlar faqat shimolda, pingvinlar faqat janubda yashaydi. Muzeyda ularni yoriq ajratib turadi. Antarktida rasman cho'l: u yerda yog'adigan qor Saheldagi yomg'irdan kam.
+273¦The aurora glows in true colours: green comes from oxygen, violet from nitrogen.¦Qutb yog'dusi asl ranglarida porlaydi: yashilni kislorod, binafshani azot beradi.
+274¦Vostok Station, Antarctica¦“Vostok” stansiyasi, Antarktida
+275¦Mountains of Japan¦Yaponiya tog'lari
+276¦Nagano, Hokkaido, hot springs¦Nagano, Hokkaydo, issiq buloqlar
+277¦1000–2500 mm a year¦yiliga 1000–2500 mm
+278¦In winter more snow falls here than almost anywhere else at this latitude, and hot springs gush from the ground. The local macaques are the northernmost monkeys in the world, and they have learned to take baths.¦Qishda bu yerda shu kenglikdagi deyarli barcha joylardan ko'proq qor yog'adi, yer ostidan esa issiq buloqlar otilib chiqadi. Bu yerdagi makakalar — dunyodagi eng shimoliy maymunlar, ular vanna qabul qilishni o'rganib olgan.
+279¦The macaque in the spring shuts its eyes with pleasure. No splashing, please.¦Buloqdagi makaka huzur qilib ko'zini yumadi. Suv sachratmang.
+280¦Nagano, Japan¦Nagano, Yaponiya
+281¦City at night¦Tungi shahar
+282¦The youngest biome on Earth¦Yerdagi eng yosh biom
+283¦2–5 °C warmer than the outskirts¦chekkalardan 2–5 °C iliqroq
+284¦rain from the downpipes¦tarnovlardan yomg'ir
+285¦This biome is only a few thousand years old, yet more than half of all people live in it. Here buildings stand in for cliffs, street lamps for the moon and rubbish bins for fruit trees. Peregrine falcons nest on skyscrapers, and foxes know the bin collection schedule.¦Bu biom bor-yo'g'i bir necha ming yoshda, lekin odamlarning yarmidan ko'pi shu yerda yashaydi. Bu yerda uylar qoyalar, chiroqlar oy, axlat idishlari esa mevali daraxtlar o'rnini bosadi. Lochinlar osmono'par binolarga uya quradi, tulkilar esa axlatxona jadvalini yoddan biladi.
+286¦Wait by the alley: at night the city does not belong to people.¦Tor ko'cha yonida kutib turing: tunda shahar odamlarniki emas.
+287¦London, United Kingdom¦London, Buyuk Britaniya
+288¦Coral reef¦Marjon rifi
+289¦Great Barrier Reef, Red Sea¦Katta to'siq rifi, Qizil dengiz
+290¦water +23…+29 °C¦suv +23…+29 °C
+291¦depth 2–30 m¦chuqurlik 2–30 m
+292¦A city built by tiny animals. Reefs cover less than one per cent of the ocean floor, but a quarter of all marine species live in them. You can swim here: Space to go up, C to go down.¦Mittigina hayvonlar qurgan shahar. Riflar okean tubining bir foizidan ham kamini egallaydi, lekin barcha dengiz turlarining to'rtdan biri ularda yashaydi. Bu yerda suzish mumkin: probel — yuqoriga, C — pastga.
+293¦Peek into the anemone: somebody lives there.¦Aktiniyaga mo'ralang: u yerda kimdir yashaydi.
+294¦Cairns, Australia (water)¦Kerns, Avstraliya (suv)
+295¦Open ocean¦Ochiq okean
+296¦Pacific and Atlantic Oceans¦Tinch va Atlantika okeanlari
+297¦water +15…+25 °C¦suv +15…+25 °C
+298¦depth 0–200 m¦chuqurlik 0–200 m
+299¦The largest biome on the planet, and the emptiest at first glance. There is no floor and there are no walls, so everyone lives on the move: whales sing across thousands of kilometres, and sardines pack into a living ball.¦Sayyoradagi eng katta biom — va ko'rinishidan eng bo'shi. Bu yerda tub ham, devor ham yo'q, shuning uchun hamma yo'l-yo'lakay yashaydi: kitlar minglab kilometrga kuylaydi, sardinalar esa tirik sharga to'planadi.
+300¦Wait a minute: the whale will be back.¦Bir daqiqa kuting: kit qaytib keladi.
+301¦Azores (water)¦Azor orollari (suv)
+302¦The Abyss¦Tubsizlik
+303¦Deeper than 1000 metres¦1000 metrdan chuqur
+304¦water +2…+4 °C¦suv +2…+4 °C
+305¦pressure up to 1000 atm¦bosim 1000 atm gacha
+306¦The sun never reaches this place. Almost everyone who lives in the dark can make their own light: to lure prey, find a mate or vanish. The people who have been to the deepest point of the ocean would still fit in a single bus.¦Bu yerga quyosh hech qachon yetib kelmaydi. Zulmat aholisining deyarli hammasi o'zi nur taratadi: o'ljani aldash, juft topish yoki g'oyib bo'lish uchun. Okeanning eng chuqur nuqtasida bo'lgan odamlar hanuz bitta avtobusga sig'adi.
+307¦The anglerfish's light is a trap.¦Qarmoqchi baliqning chirog'i — tuzoq.
+308¦Depth 3000 m (water)¦Chuqurlik 3000 m (suv)
+309¦Caves¦G'orlar
+310¦Slovenia, New Zealand, Mexico¦Sloveniya, Yangi Zelandiya, Meksika
+311¦humidity about 100%¦namlik 100 % atrofida
+312¦A world without day or night, where time is measured in drops: a stalactite grows one centimetre in a century. The locals have lost their eyes and their colour but sharpened all their other senses.¦Kun va tun almashmaydigan olam, bu yerda vaqt tomchilar bilan o'lchanadi: stalaktit yuz yilda bir santimetr o'sadi. Bu yer aholisi ko'zi va rangini yo'qotgan, ammo boshqa barcha sezgilari o'tkirlashgan.
+313¦Look up: the stars on the ceiling are alive.¦Boshingizni ko'taring: shiftdagi yulduzlar tirik.
+314¦Postojna, Slovenia (inside)¦Postoyna, Sloveniya (ichkarida)
+315¦Mammoth steppe¦Mamontlar dashti
+316¦The Ice Age, 20,000 years ago¦Muzlik davri, 20 000 yil oldin
+317¦200–300 mm a year¦yiliga 200–300 mm
+318¦The largest biome of the Ice Age has vanished entirely: a cold steppe from Spain to Canada where mammoths, woolly rhinos and horses grazed. We lived in it too: people painted these animals on cave walls.¦Muzlik davrining eng katta biomi butunlay yo'qolgan: Ispaniyadan Kanadagacha cho'zilgan sovuq dasht, unda mamontlar, junli karkidonlar va otlar o'tlagan. Biz ham o'sha yerda yashaganmiz: odamlar bu hayvonlarni g'or devorlariga chizgan.
+319¦The hunters' camp is by the fire. Come and warm up.¦Ovchilar manzilida gulxan yonyapti — kelib isinib oling.
+320¦Beringia (reconstruction)¦Beringiya (qayta tiklangan)
+321¦Kelp forest¦Suvo'tlar o'rmoni
+322¦California, Tasmania, Chile¦Kaliforniya, Tasmaniya, Chili
+323¦water +9…+18 °C¦suv +9…+18 °C
+324¦depth 5–30 m¦chuqurlik 5–30 m
+325¦An underwater forest of giant brown algae that grow up to half a metre a day, faster than bamboo. The forest rests on sea otters: as long as they eat the urchins, the urchins do not have time to eat the kelp.¦Ulkan qo'ng'ir suvo'tlardan iborat suv osti o'rmoni: ular sutkasiga yarim metrgacha, bambukdan ham tez o'sadi. O'rmon kalanlarga tayanadi: ular dengiz tipratikanlarini yeb turar ekan, tipratikanlar suvo'tlarni yeb ulgurmaydi.
+326¦Swim up to the surface: the sea otter has its lunch there lying on its back.¦Yuzaga ko'tariling: kalan u yerda chalqancha yotib tushlik qiladi.
+327¦Monterey, California (water)¦Monterey, Kaliforniya (suv)
+328¦Lake¦Ko'l
+329¦Baikal and the great lakes of the world¦Baykal va dunyoning yirik ko'llari
+330¦depth up to 1642 m¦chuqurligi 1642 m gacha
+331¦Lakes and rivers hold less than a hundredth of one per cent of the planet's water, but half of all fish species live in them. Baikal is 25 million years old and keeps a fifth of all liquid fresh water, and its seal is the only one that has never seen the sea.¦Ko'l va daryolarda sayyoradagi suvning foizdan yuzdan biri ham yo'q, lekin baliq turlarining yarmi ularda yashaydi. Baykal 25 million yoshda, u barcha suyuq chuchuk suvning beshdan birini saqlaydi, undagi tyulen esa dengizni hech ko'rmagan yagona tyulendir.
+332¦You can stroll along the shore, or walk down the pier and dive in.¦Qirg'oqda sayr qilish ham, pirsdan tushib sho'ng'ish ham mumkin.
+333¦Listvyanka, Baikal¦Listvyanka, Baykal
+334¦Valley of volcanoes¦Vulqonlar vodiysi
+335¦Kamchatka, Iceland, Yellowstone¦Kamchatka, Islandiya, Yelloustoun
+336¦air −15…+15 °C, lava +1100 °C¦havo −15…+15 °C, lava +1100 °C
+337¦600–1500 mm a year¦yiliga 600–1500 mm
+338¦A place where you can watch the Earth being made: lava hardens into new land, geysers erupt on schedule, and coloured bacteria live in boiling water, perhaps similar to the very first life. The volcanic ash will later become the most fertile soil.¦Yer qanday paydo bo'lishi ko'rinib turadigan joy: lava qotib yangi quruqlikka aylanadi, geyzerlar jadval bo'yicha otiladi, qaynoq suvda esa rangli bakteriyalar yashaydi — ehtimol, ular eng birinchi hayotga o'xshaydi. Vulqon kuli keyinchalik eng unumdor tuproqqa aylanadi.
+339¦The geyser wakes up every minute and a half. Step away from the vent.¦Geyzer har bir yarim daqiqada uyg'onadi. Og'zidan uzoqroq turing.
+340¦Petropavlovsk-Kamchatsky, Russia¦Petropavlovsk-Kamchatskiy, Rossiya
+341¦Cube world¦Kubiklar olami
+342¦Inspired by Minecraft¦Minecraft asosida
+343¦always fine¦doim yaxshi
+344¦a rain of little cubes¦kubikchalar yomg'iri
+345¦A biome where nature has not a single curved line. Minecraft is the best-selling game in history, with more than 300 million copies. We built this corner ourselves, block by block.¦Tabiatida birorta ham egri chiziq yo'q biom. Minecraft — tarixdagi eng ko'p sotilgan o'yin, 300 milliondan ortiq nusxa. Bu go'shani o'zimiz blokma-blok terib chiqdik.
+346¦Do not touch the green hisser. It is nervous.¦Yashil vishillovchiga tegmang. Uning asabi chatoq.
+347¦Glowing forest¦Nurli o'rmon
+348¦Inspired by Avatar¦“Avatar” asosida
+349¦+25 °C, mask required¦+25 °C, niqob shart
+350¦floating waterfalls¦muallaq sharsharalar
+351¦A night forest on a distant moon where everything glows: moss, ferns and even footprints. When the artists invented Pandora they looked at real nature: deep-sea fish, coral worms and fungi.¦Olis yo'ldoshdagi tungi o'rmon, bu yerda hamma narsa yorishadi: mox, paporotniklar va hatto izlar. Pandorani o'ylab topishda rassomlar haqiqiy tabiatga — chuqur suv baliqlari, marjon chuvalchanglari va zamburug'larga qaragan.
+352¦Walk on the moss: it lights up under your feet.¦Mox ustidan yuring: u oyoq ostida yonadi.
+353¦Arrakis¦Arrakis
+354¦Inspired by Dune¦“Dyuna” asosida
+355¦+60 °C in the shade, and there is no shade¦soyada +60 °C, soya esa yo'q
+356¦0 mm in all of history¦butun tarixda 0 mm
+357¦A desert planet where water is worth more than gold. Frank Herbert came up with it while studying real dunes in Oregon, where people planted grass to stop the sand.¦Suv oltindan qimmat bo'lgan sahro sayyorasi. Frenk Gerbert uni Oregondagi haqiqiy qumtepalarni o'rganayotib o'ylab topgan: u yerda odamlar qumni to'xtatish uchun o't ekkan.
+358¦The thumper lures the worm. Stand well back.¦To'qmoq chuvalchangni chaqiradi. Uzoqroqqa boring.
+359¦Dinosaur park¦Dinozavrlar bog'i
+360¦Inspired by Jurassic Park¦“Yura davri bog'i” asosida
+361¦tropical downpours¦tropik jalalar
+362¦Almost all the stars of the park lived not in the Jurassic but in the Cretaceous. And dinosaurs never died out completely: their direct descendants are sitting outside your window right now, chirping.¦Bog'ning deyarli barcha “yulduzlari” yura emas, bo'r davrida yashagan. Dinozavrlar butunlay qirilib ham ketmagan: ularning to'g'ridan-to'g'ri avlodlari hozir derazangiz ortida chug'urlab o'tiribdi.
+363¦Standing still will not help: Tyrannosaurus had excellent eyesight.¦Qimirlamay turish foydasiz: tirannozavrning ko'zi juda o'tkir edi.
+364¦Mushroom Kingdom¦Qo'ziqorinlar qirolligi
+365¦Inspired by the Mario games¦Mario haqidagi o'yinlar asosida
+366¦+22 °C, clouds with eyes¦+22 °C, ko'zli bulutlar
+367¦coins fall from above¦yuqoridan tangalar yog'adi
+368¦The bounciest biome in the museum: gravity is lower here, and hitting blocks with your head is not just allowed but required. People made their first jump in this world in 1985.¦Muzeyning eng sakrovchan biomi: bu yerda tortishish kuchi kamroq, bloklarni bosh bilan urish esa mumkingina emas, shart. Odamlar bu olamda ilk bor 1985-yilda sakragan.
+369¦Collect all the coins. No dozing off on the pipes.¦Barcha tangalarni yig'ing. Quvurlar ustida uxlab qolmang.
+370¦Middle-earth¦O'rta Yer
+371¦Inspired by The Lord of the Rings¦“Uzuklar hukmdori” asosida
+372¦+18 °C, time for tea¦+18 °C, choy vaqti
+373¦sometimes, over Mordor¦ba'zan — Mordor ustida
+374¦Green hills with round doors, talking trees and a dragon on a mountain of gold. Professor Tolkien described nature so precisely that botanical guides are published from his books.¦Dumaloq eshikli yashil tepaliklar, gapiruvchi daraxtlar va oltin uyumi ustidagi ajdarho. Professor Tolkin tabiatni shu qadar aniq tasvirlaganki, kitoblari asosida botanika ma'lumotnomalari nashr etiladi.
+375¦One does not simply walk into the Lonely Mountain, but you can try.¦Yolg'iz tog'ga shunchaki kirib bo'lmaydi, lekin urinib ko'rish mumkin.
+376¦Planet of two suns¦Ikki quyoshli sayyora
+377¦Inspired by Star Wars¦“Yulduzlar jangi” asosida
+378¦+43 °C, and that is under two suns¦+43 °C, ikkita quyosh ostida
+379¦long ago, in a galaxy far, far away¦juda qadimda, olis galaktikada
+380¦Planets around double stars do exist: the first, Kepler-16b, was found in 2011 and nicknamed Tatooine at once. The desert itself was filmed in Tunisia, near the real town of Tataouine.¦Qo'shaloq yulduzli sayyoralar haqiqatan bor: birinchisi, Kepler-16b, 2011-yilda topilgan va darhol Tatuin deb atalgan. Cho'lning o'zi Tunisda, haqiqiy Tatavin shahri yaqinida suratga olingan.
+381¦Every shadow here has a second shadow.¦Bu yerda har bir soyaning ikkinchi soyasi bor.
+382¦Forbidden Forest¦Taqiqlangan o'rmon
+383¦Inspired by the Harry Potter books¦Garri Potter kitoblari asosida
+384¦+6 °C, fog¦+6 °C, tuman
+385¦owls, on schedule¦boyo'g'lilar — jadval bo'yicha
+386¦A forest by the walls of an old castle where pupils are not allowed. Museum visitors are, though. The white owl from the films is a snowy owl, an ordinary resident of the tundra in the next wing.¦Eski qal'a devorlari yonidagi o'rmon, o'quvchilarga bu yerga kirish mumkin emas. Muzey mehmonlariga esa mumkin. Filmlardagi oq boyo'g'li — qutb boyo'g'lisi, qo'shni qanotdagi tundraning oddiy aholisi.
+387¦You must bow to the hippogriff first: crouch with the C key.¦Avval gippogrifga ta'zim qilish kerak: C tugmasi bilan cho'kkalang.
+388¦Discovery Wing¦Kashfiyotlar korpusi
+389¦Space, technology, medicine, history¦Kosmos, texnika, tibbiyot, tarix
+390¦Discovery Plaza¦Kashfiyotlar maydoni
+391¦Pavilions, parade ground and ancient cities¦Pavilyonlar, saf maydoni va qadimiy shaharlar
+392¦the fountain does not count¦favvora hisobga kirmaydi
+393¦You have stepped outside! Beyond the fountain are four pavilions: space, technology, medicine and history. Each is about how people figured out the world you saw in the halls of nature. The path between technology and medicine leads to the courtyard of ancient cities.¦Siz ko'chaga chiqdingiz! Favvora ortida to'rtta pavilyon bor: kosmonavtika, texnika, tibbiyot va tarix. Har biri tabiat zallarida ko'rgan dunyoingizni odamlar qanday tushunib yetgani haqida. Texnika bilan tibbiyot orasidagi yo'lak qadimiy shaharlar hovlisiga olib boradi.
+394¦Walk up to the doors of any pavilion.¦Istalgan pavilyon eshigiga boring.
+395¦Spaceflight¦Kosmonavtika
+396¦Sea of Tranquility, the Moon¦Sokinlik dengizi, Oy
+397¦+120 °C in the sun, −170 °C in the shade¦quyoshda +120 °C, soyada −170 °C
+398¦never: there is no air¦bo'lmaydi: havo yo'q
+399¦This hall stands right on the Moon. All around are the footprints of the twelve people who have been here, and overhead is the Earth. Gravity is six times weaker: try a jump.¦Bu zal to'g'ridan-to'g'ri Oyda turibdi. Atrofda bu yerda bo'lgan o'n ikki odamning izlari, tepada esa Yer. Tortishish bu yerda olti barobar kuchsiz: sakrab ko'ring.
+400¦Jump boldly: on the Moon you fly six times higher.¦Dadil sakrang: Oyda olti barobar balandroq uchasiz.
+401¦Technology¦Texnika
+402¦From the steam engine to the robot¦Bug' mashinasidan robotgacha
+403¦dry under the glass roof¦shisha tom ostida quruq
+404¦Three hundred years ago nothing was stronger than a horse. Then steam went to work, followed by electricity and by machines that count. Everything here really turns, knocks and hums: the machine voices were recorded from working exhibits.¦Uch yuz yil oldin otdan kuchli narsa yo'q edi. Keyin bug' ishga tushdi, undan so'ng elektr, ortidan esa hisoblaydigan mashinalar keldi. Bu yerda hamma narsa haqiqatan aylanadi, taqillaydi va g'uvillaydi: mashinalar ovozi ishlab turgan eksponatlardan yozib olingan.
+405¦The locomotive whistles if you walk up to the cab.¦Kabinasiga yaqinlashsangiz, parovoz gudok chaladi.
+406¦Medicine¦Tibbiyot
+407¦A journey inside the human body¦Inson ichiga sayohat
+408¦blood: about five litres¦qon — taxminan besh litr
+409¦The heart here is taller than an adult, and you can walk around it. Next come a vessel with blood cells flowing through it, a neuron, a DNA helix and the things that doubled the length of human life: the microscope, the vaccine and the antibiotic.¦Bu yerda yurak katta odamdan baland, uning atrofini aylanib chiqish mumkin. Keyin qon hujayralari oqayotgan tomir, neyron, DNK spirali va inson umrini ikki barobar uzaytirgan narsalar: mikroskop, vaksina, antibiotik.
+410¦Walk through the vessel: it is a tunnel.¦Tomir ichidan o'ting — u tunnel.
+411¦History¦Tarix
+412¦Seventeen thousand years in one walk¦Bir sayrda o'n yetti ming yil
+413¦every age has its own weather¦har davrning o'z ob-havosi bor
+414¦The road of time begins at a fire in a cave and leads past the circles of Stonehenge, a pyramid, a Greek temple, the terracotta army and a castle to the printing press, a caravel and Leonardo's workshop. One step here is about two hundred years.¦Vaqt yo'li g'ordagi gulxandan boshlanib, Stounhenj doiralari, piramida, yunon ibodatxonasi, sopol qo'shin va qal'a yonidan bosma dastgoh, karavella va Leonardo ustaxonasiga olib boradi. Bu yerda bir qadam — taxminan ikki yuz yil.
+415¦Follow the road from left to right: that is how time flowed.¦Yo'ldan chapdan o'ngga yuring: vaqt shunday oqqan.
+416¦Military Wing¦Harbiy korpus
+417¦Parade ground, armour, sky, navy, missiles¦Saf maydoni, zirh, osmon, flot, raketalar
+418¦Parade ground¦Harbiy maydon
+419¦Uzbekistan's vehicles in parade formation¦O'zbekiston texnikasi parad safida
+420¦the parade goes on in any weather¦parad har qanday ob-havoda
+421¦Along both sides of the avenue stand the vehicles of the Uzbek army, and behind them are full-size planes and helicopters. Ahead are four hangars: armour, sky, harbour and missile range.¦Xiyobonning ikki tomonida O'zbekiston armiyasi mashinalari saf tortgan, ular ortida haqiqiy kattalikdagi samolyot va vertolyotlar. Oldinda to'rtta angar: zirh, osmon, bandargoh va raketa poligoni.
+422¦Press the red button under the flags for a gun salute.¦Bayroqlar ostidagi qizil tugmani bosing: salyut bo'ladi.
+423¦Tank hangar¦Tanklar angari
+424¦A hundred years of armour in order¦Yuz yillik zirh tartib bilan
+425¦dry under the roof¦tom ostida quruq
+426¦Thirty-three tanks stand by year: from the rhomboids of the First World War, which crawled at walking pace, to vehicles with the crew in an armoured capsule. Everything is full size.¦O'ttiz uchta tank yillar bo'yicha turibdi: piyoda tezligida sudralgan Birinchi jahon urushi romblaridan ekipaji zirhli kapsulada o'tiradigan mashinalargacha. Hammasi haqiqiy kattalikda.
+427¦Go all the way: at the end there is a turntable with a T-34 and armour plates of real thickness.¦Oxirigacha boring: u yerda T-34 turgan aylanma maydoncha va haqiqiy qalinlikdagi zirh plitalari bor.
+428¦Airfield¦Aerodrom
+429¦From biplanes to stealth aircraft¦Biplanlardan ko'rinmas samolyotlargacha
+430¦light cloud¦biroz bulutli
+431¦Three rings around the control tower: propeller planes inside, then jets and helicopters, and the largest on the outside. Two biplanes from 1917 circle overhead.¦Minora atrofida uchta halqa: ichkarida parrakli samolyotlar, keyin reaktiv samolyot va vertolyotlar, tashqarida eng yiriklari. Tepada 1917-yilgi ikkita biplan aylanib uchmoqda.
+432¦Wait a minute: a flight of Rafales will pass over the field.¦Bir daqiqa kuting: maydon ustidan “Rafal”lar zvenosi uchib o'tadi.
+433¦Harbour¦Bandargoh
+434¦Fourteen ships, 1:12¦O'n to'rtta kema, 1:12
+435¦splashes do not count¦sachragan suv hisobga kirmaydi
+436¦Nelson's sailing flagship, battleships, submarines and a nuclear aircraft carrier at a single quay. All are scaled down exactly twelve times, so you can see which of them is the giant.¦Nelsonning yelkanli flagmani, linkorlar, suvosti kemalari va atom avianosetsi bitta bandargohda. Hammasi roppa-rosa o'n ikki barobar kichraytirilgan, shuning uchun qaysi biri dev ekani ko'rinib turadi.
+437¦Stand between Yamato and Missouri, then walk on to Nimitz.¦“Yamato” bilan “Missuri” orasida turing, keyin “Nimits”gacha boring.
+438¦Missile range¦Raketa poligoni
+439¦Steppe, dusk¦Dasht, shom
+440¦shooting stars possible¦yulduz uchishi mumkin
+441¦From the Katyusha to an intercontinental missile on eleven axles. Without missiles there would be no spaceflight: Vostok grew out of a weapon, and the first to cross the edge of space was the V-2.¦“Katyusha”dan o'n bir o'qli qit'alararo raketagacha. Raketalarsiz kosmos ham bo'lmas edi: “Vostok” jangovar mashinadan o'sib chiqqan, kosmos chegarasini esa birinchi bo'lib “Fau-2” kesib o'tgan.
+442¦There is a red button on the console by the radar. It is a peaceful one.¦Radar yonidagi pultda qizil tugma bor. U tinch maqsadda.
+443¦Ancient cities¦Qadimiy shaharlar
+444¦Samarkand, Egypt, Rome¦Samarqand, Misr, Rim
+445¦Samarkand¦Samarqand
+446¦Registan and the Great Silk Road¦Registon va Buyuk Ipak yo'li
+447¦sunshine three hundred days a year¦yiliga uch yuz kun quyosh
+448¦The three madrasas of the Registan stand just as they do in the city: Ulugh Beg on the left, Sher-Dor with its tigers on the right, and the golden Tilya-Kori ahead. Around them are Gur-e-Amir, the street of Shah-i-Zinda, the observatory, a bazaar and a teahouse by the water. The city has stood here for twenty-seven centuries.¦Registonning uchta madrasasi shahardagidek turibdi: chapda Ulug'bek, o'ngda yo'lbarsli Sherdor, ro'parada oltin Tillakori. Atrofda — Go'ri Amir, Shohi Zinda ko'chasi, rasadxona, bozor va suv bo'yidagi choyxona. Shahar bu yerda yigirma yetti asrdan beri turibdi.
+449¦Go through the left door of Tilya-Kori: there is a golden dome inside.¦Tillakorining chap eshigidan kiring: ichkarida oltin gumbaz bor.
+450¦Thebes on the bank of the Nile¦Nil bo'yidagi Fiva
+451¦no rain for three years¦uch yildan beri yomg'ir yog'magan
+452¦An avenue of rams leads to the temple gates, and behind them are a forest of painted columns and the god's barque. On the left is the Nile with boats, crocodiles and herons; on the right a cliff with a pharaoh's tomb in it. On the horizon stand the pyramids, and one is just being built.¦Qo'chqorlar xiyoboni ibodatxona darvozasiga olib boradi, uning ortida naqshli ustunlar o'rmoni va ilohning qayig'i. Chapda qayiqlar, timsohlar va qarqaralar bilan Nil, o'ngda qoya, uning ichida esa fir'avn maqbarasi. Ufqda piramidalar, bittasini ayni hozir qurishyapti.
+453¦The tomb is not dark all the way: walk to the very end.¦Maqbara hamma joyida qorong'i emas: eng oxirigacha boring.
+454¦Ancient Rome¦Qadimgi Rim
+455¦The city under Emperor Trajan¦Imperator Trayan davridagi shahar
+456¦in the Pantheon it rains indoors¦Panteonda yomg'ir ichkarida yog'adi
+457¦A paved road leads through the forum. To the right is the Colosseum, which you can enter; to the left the Pantheon with a hole in its roof; above the street an aqueduct with real water. Nearby are a tavern, a bakery, baths and a legion camp.¦Tosh yotqizilgan yo'l forum orqali o'tadi. O'ngda ichiga kirsa bo'ladigan Kolizey, chapda tomida teshigi bor Panteon, ko'cha ustida haqiqiy suvli akveduk. Yonida oshxona, nonvoyxona, termalar va legion qarorgohi.
+458¦In the Pantheon, stand right under the centre of the dome and look up.¦Panteonda gumbazning qoq markazi ostida turib, yuqoriga qarang.
+459¦About the biome · or just walk through the door¦Biom haqida · yoki shunchaki eshikdan kiring
+460¦Temperature¦Harorat
+461¦Precipitation¦Yog'in
+462¦Enter¦Kirish
+463¦Tree of Life¦Hayot daraxti
+464¦Golden seeds: {0} of {1}¦Oltin urug'lar: {1} tadan {0} tasi
+465¦Waiting for its first seed¦Birinchi urug'ni kutmoqda
+466¦All thirty-two seeds are found. The tree has spread its crown right under the dome: every light on its branches is one of the museum's worlds.¦O'ttiz ikki urug'ning hammasi topildi. Daraxt shoxlarini gumbazning tagigacha yoydi: shoxlardagi har bir chiroq — muzey olamlaridan biri.
+467¦The real tree of life works the same way: all living beings on Earth are branches of a single root.¦Haqiqiy hayot daraxti ham shunday tuzilgan: Yerdagi barcha tirik mavjudot — bitta ildizning shoxlari.
+468¦A golden seed is hidden in every hall. Bring them here: the tree will grow, and a light in that hall's colour will appear on its branches.¦Har bir zalda oltin urug' yashiringan. Ularni shu yerga olib keling: daraxt o'sadi, shoxlarida esa o'sha zal rangidagi chiroq yonadi.
+469¦and {0} more¦va yana {0} ta

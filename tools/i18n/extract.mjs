@@ -1,0 +1,7 @@
+// Собрать все русские фразы: node tools/i18n/extract.mjs → tools/i18n/keys.json [{k, f: [файлы]}]; показывает, чего не хватает в словарях.
+import fs from 'fs'; import path from 'path'; import { scan, soundKeys } from './plugin.mjs';
+const M = new Map(), add = (k, f) => { if (!M.has(k)) M.set(k, new Set()); M.get(k).add(f); };
+const walk = d => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) { if (e.name !== 'i18n') walk(p); } else if (p.endsWith('.js')) scan(fs.readFileSync(p, 'utf8'), k => add(k, p)); else if (e.name === 'sounds.json') soundKeys(fs.readFileSync(p, 'utf8')).forEach(k => add(k, p)); } };
+walk('src'); const L = [...M].map(([k, f]) => ({ k, f: [...f].map(x => x.replace(/^src\//, '')) }));
+fs.writeFileSync('tools/i18n/keys.json', JSON.stringify(L)); console.log('фраз', L.length, 'знаков', L.reduce((s, x) => s + x.k.length, 0));
+for (const l of ['en', 'uz']) { const p = `src/i18n/${l}.json`, D = fs.existsSync(p) ? JSON.parse(fs.readFileSync(p)) : {}, no = L.filter(x => !(x.k in D)), old = Object.keys(D).filter(k => !M.has(k)); const ph = L.filter(x => D[x.k] && (x.k.match(/\{\d\}/g) || []).sort().join() !== (D[x.k].match(/\{\d\}/g) || []).sort().join()); console.log(l, 'нет перевода', no.length, no.slice(0, 5).map(x => x.k.slice(0, 40)), 'лишних', old.length, 'метки не совпали', ph.length, ph.slice(0, 5).map(x => x.k)); }

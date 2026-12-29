@@ -1,0 +1,482 @@
+470¦Not found yet: {0}{1}.¦Hali topilmagan: {0}{1}.
+471¦Bronze¦Bronza
+472¦Space, technology, medicine, history¦Kosmonavtika, texnika, tibbiyot, tarix
+473¦space · technology · medicine · history¦kosmos · texnika · tibbiyot · tarix
+474¦Sophia, keeper of the museum¦Sofya, muzey posboni
+475¦Ask for advice¦Maslahat so'rash
+476¦Globe of biomes¦Biomlar globusi
+477¦Map and quiz¦Xarita va viktorina
+478¦Where on Earth each climate is¦Yerning qayerida qanday iqlim
+479¦The green band at the equator is rainforest, the yellow rings on either side are deserts. It is no accident that they lie at almost the same latitude: the dry air that rose above the equator sinks there.¦Ekvatordagi yashil yo'l — yomg'irli o'rmonlar, yon tomonlardagi sariq halqalar — cho'llar. Ularning deyarli bir kenglikda joylashgani tasodif emas: ekvator ustida ko'tarilgan quruq havo o'sha yerda pastga tushadi.
+480¦Closer to the poles come steppes and broadleaf forests, then the dark green belt of taiga, the tundra and the ice.¦Qutblarga yaqinroqda dashtlar va bargli o'rmonlar, keyin tayganing to'q yashil kamari, tundra va muzlar boshlanadi.
+481¦Open the museum map¦Muzey xaritasini ochish
+482¦Quiz¦Viktorina
+483¦Gone for good¦Endi qaytmaydiganlar
+484¦Extinct species corner¦Qirilib ketgan turlar burchagi
+485¦The dodo vanished in the 17th century, less than a hundred years after people landed on Mauritius. It was not afraid of sailors, and its ground nests were raided by rats and pigs that had come on the ships.¦Dodo XVII asrda, odamlar Mavrikiyga tushganidan keyin yuz yil ham o'tmay yo'qolgan. U dengizchilardan qo'rqmagan, yerdagi uyalarini esa kemalarda kelgan kalamush va cho'chqalar vayron qilgan.
+486¦Steller's sea cow was discovered in 1741 and wiped out in 27 years. There were billions of passenger pigeons, and the last one died in 1914. The thylacine was gone in 1936. The Red List was created to keep this list from growing.¦Dengiz sigiri 1741-yilda topilgan va 27 yilda qirib tashlangan. Sayyoh kaptarlar milliardlab edi, oxirgisi 1914-yilda o'lgan. Xaltali bo'ri 1936-yilda yo'q bo'ldi. Qizil kitob bu ro'yxat o'smasligi uchun yaratilgan.
+487¦17th century¦XVII asr
+488¦Steller's sea cow¦Dengiz sigiri
+489¦Passenger pigeon¦Sayyoh kaptar
+490¦Thylacine¦Xaltali bo'ri
+491¦Beyond the glass doors outside is the Discovery Wing: the Moon, a steam locomotive, a living heart and the terracotta army.¦Ko'chaga olib chiqadigan shisha eshiklar ortida — “Kashfiyotlar korpusi”: Oy, parovoz, tirik yurak va sopol qo'shin.
+492¦The right mouse button zooms in: handy for spotting an owl in a tree.¦Sichqonchaning o'ng tugmasi yaqinlashtiradi: daraxtdagi boyo'g'lini ko'rish uchun asqotadi.
+493¦Approach an animal quietly, crouching, and it will not take alarm.¦Hayvonga engashib, sekin yaqinlashsangiz, u cho'chimaydi.
+494¦The Q key lets you hear the animal's voice.¦Q tugmasi hayvon ovozini eshittiradi.
+495¦Press F and you have a camera in your hands. The closer and straighter the shot, the more stars.¦F tugmasini bosing — qo'lingizda fotoapparat. Kadr qancha yaqin va tekis bo'lsa, yulduz shuncha ko'p.
+496¦The sandworm comes when it hears knocking. Look for the thumper.¦Qum chuvalchangi taqillagan tovushga keladi. To'qmoqni qidiring.
+497¦In the underwater halls you can swim up with Space and down with C.¦Suv osti zallarida suzish mumkin: probel — yuqoriga, C — pastga.
+498¦Hoo-hoo! Welcome. Thirty-two doors, and behind each one a whole world. The animals in there are alive, so take your time.¦Ukku! Xush kelibsiz. O'ttiz ikkita eshik, har birining ortida butun bir olam. U yerdagi hayvonlar tirik, shuning uchun shoshilmay yuring.
+499¦I suggest you start with the savanna: that is the left wing. And if you want something cooler, go right, to the taiga.¦Savannadan boshlashni maslahat beraman: bu chap qanot. Salqin joy istasangiz, o'ngga, taygaga boring.
+500¦You have not been to this hall yet: {0}. {1}¦Siz hali “{0}” zalida bo'lmadingiz. {1}
+501¦A seed is still waiting for you in this hall: {0}. {1}¦“{0}” zalidagi urug' hali ham sizni kutmoqda. {1}
+502¦You have found everything I hid. Look how the tree has grown!¦Men yashirgan hamma narsani topdingiz. Qarang, daraxt qanday o'sibdi!
+503¦Snowy owl · sees in the dark and remembers everything¦Qutb boyo'g'lisi · qorong'ida ko'radi va hammasini eslab qoladi
+504¦Journal entries¦Kundalikdagi yozuvlar
+505¦Golden seeds¦Oltin urug'lar
+506¦Take me there: {0}¦Meni kuzatib qo'ying: {0}
+507¦Welcome!¦Xush kelibsiz!
+508¦The doors to the halls are in the four wings. Sophia the owl at the desk will give you directions. And beyond the glass doors is the plaza: science, technology and ancient cities.¦Zallarning eshiklari to'rtta qanotda. Peshtaxta yonidagi boyo'g'li Sofya yo'l ko'rsatadi. Shisha eshiklar ortida esa maydon: fan, texnika, qadimiy shaharlar.
+509¦Elephant bird, 33 cm¦Epiornis, 33 sm
+510¦Ostrich, 15 cm¦Tuyaqush, 15 sm
+511¦Hen, 6 cm¦Tovuq, 6 sm
+512¦Hummingbird, 1.3 cm¦Kolibri, 1,3 sm
+513¦The largest eggs in history were laid by Aepyornis, the elephant bird of Madagascar. One would hold eight litres of water.¦Tarixdagi eng katta tuxumlarni epiornis — Madagaskarning fil qushi qo'ygan. Bittasiga sakkiz litr suv sig'ardi.
+514¦A coconut will sprout on a foreign shore even after four months at sea.¦Kokos to'rt oy suzib borgan bo'lsa ham, begona qirg'oqda unib chiqadi.
+515¦A wolf places its paw exactly in the print of another¦Bo'ri panjasini boshqa panjasi iziga aniq bosadi
+516¦A lynx hides its claws and walks just as neatly¦Silovsin tirnog'ini yashiradi va xuddi shunday ozoda yuradi
+517¦A hare bounds: the hind feet are always in front¦Quyon sakraydi: orqa oyoqlari doim oldinda
+518¦Eight spirals turn one way, thirteen the other.¦Sakkizta spiral bir tomonga, o'n uchtasi boshqa tomonga buralgan.
+519¦Each number is the sum of the two before it. That is how scales pack tightest.¦Har bir son oldingi ikkitasining yig'indisi. Tangachalar shunday eng zich joylashadi.
+520¦Each turn of a nautilus shell is three times wider than the last.¦Nautilusning har bir o'rami oldingisidan uch barobar keng.
+521¦As it grows, the mollusc moves into a new chamber and fills the old one with gas.¦Mollyuska o'sgan sari yangi kameraga ko'chadi, eskisini gaz bilan to'ldiradi.
+522¦Cube¦Kub
+523¦pyrite, salt¦pirit, tuz
+524¦Prism¦Prizma
+525¦quartz, beryl¦kvars, berill
+526¦Octahedron¦Oktaedr
+527¦diamond, fluorite¦olmos, flyuorit
+528¦Rhombohedron¦Romboedr
+529¦calcite¦kalsit
+530¦Cambrian¦Kembriy
+531¦Ordovician, Silurian¦Ordovik, silur
+532¦Devonian¦Devon
+533¦Carboniferous, Permian¦Karbon, perm
+534¦Triassic¦Trias
+535¦Jurassic¦Yura
+536¦Cretaceous¦Bo'r
+537¦Cenozoic¦Kaynozoy
+538¦Trilobites¦Trilobitlar
+539¦Ammonites¦Ammonitlar
+540¦Dinosaurs¦Dinozavrlar
+541¦Megalodon¦Megalodon
+542¦Humans¦Odam
+543¦540 million years ago¦540 mln yil oldin
+544¦today¦bugun
+545¦A drop of resin¦Smola tomchisi
+546¦Forty million years in the sand¦Qumda qirq million yil
+547¦Amber¦Qahrabo
+548¦Hooks fasten a feather like a zip¦Ilgakchalar patni zanjirdek qadaydi
+549¦The Amazon forest: forty thousand plant species¦Amazoniya o'rmoni: qirq ming o'simlik turi
+550¦About one in a hundred has been tested for medicines¦Dori sifatida yuztadan bittasi tekshirilgan
+551¦How much wax a cell of the same size needs¦Bir xil katakka qancha mum kerak
+552¦now¦hozir
+553¦Carbon dioxide in the air over 800 thousand years¦800 ming yil davomida havodagi karbonat angidrid
+554¦800 thousand years ago¦800 ming yil oldin
+555¦Megalodon, about 15–20 m¦Megalodon, taxminan 15–20 m
+556¦Great white shark, 5 m¦Oq akula, 5 m
+557¦and a human¦va odam
+558¦three diamonds, two sticks¦uch olmos, ikki tayoq
+559¦Any mountain is just blocks that nobody has made into a castle yet.¦Har qanday tog' — hali qal'aga terilmagan bloklar, xolos.
+560¦Marble head¦Marmar bosh
+561¦The oldest drawings of lions are about 36 thousand years old: they were made with charcoal in the Chauvet cave. They told scientists that cave lions had no mane, for the artist had seen them alive.¦Sherlarning eng qadimgi rasmlari taxminan 36 ming yoshda: ular Shove g'orida ko'mir bilan chizilgan. Olimlar shu rasmlardan g'or sherlarida yol bo'lmaganini bilgan — rassom ularni tirik ko'rgan.
+562¦Aurochs¦Tur (yovvoyi buqa)
+563¦The wild ancestor of the cow¦Sigirning yovvoyi ajdodi
+564¦Aurochs were drawn at Lascaux and on the walls of Babylon. The last aurochs cow died in 1627 in the Polish forest of Jaktorów: it is one of the first extinctions people recorded.¦Turlar Laskoda va Bobil devorlarida tasvirlangan. Oxirgi tur sigiri 1627-yilda Polshaning Yaktoruv o'rmonida o'lgan: bu odamlar yozib qoldirgan ilk qirilishlardan biri.
+565¦Horse¦Ot
+566¦The steppe between the Volga and the Don¦Volga va Don orasidagi dasht
+567¦All today's domestic horses descend from herds tamed about 4,200 years ago in the steppes between the Volga and the Don. Ancient DNA showed this. Within a few centuries riders had spread across the whole of Eurasia.¦Hozirgi barcha xonaki otlar taxminan 4200 yil oldin Volga va Don orasidagi dashtlarda qo'lga o'rgatilgan uyurlar avlodidir. Buni qadimgi DNK ko'rsatdi. Bir necha asrda chavandozlar butun Yevrosiyoga tarqalgan.
+568¦Nine and a half thousand years together¦To'qqiz yarim ming yil birga
+569¦On Cyprus archaeologists found a grave 9,500 years old: a cat lay beside the person. It seems we became friends as soon as we learned to store grain and mice moved into the granaries.¦Arxeologlar Kiprda 9500 yillik qabr topgan: odam yonida mushuk yotgan. Aftidan, don g'amlashni o'rganib, omborlarga sichqonlar kelishi bilanoq do'stlashganmiz.
+570¦Elephant¦Fil
+571¦Carved wood¦O'yma yog'och
+572¦It is carved from wood, not ivory. International trade in ivory was banned by a decision of 1989, but poachers still kill elephants. The best tusk is the one its owner wears.¦U suyakdan emas, yog'ochdan o'yilgan. Fil suyagining xalqaro savdosi 1989-yilgi qaror bilan taqiqlangan, ammo brakonyerlar hanuz fillarni o'ldiradi. Eng yaxshi fil suyagi — egasining o'zidagisi.
+573¦Homo sapiens¦Aqlli odam
+574¦Our species is about 300 thousand years old: by the standards of this museum, we arrived a minute ago. Yet it is the only animal that draws the others and builds museums for them.¦Bizning turimiz taxminan 300 ming yoshda: bu muzey o'lchovida bir daqiqa oldin kelganmiz. Lekin boshqalarning rasmini chizib, ular uchun muzey quradigan yagona jonzot ham shu.
+575¦Species status: widespread. What happens to its neighbours depends on it.¦Turning holati: keng tarqalgan. Qo'shnilarining taqdiri unga bog'liq.
+576¦Animals in art¦San'atdagi hayvonlar
+577¦From the Chauvet cave to the marble hall¦Shove g'oridan marmar zalgacha
+578¦eternal snow¦abadiy qor
+579¦lichens¦lishayniklar
+580¦grasses and gentians¦o'tlar va gazako't
+581¦shrubs¦butalar
+582¦cinchona trees¦xin daraxtlari
+583¦palms and bananas¦palma va banan
+584¦Chimborazo, 1802¦Chimboraso, 1802
+585¦The naturalist's study¦Tabiatshunos kabineti
+586¦Alexander von Humboldt's desk as we imagined it¦Aleksandr Gumboldtning biz tasavvur qilgan stoli
+587¦In June 1802 Humboldt climbed Chimborazo to almost 5,900 metres and saw that the higher you go, the colder it gets, and the plants replace one another just as they do on the way from the equator to the poles.¦1802-yil iyunida Gumboldt Chimborasoga deyarli 5900 metrgacha ko'tarildi va ko'rdi: balandlashgan sari sovuqroq, o'simliklar esa xuddi ekvatordan qutblarga borgandagidek almashib boradi.
+588¦He published his drawing of the mountain with its belts of plants in 1807. It is the great-great-grandfather of all biome maps, and of our museum too.¦U o'simlik mintaqalari ko'rsatilgan tog' rasmini 1807-yilda nashr etgan. Bu barcha biomlar xaritasining, muzeyimizning ham katta bobosi.
+589¦Grandfather clock¦Pol soati
+590¦Shows your local time¦Sizning vaqtingizni ko'rsatadi
+591¦The hands follow the clock on your computer. If it is late already, the museum will not mind: the halls, the animals and the seeds you have found will wait for you until tomorrow.¦Millar kompyuteringiz soati bo'yicha yuradi. Kech bo'lib qolgan bo'lsa, muzey xafa bo'lmaydi: zallar, hayvonlar va topgan urug'laringiz ertaga ham kutib turadi.
+592¦Plants have a living clock too: Carl Linnaeus proposed telling the time without a dial, by the order in which flowers open in the morning.¦O'simliklarning ham tirik soati bor: Karl Linney vaqtni sifersiz, gullarning ertalab ochilish tartibiga qarab bilishni taklif qilgan.
+593¦Under sail¦Yelkan ostida
+594¦The ships that opened up the ocean¦Okeanni kashf etgan kemalar
+595¦Dutch sailing ship¦Golland yelkanli kemasi
+596¦Model, 17th century¦Model, XVII asr
+597¦On ships like this the Dutch sailed to the East Indies for spices. The voyage took about eight months, and water and provisions were taken on at islands.¦Gollandlar bunday kemalarda ziravorlar uchun Ost-Indiyaga borgan. Yo'l taxminan sakkiz oy davom etgan, suv va oziq-ovqat orollarda to'ldirilgan.
+598¦In 1598 they landed on Mauritius. Rats, pigs and monkeys came ashore with the people, and a few decades later the dodo was gone. Its corner is in the rotunda, to the left of the exit from this wing.¦1598-yilda ular Mavrikiyga tushgan. Odamlar bilan birga qirg'oqqa kalamushlar, cho'chqalar va maymunlar ham chiqqan — bir necha o'n yildan so'ng dodo yo'q bo'lgan. Uning burchagi — rotondada, shu qanotdan chiqishda chapda.
+599¦Shark¦Akula
+600¦Sculpture¦Haykal
+601¦Sharks are older than trees: the first appeared more than 400 million years ago. They survived all five great extinctions, but now people catch them faster than they can grow.¦Akulalar daraxtlardan qadimiyroq: ilk akulalar 400 million yildan ko'proq oldin paydo bo'lgan. Ular beshta ulkan qirilishning hammasidan omon chiqqan, lekin hozir odamlar ularni o'sib ulgurmasidan tezroq ovlayapti.
+602¦Whale¦Kit
+603¦The ancestors of whales walked on land and were the size of a dog. Tiny pelvic bones are still hidden in a whale's body, a memory of hind legs.¦Kitlarning ajdodlari quruqlikda yurgan va itdek bo'lgan. Kit tanasida hanuz mittigina chanoq suyaklari yashiringan — orqa oyoqlar xotirasi.
+604¦Ray¦Skat
+605¦A ray is essentially a flattened shark: they share an ancestor and a skeleton of cartilage. An eagle ray flying under water beats its fins like a bird beats its wings.¦Skat aslida yassilangan akula: ularning ajdodi bir va skeleti tog'aydan. Burgut skat suv ostida suzgich qanotlarini qushdek qoqib uchadi.
+606¦Treasure chest¦Xazina sandig'i
+607¦From every adventure novel at once¦Barcha sarguzasht romanlardan birdaniga
+608¦Open¦Ochish
+609¦Pirates almost never buried treasure: they divided the loot at once. The fashion for maps with a cross came from the novel Treasure Island, published as a book in 1883.¦Qaroqchilar xazinani deyarli hech qachon ko'mmagan: o'ljani darhol bo'lib olgan. Xoch belgili xaritalar modasini 1883-yilda kitob bo'lib chiqqan “Xazinalar oroli” romani boshlab bergan.
+610¦The real treasure of this museum is its golden seeds. One is hidden in every hall.¦Bu muzeyning haqiqiy xazinasi — oltin urug'lar. Har bir zalda bittadan yashiringan.
+611¦Gnome¦Gnom
+612¦Night watchman¦Tungi qorovul
+613¦They say that at night he walks round the wing and checks that all the doors to other worlds are shut.¦Aytishlaricha, u kechalari qanotni aylanib, boshqa olamlarga ochiladigan eshiklar yopiqmi, tekshirib chiqarkan.
+614¦Garden gnomes come from Thuringia: people there began to model them in clay and set them among the flower beds in the 19th century.¦Bog' gnomlarining vatani — Tyuringiya: u yerda XIX asrda ularni loydan yasab, gulzorlarga qo'ya boshlashgan.
+615¦The stone king¦Tosh qirol
+616¦Guardian of the fictional worlds¦Xayoliy olamlar posboni
+617¦He rules a country that is on no map. Yet you can go there any minute: just open a book, put on a film or walk through the next door.¦U hech bir xaritada yo'q mamlakatni boshqaradi. Lekin u yerga istalgan daqiqada borish mumkin: kitob ochish, film qo'yish yoki yondagi eshikka kirish kifoya.
+618¦JFMAMJJASOND¦YFMAMIIASOND
+619¦Exit to the museum¦Muzeyga chiqish
+620¦Nobody knows what dinosaurs sounded like¦Dinozavrlar qanday ovoz chiqargani noma'lum
+621¦You hear a distant relative of the snow leopard, the oncilla¦Qor qoplonining uzoq qarindoshi — onsilla ovozi
+622¦You hear a distant relative of the lynx, the serval¦Silovsinning uzoq qarindoshi — serval ovozi
+623¦The voice of Smilodon is unknown. This is a lion, slightly lower than usual¦Smilodon ovozi noma'lum. O'rniga sher, odatdagidan sal pastroq
+624¦You hear a relative of the Arctic fox, the corsac fox¦Qutb tulkisining qarindoshi — qorsoq ovozi
+625¦You hear the polar bear's closest relative, the brown bear¦Oq ayiqning eng yaqin qarindoshi — qo'ng'ir ayiq ovozi
+626¦You hear a relative of the zebra, the donkey¦Zebraning qarindoshi — eshak ovozi
+627¦You hear its closest relative, the domestic horse¦Eng yaqin qarindoshi — xonaki ot ovozi
+628¦You hear another antelope, the impala¦Boshqa antilopa — impala ovozi
+629¦You hear a distant relative of the wildebeest, domestic cattle¦Gnuning uzoq qarindoshi — xonaki buqa ovozi
+630¦You hear a fallow deer: reindeer grunt in a similar way¦Lan bug'usi ovozi: shimol bug'usi ham shunga o'xshash xirillaydi
+631¦The giant deer can no longer be heard. This is its closest living relative, the fallow deer, in a bass voice¦Bahaybat bug'uni endi eshitib bo'lmaydi. O'rniga eng yaqin tirik qarindoshi — lan, faqat yo'g'on ovozda
+632¦The recordist writes simply “bison”; the European bison belongs to the same genus¦Yozuv muallifi shunchaki “bizon” deb yozgan, zubr ham shu urug'dan
+633¦You hear a bison: the yak does not moo either, it grunts¦Bizon ovozi: qo'tos ham mo'ramaydi, xurraklaydi
+634¦You hear a relative of the muskox, a lamb, but in a bass voice¦Qo'yho'kizning qarindoshi — qo'zichoq, faqat yo'g'on ovozda
+635¦You hear a relative of the ibex, the domestic goat¦Tog' echkisining qarindoshi — xonaki echki ovozi
+636¦You hear a domestic pig, a descendant of the wild boar¦To'ng'izning avlodi — xonaki cho'chqa ovozi
+637¦You hear an Asian elephant¦Osiyo fili ovozi
+638¦The mammoth's voice is unknown. This is its closest living relative, the Asian elephant, in a bass voice¦Mamont ovozi noma'lum. O'rniga eng yaqin tirik qarindoshi — Osiyo fili, faqat yo'g'on ovozda
+639¦You hear the dromedary's two-humped relative, the Bactrian camel¦Bir o'rkachli tuyaning ikki o'rkachli qarindoshi — baktrian ovozi
+640¦No free recording of a gorilla was found. You hear a chimpanzee¦Gorillaning erkin yozuvi topilmadi. Shimpanze ovozi
+641¦You hear an alpine marmot¦Alp sug'uri ovozi
+642¦You hear a relative of the meerkat, the banded mongoose¦Surikatning qarindoshi — yo'l-yo'l mangust ovozi
+643¦You hear its American relative, the grey squirrel¦Amerikalik qarindoshi — kulrang olmaxon ovozi
+644¦You hear a European hedgehog¦Yevropa tipratikani ovozi
+645¦You hear another pinniped giant, the elephant seal¦Kurakoyoqlilarning boshqa bahaybati — dengiz fili ovozi
+646¦You hear the spotted seal's closest relative, the harbour seal¦Larganing eng yaqin qarindoshi — oddiy tyulen ovozi
+647¦You hear a harbour seal pup¦Oddiy tyulen bolasi ovozi
+648¦You hear a relative of the ostrich, the emu¦Tuyaqushning qarindoshi — emu ovozi
+649¦You hear another white cockatoo, the little corella¦Boshqa oq kakadu — kichik korella ovozi
+650¦You hear a relative of the snowy owl, the great horned owl¦Qutb boyo'g'lisining qarindoshi — Virgin ukkisi ovozi
+651¦You hear other gulls: black-headed, judging by the call¦Boshqa chorloqlar, ovoziga qaraganda, ko'l chorloqlari
+652¦You hear a relative of the vulture, the griffon¦Boshqa qarindoshi — oqbosh tasqara ovozi
+653¦The dodo is an extinct relative of pigeons. You hear a pigeon, but in a bass voice¦Dodo — kaptarlarning qirilib ketgan qarindoshi. Kaptar ovozi, faqat yo'g'onroq
+654¦You hear an American alligator¦Missisipi alligatori ovozi
+655¦You hear a puff adder: the anaconda hisses in a similar way¦Shovqinli qora ilon ovozi: anakonda ham shunga o'xshash vishillaydi
+656¦You hear another poison frog¦Boshqa daraxt qurbaqasi ovozi
+657¦Ants really do creak: they rub the segments of the abdomen. This is a recording of the African Matabele ant¦Chumolilar chindan ham g'ijirlaydi: qorin bo'g'imlarini ishqalaydi. Afrikaning matabele chumolisi yozib olingan
+658¦You hear a lesser horseshoe bat. Its ultrasound is lowered to audible range¦Kichik taqaburun ko'rshapalak ovozi. Ultratovushi eshitiladigan darajagacha pasaytirilgan
+659¦Clownfish click their jaws. You hear a tomato clownfish¦Masxaraboz baliqlar jag'ini shiqillatadi. Pomidor masxaraboz baliq ovozi
+660¦You hear the narwhal's closest relative, the beluga¦Narvalning eng yaqin qarindoshi — beluxa ovozi
+661¦Nobody knows what pterosaurs sounded like¦Pterozavrlar qanday ovoz chiqargani noma'lum
+662¦This voice was invented for the museum¦Bu ovoz muzey uchun o'ylab topilgan
+663¦You hear a relative of the sifaka, the ring-tailed lemur¦Sifakaning qarindoshi — halqadumli lemur ovozi
+664¦You hear another hummingbird, the calliope¦Boshqa kolibri — kalliopa ovozi
+665¦You hear a relative of the spectacled bear, the brown bear¦Ko'zoynakli ayiqning qarindoshi — qo'ng'ir ayiq ovozi
+666¦You hear its closest relative, the California sea lion¦Eng yaqin qarindoshi — Kaliforniya dengiz sheri ovozi
+667¦You hear a relative of the large-billed crow, the carrion crow¦Yo'g'on tumshuqli qarg'aning qarindoshi — qora qarg'a ovozi
+668¦You hear a relative of the Baikal seal, the harbour seal¦Baykal tyulenining qarindoshi — oddiy tyulen ovozi
+669¦You hear a relative of the horned puffin, the Atlantic puffin¦Shoxli tupikning qarindoshi — Atlantika tupigi ovozi
+670¦You hear its closest relative, the bald eagle¦Eng yaqin qarindoshi — oqbosh burgut ovozi
+671¦You hear another bird of prey, the golden eagle¦Boshqa yirtqich — qirg'iy burgut ovozi
+672¦You hear the dingo's closest relative, the New Guinea singing dog¦Dingoning eng yaqin qarindoshi — Yangi Gvineya kuylovchi iti ovozi
+673¦You hear its Old World relative, the great white pelican¦Eski Dunyodagi qarindoshi — pushti saqoqush ovozi
+674¦You hear a greylag goose¦Kulrang g'oz ovozi
+675¦The real voice is even lower: the recording is sped up, otherwise it can hardly be heard¦Asl ovozi bundan ham past: yozuv tezlashtirilgan, aks holda deyarli eshitilmaydi
+676¦You hear a relative of the warthog, the domestic pig¦So'galli cho'chqaning qarindoshi — xonaki cho'chqa ovozi
+677¦The cave bear's voice is unknown. This is its closest living relative, the brown bear, slightly lower than usual¦G'or ayig'ining ovozi noma'lum. O'rniga eng yaqin tirik qarindoshi — qo'ng'ir ayiq, odatdagidan sal pastroq
+678¦You hear an alligator: the saltwater crocodile has no recording of its own¦Alligator ovozi: sho'r suv timsohining o'z yozuvi yo'q
+679¦Baikonur, 12 April 1961¦Boyqo'ng'ir, 1961-yil 12-aprel
+680¦Radio Moscow reports on Valentina Tereshkova's flight, 1963¦Moskva radiosi Valentina Tereshkova parvozi haqida xabar beradi, 1963-yil
+681¦The signal of the first satellite, 1957¦Birinchi sun'iy yo'ldosh signali, 1957-yil
+682¦“The Eagle has landed”: touchdown on the Moon, 20 July 1969¦“Burgut qo'ndi”: Oyga qo'nish, 1969-yil 20-iyul
+683¦The first words on the Moon, 21 July 1969¦Oydagi ilk so'zlar, 1969-yil 21-iyul
+684¦Radio traffic on the launch day of Apollo 11: five engines like this lifted it¦“Apollon-11” uchirilgan kungi muloqotlar: uni beshta shunday dvigatel ko'targan
+685¦Greetings from the record itself¦Plastinkaning o'zidagi salomlar
+686¦You hear a similar engine that pumped water from 1846¦Shunga o'xshash mashina ovozi, u 1846-yildan suv haydagan
+687¦A real Ford Model T being started¦Haqiqiy “Ford-T” o't oldirilmoqda
+688¦You hear a somewhat newer propeller plane¦Yangiroq parrakli samolyot ovozi
+689¦A Draken jet fighter flies past¦Yondan “Draken” reaktiv qiruvchisi uchib o'tadi
+690¦The SOS signal in Morse code¦Morze alifbosidagi SOS signali
+691¦You hear its workshop neighbour, a stamping press¦Sexdagi qo'shnisi — shtamplash pressi ovozi
+692¦You hear a hydropower turbine: these are what turn the generators¦GES turbinasi ovozi: generatorlarni shunday turbinalar aylantiradi
+693¦You hear a loom: that is where the yarn went¦To'quv dastgohi ovozi: kalava ip shu dastgohga borgan
+694¦You hear an automatic telephone exchange¦Avtomatik telefon stansiyasi ovozi
+695¦The browser itself makes the discharge¦Razryadni brauzerning o'zi hosil qiladi
+696¦The movement of an 18th-century tower clock from Gdańsk¦Gdansklik XVIII asr minora soatining mexanizmi
+697¦This is how blood sounds in the heart through a stethoscope¦Stetoskop orqali eshitilganda yurakda qon shunday shovullaydi
+698¦A Geiger counter: it clicks at every particle of radiation¦Geyger hisoblagichi: nurlanishning har bir zarrasiga shiqillaydi
+699¦Patient monitor¦Bemor monitori
+700¦Crackles in the lungs during pneumonia. Penicillin saved people from it¦Zotiljamda o'pkadagi xirillash. Penitsillin odamlarni aynan shundan qutqargan
+701¦Cough¦Yo'tal
+702¦Human breathing¦Inson nafasi
+703¦You hear a somewhat newer printing press¦Yangiroq bosma mashina ovozi
+704¦You hear a power hammer in a smithy¦Temirchilikdagi mexanik bolg'a ovozi
+705¦A horse neighs¦Ot kishnaydi
+706¦You hear a descendant of this drawing, a real helicopter¦Bu chizmaning avlodi — haqiqiy vertolyot ovozi
+707¦Surf¦Qirg'oq to'lqini
+708¦Gulls¦Chorloqlar
+709¦The first strike of a new bell¦Yangi qo'ng'iroqqa berilgan ilk zarba
+710¦You hear a lighthouse foghorn¦Mayoqdagi tuman gudogi ovozi
+711¦You hear a Korean K2 tank on exercises¦Mashg'ulotdagi Koreya K2 tanki ovozi
+712¦The very same tank on exercises of the Korean army¦Koreya armiyasi mashg'ulotidagi aynan shu tank
+713¦An Orenda engine: it was fitted to Canadian Sabres¦“Orenda” dvigateli: u Kanada “Seybr”lariga o'rnatilgan
+714¦A GE F404 engine, like the Nighthawk's, on test¦Sinovdagi GE F404 dvigateli, “Tungi lochin”niki kabi
+715¦A GE F404 engine: the Gripen's engine was made from it¦GE F404 dvigateli: “Gripen” motori shundan yasalgan
+716¦You hear another propeller plane¦Boshqa parrakli samolyot ovozi
+717¦You hear another helicopter¦Boshqa vertolyot ovozi
+718¦A Chinook flies over London¦“Chinuk” London ustidan uchib o'tadi
+719¦You hear a Chinook: it has two big rotors as well¦“Chinuk” ovozi: uning ham ikkita katta parragi bor
+720¦The crash-dive alarm of a submarine¦Suvosti kemasining “Shoshilinch sho'ng'ish” signali
+721¦Gulls over the harbour¦Bandargoh ustidagi chorloqlar
+722¦You hear a blank shot from another howitzer, a British 25-pounder¦Boshqa gaubitsa — Britaniyaning 25 funtlik to'pining o'qsiz otishi
+723¦You hear the Noon Gun of Cape Town¦Keyptaunning tush to'pi ovozi
+724¦A Spitfire flies past: it also has a Merlin engine¦“Spitfayr” uchib o'tadi: uning ham motori “Merlin”
+725¦You hear a contemporary, the British Spitfire¦Tengdoshi — Britaniya “Spitfayr”i ovozi
+726¦Leopard 2 tanks on parade¦“Leopard 2” tanklari paradda
+727¦You hear a Leopard 2 on parade¦Paraddagi “Leopard 2” ovozi
+728¦Gvozdika howitzers on parade¦“Gvozdika”lar paradda
+729¦A Merkava tank fires at a demonstration exercise¦“Merkava” tanki namoyish mashg'ulotida o'q uzadi
+730¦The launcher raises its rocket pod on exercises¦Qurilma mashg'ulotda raketalar paketini ko'taradi
+731¦You hear another launcher, HIMARS: it is raising its rocket pod¦Boshqa qurilma — HIMARS ovozi: u raketalar paketini ko'tarmoqda
+732¦A real bazaar in Uzbekistan¦O'zbekistondagi haqiqiy bozor
+733¦Karnay players at a festival in Dushanbe¦Karnaychilar Dushanbedagi bayramda chalmoqda
+734¦A dombra: a teahouse is not a teahouse without it¦Do'mbira: usiz choyxona choyxona emas
+735¦You hear a hand loom from La Ligua in Chile: we found no local recording¦Chilining La-Ligua shahridagi qo'l dastgohi ovozi: o'zimiznikining yozuvi topilmadi
+736¦You hear a water wheel from a museum in Manchester¦Manchester muzeyidagi suv g'ildiragi ovozi
+737¦A riq, the Egyptian tambourine. The god's barque was greeted with tambourines too¦Riq, Misr childirmasi. Ilohning qayig'ini ham childirma bilan kutib olishgan
+738¦An Egyptian song from a record of about 1914, sung by Mounira El Mahdeya¦Misr qo'shig'i, taxminan 1914-yilgi plastinka. Munira al-Mahdiya kuylaydi
+739¦You hear the stands of a velodrome in Amsterdam: sadly, there are no Roman recordings¦Amsterdam velotreki tribunalari ovozi: afsuski, Rim yozuvlari yo'q
+740¦A carnyx, the war trumpet of the Celts and Dacians. Such trumpets are carved on the base of the column¦Karniks, keltlar va daklarning jangovar karnayi. Bunday karnaylar ustun poyiga o'yib ishlangan
+741¦Caesar, Commentaries on the Gallic War, in Latin¦Sezar, “Gall urushi haqida xotiralar”, lotin tilida
+742¦Virgil, the opening lines of the Aeneid, in Latin. Augustus himself saved the poem from the fire¦Vergiliy, “Eneida”ning ilk satrlari, lotin tilida. Dostonni olovdan Avgustning o'zi qutqargan
+743¦Martial, an epigram about a doctor and his hundred pupils, in Latin¦Marsial, tabib va uning yuz shogirdi haqidagi epigramma, lotin tilida
+744¦is assembled from real ones¦haqiqiylaridan yig'ilgan
+745¦is made from a real one¦haqiqiysidan yasalgan
+746¦The voice {0}: {1}.¦Ovoz {0}: {1}.
+747¦Recorded by¦Yozib olganlar
+748¦Recorded by¦Yozib olgan
+749¦a brown bear slowed to almost half speed¦qo'ng'ir ayiq, deyarli ikki barobar sekinlashtirilgan
+750¦an Asian elephant slowed to half speed¦Osiyo fili, ikki barobar sekinlashtirilgan
+751¦an Asian elephant, a tiger and an alligator¦Osiyo fili, yo'lbars va alligator
+752¦domestic cattle slowed to almost half speed¦xonaki buqa, deyarli ikki barobar sekinlashtirilgan
+753¦a humpback whale and an Asian elephant¦bukri kit va Osiyo fili
+754¦a lion, a red deer and an alligator¦sher, asl bug'u va alligator
+755¦a golden eagle and a horse¦burgut va ot
+756¦a golden eagle and a griffon vulture slowed to half speed¦burgut va oqbosh tasqara, ikki barobar sekinlashtirilgan
+757¦an orca and a golden eagle¦kosatka va burgut
+758¦a horse slowed one and a half times¦ot, bir yarim barobar sekinlashtirilgan
+759¦a cheetah, an orca and a golden eagle¦gepard, kosatka va burgut
+760¦a bison and a moose slowed to half speed¦bizon va los, ikki barobar sekinlashtirilgan
+761¦Lion¦Sher
+762¦Tiger¦Yo'lbars
+763¦Jaguar¦Yaguar
+764¦Cheetah¦Gepard
+765¦Wolf¦Bo'ri
+766¦Red fox¦Tulki
+767¦Corsac fox¦Qorsoq
+768¦Fennec fox¦Fenek
+769¦Asian elephant¦Osiyo fili
+770¦Brown bear¦Qo'ng'ir ayiq
+771¦Horse¦Ot
+772¦Giraffe¦Jirafa
+773¦Moose¦Los
+774¦Hippopotamus, cattle, bison, lamb¦Begemot, buqa, bizon, qo'zichoq
+775¦Humpback whale¦Bukri kit
+776¦Red deer¦Asl bug'u
+777¦Koala¦Koala
+778¦American alligator¦Missisipi alligatori
+779¦Greater flamingo¦Pushti flamingo
+780¦Beluga whale¦Beluxa
+781¦Orca¦Kosatka
+782¦Harbour seal¦Oddiy tyulen
+783¦Golden eagle¦Burgut
+784¦Eagle owl¦Ukki
+785¦Griffon vulture¦Oqbosh tasqara
+786¦Badger¦Bo'rsiq
+787¦Toco toucan¦Katta tukan
+788¦Lesser horseshoe bat¦Kichik taqaburun
+789¦Tomato clownfish¦Pomidor masxaraboz baliq
+790¦Crickets¦Chigirtkalar
+791¦Chimpanzee¦Shimpanze
+792¦Donkey¦Xonaki eshak
+793¦Kookaburra¦Kukabara
+794¦Black-headed gulls¦Ko'l chorloqlari
+795¦Jungle in Thailand¦Tailand jungllari
+796¦Little corella¦Kichik korella
+797¦Emu¦Emu
+798¦Sperm whale¦Kashalot
+799¦Grey heron¦Kulrang qarqara
+800¦Emperor penguins, emperor penguin chicks¦Imperator pingvinlar, imperator pingvin jo'jalari
+801¦Bottlenose dolphin¦Afalina
+802¦European tree frogs¦Oddiy daraxt qurbaqalari
+803¦Ash cicadas¦Shumtol sikadalari
+804¦Eurasian skylark¦Dala to'rg'ayi
+805¦Common cuckoo¦Oddiy kakku
+806¦Raven¦Quzg'un
+807¦Field crickets¦Dala qora chigirtkalari
+808¦Fallow deer¦Lan
+809¦Elephant seals¦Dengiz fillari
+810¦Demoiselle cranes¦Qorabovur turnalar
+811¦Scarlet macaw¦Qizil ara
+812¦Blackbird¦Qora shaqshaq
+813¦Oncilla¦Onsilla
+814¦Domestic goats¦Xonaki echkilar
+815¦Great horned owl¦Virgin ukkisi
+816¦Great spotted woodpecker¦Katta ola qizilishton
+817¦Domestic pig¦Xonaki cho'chqa
+818¦Rattlesnake¦Shaqildoq ilon
+819¦Australian magpie¦Qoraorqa kuychi qarg'a
+820¦Arctic tern¦Qutb chigiztchisi
+821¦Bactrian camel¦Ikki o'rkachli tuya
+822¦Red-eyed tree frog¦Qizilko'z daraxt qurbaqasi
+823¦Red-throated loon¦Qizil tomoqli gagara
+824¦Kittiwake¦Moyevka chorlog'i
+825¦Capercaillie¦Karquloq
+826¦Banded mongoose¦Yo'l-yo'l mangust
+827¦Harbour seal pup¦Oddiy tyulen bolasi
+828¦Colombian red howler¦Kolumbiya o'kiruvchi maymuni
+829¦Serval¦Serval
+830¦European hedgehog¦Oddiy tipratikan
+831¦Alpine chough¦Alp zog'chasi
+832¦Impala¦Impala
+833¦Nilgiri wood pigeon¦Nilgiri kaptari
+834¦Alpine marmot¦Alp sug'uri
+835¦Matabele ants¦Matabele chumolilari
+836¦Chaffinch¦Sayroqi zyablik
+837¦Screaming piha¦Qichqiriq piha
+838¦Grey squirrel¦Kulrang olmaxon
+839¦Common quail¦Oddiy bedana
+840¦Hadada ibis¦Hadada ibisi
+841¦Poison frog Hyloxalus elachyhistus¦Hyloxalus elachyhistus daraxt qurbaqasi
+842¦Tawny owl¦Kulrang yapaloqqush
+843¦Horned screamer¦Shoxli palamedeya
+844¦American bittern¦Amerika ko'lbuqasi
+845¦African grey hornbill¦Kulrang toko
+846¦European golden plover¦Tillarang rjanka
+847¦Capybara¦Kapibara
+848¦Montezuma oropendola¦Montesuma oropendolasi
+849¦Eastern whipbird¦Sharqiy qamchi qushi
+850¦Spotted nutcracker¦Kedrovka
+851¦Barking gecko¦Huruvchi gekkon
+852¦European robin¦Zaryanka
+853¦Puff adder¦Shovqinli qora ilon
+854¦Hoopoe¦Sassiqpopishak
+855¦Ring-tailed lemur¦Halqadumli lemur
+856¦Indri¦Indri
+857¦Calliope hummingbird¦Kalliopa kolibrisi
+858¦Quetzal¦Ketsal
+859¦Sika deer¦Xoldor bug'u
+860¦Carrion crow¦Qora qarg'a
+861¦Cat¦Mushuk
+862¦Peregrine falcon¦Lochin
+863¦Mallard¦Yovvoyi o'rdak
+864¦Puffin¦Tupik
+865¦Spotted hyena¦Xoldor sirtlon
+866¦Orangutan¦Orangutan
+867¦Greater roadrunner¦Kaliforniya yugurdak kakkusi
+868¦Great white pelican¦Pushti saqoqush
+869¦Greylag goose¦Kulrang g'oz
+870¦Blue whale¦Ko'k kit
+871¦Japanese macaque¦Yapon makakasi
+872¦Japanese bush warbler¦Yapon qamishzor qushi
+873¦Rufous solitaire¦Malla soliter
+874¦Steam whistle¦Bug' gudogi
+875¦Steam engine with a pump, 1846¦Nasosli bug' mashinasi, 1846-yil
+876¦A Ford Model T being hand-cranked¦“Ford-T” dastak bilan o't oldirilmoqda
+877¦Volkswagen Beetle¦Volksvagen “Qo'ng'iz”
+878¦Citroën horn¦“Sitroyen” signali
+879¦A Draken jet flying past¦“Draken” reaktiv samolyoti uchib o'tadi
+880¦Propeller plane¦Parrakli samolyot
+881¦Teletype¦Teletayp
+882¦Rotary telephone¦Diskli telefon
+883¦Platen printing press¦Tigelli bosma mashina
+884¦Loom¦To'quv dastgohi
+885¦Cash register¦Kassa apparati
+886¦Tower clock movement¦Minora soati mexanizmi
+887¦Hydropower turbine¦GES turbinasi
+888¦Power hammer in a smithy¦Temirchilikdagi mexanik bolg'a
+889¦Water wheel¦Suv g'ildiragi
+890¦Wheelwright's saw¦Aravasoz arrasi
+891¦Tram¦Tramvay
+892¦Motorcycle¦Mototsikl
+893¦Foghorn¦Tuman gudogi
+894¦Fire bell¦Yong'in qo'ng'irog'i
+895¦Helicopter¦Vertolyot
+896¦Underground train¦Metro
+897¦Traffic¦Mashinalar oqimi
+898¦Police siren¦Politsiya sirenasi
+899¦Stamping press¦Shtamplash pressi
+900¦Yuri Gagarin: “Poyekhali!” (“Off we go!”)¦Yuriy Gagarin: “Poyexali!” (“Ketdik!”)
+901¦Neil Armstrong on the Moon¦Nil Armstrong Oyda
+902¦Radio Moscow on Valentina Tereshkova's flight¦Moskva radiosi Valentina Tereshkova parvozi haqida
+903¦The Eagle has landed on the Moon¦“Burgut” Oyga qo'ndi
+904¦The signal of the first satellite¦Birinchi sun'iy yo'ldosh signali
+905¦Greetings on the Voyager Golden Record¦“Voyajer” oltin plastinkasidagi salomlar
+906¦Radio traffic on the launch day of Apollo 11¦“Apollon-11” uchirilgan kungi muloqotlar
+907¦New Guinea singing dogs, relatives of the dingo¦Yangi Gvineya kuylovchi itlari, dingo qarindoshlari
+908¦Tasmanian devils¦Tasmaniya iblislari
+909¦Heart monitor¦Kardiomonitor
+910¦Wheezing in the lungs through a stethoscope¦Stetoskop orqali o'pkadagi xirillash
+911¦Pneumonia: crackling in the lungs through a stethoscope¦Zotiljam: stetoskop orqali o'pkadagi qirsillash
+912¦Breathing¦Nafas
+913¦Human heart, 61 beats a minute¦Inson yuragi, daqiqasiga 61 zarba
+914¦Heart after a run¦Yugurishdan keyingi yurak
+915¦Heart murmur through a stethoscope¦Stetoskop orqali yurakdagi shovqin
+916¦Geiger counter¦Geyger hisoblagichi
+917¦Dental drill¦Tish parmalagichi
+918¦Thunder¦Momaqaldiroq
+919¦Water on red-hot stones¦Qizdirilgan toshlarga suv
+920¦The eruption of Mount St Helens, heard 225 kilometres away¦225 kilometrdan eshitilgan Sent-Xelens otilishi
+921¦Gulls over the city at dawn¦Tongda shahar ustidagi chorloqlar
+922¦Bald eagle¦Oqbosh burgut
+923¦Automatic telephone exchange¦Avtomatik telefon stansiyasi
+924¦Big Ben, a recording of 1890¦Big-Ben, 1890-yilgi yozuv
+925¦Rin, a singing bowl of a Buddhist temple¦Rin, budda ibodatxonasining kosa-qo'ng'irog'i
+926¦Surf on rocks, water lapping at the shore¦Toshlarga urilgan to'lqin, qirg'oqda suv shaloplashi
+927¦Fireworks¦Salyut
+928¦The Orenda engine of the Sabre fighter¦“Seybr” qiruvchisining “Orenda” dvigateli
+929¦GE F404 turbofan engine¦GE F404 turboreaktiv dvigateli
+930¦A Chinook helicopter over London¦London ustida “Chinuk” vertolyoti
+931¦Crash-dive alarm¦“Shoshilinch sho'ng'ish” signali
+932¦K2 Black Panther tank¦K2 “Qora qoplon” tanki
+933¦Blank shot of a 25-pounder howitzer¦25 funtlik gaubitsaning o'qsiz otishi
+934¦The Noon Gun in Cape Town¦Keyptaundagi tush to'pi
+935¦A Spitfire flies over an airfield¦“Spitfayr” aerodrom ustidan uchib o'tadi
+936¦Leopard 2 tanks on parade in Turku, 2S1 Gvozdika howitzers on parade in Turku¦Turkudagi paradda “Leopard 2”lar, Turkudagi paradda 2S1 “Gvozdika” gaubitsalari
+937¦A HIMARS launcher raises its rocket pod¦HIMARS qurilmasi raketalar paketini ko'taradi
+938¦A Merkava tank firing¦“Merkava” tankining otishi
+939¦A bazaar in Uzbekistan¦O'zbekistondagi bozor
+940¦Karnay players at a film festival in Dushanbe¦Dushanbe kinofestivalidagi karnaychilar
+941¦A musician plays the dombra at the Fozil Yo'ldosh museum¦Fozil Yo'ldosh muzeyida sozanda do'mbira chalmoqda
+942¦Uzbek folk music¦O'zbek xalq musiqasi
+943¦Hand loom in La Ligua¦La-Liguadagi qo'l to'quv dastgohi
+944¦Riq, the Egyptian tambourine¦Riq, Misr childirmasi
+945¦An old Egyptian song¦Qadimiy Misr qo'shig'i
+946¦The opening lines of the Aeneid in Latin¦“Eneida”ning ilk satrlari lotin tilida
+947¦An epigram by Martial in Latin¦Marsial epigrammasi lotin tilida
+948¦The beginning of the Gallic War in Latin¦“Gall urushi haqida xotiralar”ning boshlanishi lotin tilida
+949¦Carnyx, a war trumpet¦Karniks, jangovar karnay
+950¦The stands of a velodrome in Amsterdam¦Amsterdam velotreki tribunalari
+951¦A fountain in Toulouse¦Tuluzadagi favvora

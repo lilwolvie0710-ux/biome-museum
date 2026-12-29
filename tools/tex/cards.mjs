@@ -1,7 +1,7 @@
 import { createRequire } from 'module';
 import fs from 'fs';
 import path from 'path';
-const require = createRequire('/home/user/biome-museum/');
+const require = createRequire(process.cwd() + '/');
 const sharp = require('sharp');
 const { chromium } = createRequire('/')('playwright');
 const here = path.dirname(new URL(import.meta.url).pathname);

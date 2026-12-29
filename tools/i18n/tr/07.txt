@@ -1,0 +1,456 @@
+2544¦T-72¦T-72
+2547¦The main tank of the Uzbek Ground Forces.¦O'zbekiston Quruqlikdagi qo'shinlarining asosiy tanki.
+2548¦BTR-82A¦BTR-82A
+2551¦An eight-wheeled armoured personnel carrier with a 30 mm cannon.¦30 mm li to'pga ega sakkiz g'ildirakli bronetransportyor.
+2552¦BTR-80¦BTR-80
+2555¦The amphibious armoured carrier of the motor rifle troops.¦Motoo'qchilarning suzuvchi bronetransportyori.
+2556¦2S1 Gvozdika¦2S1 “Gvozdika”
+2559¦A 122 mm self-propelled howitzer. It can swim, with the tracks working like paddle wheels. According to open sources, Uzbekistan has 18 of them.¦122 mm li o'ziyurar gaubitsa. Suzishni biladi: zanjirlari eshkak g'ildiragidek ishlaydi. Ochiq manbalarga ko'ra, O'zbekistonda 18 ta.
+2560¦2S7 Pion¦2S7 “Pion”
+2563¦One of the most powerful self-propelled guns in the world, 203 mm calibre. A shell weighs 110 kilograms. According to open sources, Uzbekistan has 48 of them.¦Dunyodagi eng kuchli o'ziyurar to'plardan biri, kalibri 203 mm. Snaryadi 110 kilogramm. Ochiq manbalarga ko'ra, O'zbekistonda 48 ta.
+2564¦D-30¦D-30
+2567¦A 122 mm towed howitzer.¦122 mm li shatakka olinadigan gaubitsa.
+2568¦BM-27 Uragan¦BM-27 “Uragan”
+2570¦Sixteen 220 mm rockets on a ZIL-135 chassis. According to open sources, 48 launchers.¦ZIL-135 shassisida o'n oltita 220 mm li raketa. Ochiq manbalarga ko'ra, 48 ta qurilma.
+2571¦2S3 Akatsiya¦2S3 “Akatsiya”
+2573¦A 152 mm self-propelled howitzer.¦152 mm li o'ziyurar gaubitsa.
+2574¦BMD-1¦BMD-1
+2577¦The paratroopers' fighting vehicle: it is dropped from a plane by parachute. The gun is the same as on the BMP-1, with a Malyutka missile above the barrel. According to open sources, 120 vehicles.¦Desantchilarning jangovar mashinasi: uni samolyotdan parashyutda tashlashadi. To'pi BMP-1 nikidek, stvol ustida “Malyutka” raketasi. Ochiq manbalarga ko'ra, 120 ta.
+2578¦T-80BV¦T-80BV
+2581¦A tank with a gas turbine engine and Kontakt-1 reactive armour. It is on the equipment list of the Uzbek Ground Forces, but the number of vehicles is unknown.¦Gaz turbinali dvigatel va “Kontakt-1” dinamik himoyasiga ega tank. O'zbekiston Quruqlikdagi qo'shinlari texnikasi ro'yxatida bor, lekin soni noma'lum.
+2584¦A Turkish armoured vehicle with a wedge-shaped belly against mines. In 2019 Uzbekistan received 24 vehicles and agreed to produce them at home.¦Minalarga qarshi ponasimon tubli turk zirhli avtomobili. 2019-yilda O'zbekiston 24 ta mashina oldi va ularni o'zida ishlab chiqarishga kelishdi.
+2585¦Qalqon¦“Qalqon”
+2588¦An Uzbek armoured vehicle for eight people; the name means “shield”. Dimensions from the manufacturer's catalogue.¦Sakkiz kishilik o'zbek zirhli avtomobili, nomi himoya quroli — qalqondan olingan. O'lchamlari zavod katalogidan.
+2589¦BTR-D¦BTR-D
+2592¦The paratroopers' armoured carrier based on the BMD-1, one road wheel longer. According to open sources, 50 vehicles.¦Desantchilarning BMD-1 asosidagi bronetransportyori, undan bitta g'altakka uzun. Ochiq manbalarga ko'ra, 50 ta.
+2593¦2S9 Nona-S¦2S9 “Nona-S”
+2596¦A 120 mm airborne gun: it fires both as a howitzer and as a mortar and is dropped from a plane by parachute. According to open sources, 54 vehicles.¦120 mm kalibrli desant to'pi: ham gaubitsa, ham minomyot kabi otadi, samolyotdan parashyutda tashlanadi. Ochiq manbalarga ko'ra, 54 ta.
+2597¦2S5 Giatsint-S¦2S5 “Giatsint-S”
+2600¦A 152 mm long-range gun on tracks. Before firing, a folding spade digs into the ground. According to open sources, 17 vehicles.¦Zanjirli yurgichdagi 152 mm li uzoqqa otar to'p. Otishdan oldin yerga ochiladigan tayanch tiraladi. Ochiq manbalarga ko'ra, 17 ta.
+2603¦Arrived in the same American batch of 2015.¦2015-yildagi o'sha Amerika partiyasida kelgan.
+2604¦Mi-35M¦Mi-35M
+2607¦A modern attack helicopter, delivered to Uzbekistan in the late 2010s.¦Zamonaviy zarbdor vertolyot, O'zbekistonga 2010-yillar oxirida yetkazilgan.
+2610¦A French multi-role helicopter. According to open sources, sixteen aircraft.¦Fransuz ko'p maqsadli vertolyoti. Ochiq manbalarga ko'ra, o'n oltita.
+2611¦Su-25¦Su-25
+2613¦A ground attack aircraft supporting the troops.¦Qo'shinlarni qo'llab-quvvatlovchi hujumchi samolyot.
+2614¦MiG-29¦MiG-29
+2617¦The main fighter of the Uzbek Air Force. According to open sources, about thirty, and they are gradually being retired.¦O'zbekiston HHKning asosiy qiruvchisi. Ochiq manbalarga ko'ra, o'ttiztacha, ular asta-sekin safdan chiqarilmoqda.
+2618¦Su-17M4¦Su-17M4
+2621¦A fighter-bomber with variable-sweep wings. About 26 retired aircraft stand in Chirchiq.¦Qanotining egilishi o'zgaradigan qiruvchi-bombardimonchi. Hisobdan chiqarilgan 26 tacha samolyot Chirchiqda turibdi.
+2623¦A Czechoslovak trainer used to prepare pilots.¦Chexoslovakiya o'quv samolyoti, unda uchuvchilar tayyorlanadi.
+2624¦An-26¦An-26
+2627¦A light transport plane with a cargo ramp. According to open sources, four aircraft.¦Yuk rampasi bor yengil transport samolyoti. Ochiq manbalarga ko'ra, to'rtta.
+2630¦A Spanish military transport plane with short take-off and landing. According to open sources, four aircraft.¦Qisqa masofada uchib-qo'nadigan ispan harbiy transport samolyoti. Ochiq manbalarga ko'ra, to'rtta.
+2633¦A Turkish strike and reconnaissance drone. According to open sources, Uzbekistan has ordered three.¦Turk zarbdor va razvedka droni. Ochiq manbalarga ko'ra, O'zbekiston uchtasini buyurtma qilgan.
+2635¦A Chinese strike and reconnaissance drone. According to open sources, Uzbekistan has ordered five.¦Xitoy zarbdor va razvedka droni. Ochiq manbalarga ko'ra, O'zbekiston beshtasini buyurtma qilgan.
+2638¦An Uzbek drone whose name means “falcon”. Four propellers lift it straight up, and then it flies on its wing for up to two hours. Dimensions from the manufacturer's catalogue.¦O'zbek droni, lochin nomi bilan atalgan. To'rtta parrak uni tik ko'taradi, keyin qanotida ikki soatgacha uchadi. O'lchamlari zavod katalogidan.
+2640¦The smaller Uzbek “falcon”: it flies for up to 55 minutes over a distance of up to 15 kilometres. Dimensions from the manufacturer's catalogue.¦Kichik o'zbek “lochin”i: 55 daqiqagacha, 15 kilometrgacha uchadi. O'lchamlari zavod katalogidan.
+2643¦In August 2021 Afghan pilots flew aircraft like this to Termez. In 2024 they were handed over to the Uzbek Air Force.¦2021-yil avgustda afg'on uchuvchilari shunday samolyotlarni Termizga olib o'tgan. 2024-yilda texnika O'zbekiston HHKga topshirildi.
+2645¦A Pakistani trainer on which cadets make their first flights. According to open sources, at least sixteen.¦Pokiston o'quv samolyoti, unda kursantlar ilk parvozlarini qiladi. Ochiq manbalarga ko'ra, kamida o'n oltita.
+2646¦BAT-2¦BAT-2
+2649¦It clears a road for the troops, with a blade, a two-tonne crane, a winch and a ripper. In 2019 Uzbek engineers came third in the Safe Route competition.¦Qo'shinlarga yo'l ochadi: otval, ikki tonnali kran, lebyodka va yumshatkich. 2019-yilda o'zbek saperlari “Xavfsiz yo'nalish” musobaqasida uchinchi bo'ldi.
+2650¦IMR-2¦IMR-2
+2653¦An obstacle-clearing vehicle on the T-72 chassis: its blade pushes rubble aside, and its boom with a grab lifts logs and debris. Such vehicles worked at Chernobyl.¦T-72 shassisidagi to'siq tozalash mashinasi: otvali bilan uyumlarni suradi, changakli strelasi bilan g'o'la va bo'laklarni ko'taradi. Bunday mashinalar Chernobilda ishlagan.
+2656¦The most numerous British tank of the First World War. The rhomboid hull helped it crawl over trenches.¦Birinchi jahon urushining eng ko'p ishlab chiqarilgan britan tanki. Rombsimon korpusi okoplardan o'tishga yordam bergan.
+2659¦The first mass-produced tank with a rotating turret. Its layout became classic.¦Minorasi aylanadigan birinchi seriyali tank. Uning tuzilishi klassikaga aylandi.
+2662¦The only German tank that fought in the First World War. About twenty were built.¦Birinchi jahon urushida jang qilgan yagona nemis tanki. Yigirmatacha qurilgan.
+2663¦T-26¦T-26
+2666¦The most numerous tank of the Red Army at the start of the war.¦Urush boshida Qizil Armiyaning eng ko'p sonli tanki.
+2667¦BT-7¦BT-7
+2670¦A fast wheeled and tracked tank: it could drive along a road without its tracks.¦Tezyurar g'ildirak-zanjirli tank: yo'lda zanjirsiz ham yura olgan.
+2673¦The “Queen of the Desert” in the battles of 1940–1941 in North Africa.¦1940–1941-yillarda Shimoliy Afrikadagi janglarda “Cho'l malikasi”.
+2676¦A 75 mm gun in the hull and a 47 mm gun in the turret.¦Korpusida 75 mm li, minorasida 47 mm li to'p.
+2677¦KV-1¦KV-1
+2680¦In 1941 most German anti-tank guns could not pierce its armour. A crew of five and a diesel engine.¦1941-yilda aksariyat nemis tankka qarshi to'plari uning zirhini teshib o'ta olmagan. Ekipaji besh kishi, dvigateli dizel.
+2681¦KV-2¦KV-2
+2684¦An assault tank with a 152 mm howitzer in a huge turret.¦Ulkan minorasida 152 mm li gaubitsa o'rnatilgan shturm tanki.
+2685¦T-34-85¦T-34-85
+2688¦A T-34 with a new three-man turret and an 85 mm gun.¦Yangi uch kishilik minora va 85 mm li to'pga ega T-34.
+2691¦Almost 50 thousand were made. It served in all the Allied armies.¦Deyarli 50 ming dona chiqarilgan. Barcha ittifoqchi armiyalarda xizmat qilgan.
+2694¦A heavy tank with an 88 mm gun. About 1,350 were built.¦88 mm li to'pga ega og'ir tank. 1350 tacha qurilgan.
+2697¦A medium tank with sloped armour and a long 75 mm gun, the answer to the T-34.¦Qiya zirhli va uzun 75 mm li to'pga ega o'rta tank, T-34 ga javob.
+2700¦An assault gun, Germany's most numerous tracked fighting vehicle.¦Shturm to'pi, Germaniyaning eng ko'p sonli zanjirli jangovar mashinasi.
+2703¦The heaviest tank ever actually built. It never saw battle.¦Metallda qurilgan eng og'ir tank. Janggacha yetib bormagan.
+2704¦IS-3¦IS-3
+2707¦The “pike nose” of its hull astonished the Allies at the Berlin parade in September 1945.¦Korpusining “cho'rtan tumshug'i” 1945-yil sentabrda Berlindagi paradda ittifoqchilarni hayratga solgan.
+2708¦T-55¦T-55
+2711¦The T-54/55 family is considered the most numerous in the history of tanks.¦T-54/55 oilasi tanklar tarixida eng ko'p sonli hisoblanadi.
+2714¦The main US tank in Vietnam.¦AQSHning Vyetnamdagi asosiy tanki.
+2717¦The main tank of the American army before the Abrams.¦Amerika armiyasining “Abrams”gacha bo'lgan asosiy tanki.
+2718¦T-62¦T-62
+2721¦The first mass-produced tank with a smoothbore gun.¦Silliq stvolli to'pga ega birinchi seriyali tank.
+2722¦T-64BV¦T-64BV
+2725¦The T-64 was the first tank in the world to go into production with composite armour and an autoloader. The T-64BV added Kontakt-1 reactive armour.¦T-64 dunyoda birinchi bo'lib seriyada kombinatsiyalangan zirh va o'qlash avtomatiga ega bo'lgan. T-64BV ga “Kontakt-1” dinamik himoyasi qo'shilgan.
+2726¦T-72A¦T-72A
+2729¦One of the most widespread tanks in the world.¦Dunyodagi eng keng tarqalgan tanklardan biri.
+2732¦A bet on speed and firepower instead of thick armour.¦Qalin zirh o'rniga tezlik va otish kuchiga tikilgan.
+2735¦A gas turbine engine and a 120 mm gun. The main US tank since the 1980s.¦Gaz turbinali dvigatel va 120 mm li to'p. 1980-yillardan beri AQSHning asosiy tanki.
+2738¦Dorchester armour and a rifled 120 mm gun.¦“Dorchester” zirhi va o'yiqli 120 mm li to'p.
+2741¦An autoloader and a crew of three.¦O'qlash avtomati va uch kishilik ekipaj.
+2744¦A long-barrelled 120 mm L/55 gun; one of the best Western tanks.¦Uzun stvolli 120 mm li L/55 to'p, eng yaxshi g'arb tanklaridan biri.
+2747¦The engine is at the front and gives the crew extra protection.¦Dvigateli oldinda bo'lib, ekipajni qo'shimcha himoya qiladi.
+2750¦Active suspension: the tank can “crouch” and lean.¦Faol osma: tank “cho'kkalashi” va og'ishi mumkin.
+2753¦The first main battle tank developed in Türkiye.¦Turkiyada yaratilgan birinchi asosiy tank.
+2754¦T-90M Proryv¦T-90M “Proriv”
+2757¦The main tank of the Russian army: a 125 mm gun, an autoloader and Relikt reactive armour.¦Rossiya armiyasining asosiy tanki: 125 mm li to'p, o'qlash avtomati, “Relikt” dinamik himoyasi.
+2758¦T-14 Armata¦T-14 “Armata”
+2760¦An unmanned turret; the crew sits in an armoured capsule.¦Minorasida odam yo'q, ekipaj zirhli kapsulada o'tiradi.
+2763¦The main tank of the Chinese army. A 125 mm gun with an autoloader and reactive armour on the turret.¦Xitoy armiyasining asosiy tanki. O'qlash avtomatiga ega 125 mm li to'p, minorasida dinamik himoya.
+2765¦A very agile fighter, but demanding to fly, and one of the most successful of the war.¦Juda chaqqon, ammo boshqarishda talabchan qiruvchi, urushning eng samarali samolyotlaridan biri.
+2768¦The triplane made famous by Manfred von Richthofen, the Red Baron.¦“Qizil Baron” Manfred fon Rixtgofen mashhur qilgan triplan.
+2769¦I-16¦I-16
+2772¦The world's first mass-produced fast monoplane with retractable landing gear.¦Shassisi yig'iladigan dunyodagi birinchi seriyali tezyurar monoplan.
+2775¦In the Battle of Britain it shot down more planes than the Spitfire. The tail frame is covered in fabric, like the first aeroplanes.¦Britaniya uchun jangda “Spitfayr”dan ko'p samolyot urib tushirgan. Dum karkasi ilk samolyotlardagidek mato bilan qoplangan.
+2778¦The most produced fighter in history.¦Tarixdagi eng ko'p ishlab chiqarilgan qiruvchi.
+2781¦A light, long-range carrier fighter.¦Yengil va uzoqqa uchadigan paluba qiruvchisi.
+2784¦It escorted bombers to Berlin and back.¦Bombardimonchilarni Berlingacha va orqaga kuzatib borgan.
+2785¦Il-2¦Il-2
+2788¦An armoured ground attack aircraft, the most produced combat plane in history.¦Zirhli hujumchi samolyot, tarixdagi eng ko'p ishlab chiqarilgan jangovar samolyot.
+2789¦Yak-9¦Yak-9
+2792¦The most numerous Soviet fighter of the war.¦Urushning eng ko'p sonli sovet qiruvchisi.
+2795¦A dive bomber with a siren, the Stuka.¦Sirenali sho'ng'uvchi bombardimonchi, “Shtuka”.
+2797¦The first jet fighter to enter service.¦Qurollanishga qabul qilingan birinchi reaktiv qiruvchi.
+2800¦The “Flying Fortress”, the backbone of the daylight raids on Germany.¦“Uchar qal'a”, Germaniyaga kunduzgi hujumlarning asosi.
+2801¦MiG-15bis¦MiG-15bis
+2804¦The main jet fighter of the Korean War.¦Koreya urushining bosh reaktiv qiruvchisi.
+2807¦The main rival of the MiG-15 in the skies over Korea.¦Koreya osmonida MiG-15 ning asosiy raqibi.
+2808¦MiG-21¦MiG-21
+2811¦The most produced supersonic aircraft in history.¦Tarixdagi eng ko'p ishlab chiqarilgan tovushdan tez samolyot.
+2814¦The “missile with a man in it”: a tiny wing and Mach 2.¦“Ichida odam bor raketa”: mitti qanot va 2 Max.
+2816¦The main US fighter in Vietnam.¦AQSHning Vyetnamdagi asosiy qiruvchisi.
+2819¦The first mass-produced aircraft with vertical take-off and landing.¦Tik uchib-qo'nadigan birinchi seriyali samolyot.
+2822¦A reconnaissance plane that flew faster than Mach 3.¦Uch Maxdan tez uchgan razvedkachi.
+2825¦The first mass-produced stealth aircraft.¦Birinchi seriyali “ko'rinmas” samolyot.
+2828¦A carrier interceptor with variable-sweep wings: spread for take-off, folded back at speed. The star of the film Top Gun.¦Qanotining egilishi o'zgaradigan paluba tutib oluvchisi: uchishda yozilgan, tezlikda yig'ilgan. “Top Gun” filmi yulduzi.
+2829¦Su-27¦Su-27
+2831¦A heavy fighter famous for the manoeuvre called Pugachev's Cobra.¦“Pugachyov kobrasi” figurasi bilan mashhur og'ir qiruvchi.
+2834¦The most numerous fifth-generation fighter.¦Beshinchi avlodning eng ko'p sonli qiruvchisi.
+2837¦The first Chinese fifth-generation fighter.¦Xitoyning birinchi beshinchi avlod qiruvchisi.
+2840¦A light fighter able to operate from ordinary highways.¦Oddiy shosselardan ucha oladigan yengil qiruvchi.
+2843¦A multi-role fighter with canards.¦Old qanotchalarga ega universal qiruvchi.
+2846¦The symbol of the war in Vietnam.¦Vyetnam urushi ramzi.
+2847¦Mi-24¦Mi-24
+2850¦An attack helicopter with a troop cabin, nicknamed the Crocodile.¦Desant kabinasi bor zarbdor vertolyot, laqabi “Timsoh”.
+2851¦Ka-52 Alligator¦Ka-52 “Alligator”
+2854¦Coaxial rotors and ejection seats.¦O'qdosh parraklar va katapultali o'rindiqlar.
+2857¦The radar above the rotor lets it fire from behind cover.¦Parrak ustidagi radar pana ortidan otish imkonini beradi.
+2860¦A tiltrotor: it takes off like a helicopter and flies like a plane.¦Konvertoplan: vertolyotdek ko'tariladi, samolyotdek uchadi.
+2863¦A heavy transport with two main rotors.¦Ikkita ko'taruvchi parrakli og'ir transport vertolyoti.
+2866¦A medium-altitude strike drone.¦O'rta balandlikdagi zarbdor dron.
+2867¦Mi-26¦Mi-26
+2870¦The heaviest mass-produced helicopter in the world.¦Dunyodagi eng og'ir seriyali vertolyot.
+2873¦Admiral Nelson's flagship at Trafalgar.¦Trafalgarda admiral Nelsonning bosh kemasi.
+2874¦Type VII submarine¦VII turdagi suvosti kemasi
+2877¦The most numerous class of submarines in history.¦Tarixdagi eng ko'p sonli suvosti kemalari seriyasi.
+2880¦A light cruiser that fought in the Mediterranean.¦Yengil kreyser, O'rta yer dengizida jang qilgan.
+2881¦Project 941 Akula¦941-loyiha “Akula”
+2884¦The largest submarine in the world.¦Dunyodagi eng katta suvosti kemasi.
+2885¦Ohio-class submarine¦“Ogayo” turidagi suvosti kemasi
+2888¦Carries up to 20 ballistic missiles.¦20 tagacha ballistik raketa olib yuradi.
+2891¦A destroyer with the Aegis system.¦“Ijis” tizimiga ega esminets.
+2892¦Type 055¦055-tur
+2895¦One of the largest modern destroyers.¦Eng yirik zamonaviy esmineslardan biri.
+2898¦The pride of the British fleet, lost in battle with the Bismarck.¦Britaniya flotining faxri, “Bismark” bilan jangda halok bo'lgan.
+2901¦A battleship sunk on its very first combat voyage.¦Ilk jangovar yurishidayoq cho'ktirilgan linkor.
+2904¦The largest battleship in history, with 460 mm guns.¦Tarixdagi eng yirik linkor, to'plari 460 mm kalibrli.
+2907¦The bombers of the Doolittle Raid took off from it.¦Dulittl reydi bombardimonchilari undan uchgan.
+2910¦Japan's surrender was signed on its deck.¦Yaponiyaning taslim bo'lish akti uning palubasida imzolangan.
+2913¦The lead ship of a class of nuclear aircraft carriers.¦Atom avianoseslari seriyasining bosh kemasi.
+2916¦The only nuclear aircraft carrier outside the USA.¦AQSHdan tashqaridagi yagona atom avianosets.
+2918¦The first long-range ballistic missile used in war.¦Urushda qo'llangan birinchi uzoq masofali ballistik raketa.
+2919¦BM-13 Katyusha¦BM-13 “Katyusha”
+2921¦A multiple rocket launcher with sixteen 132 mm rockets.¦Yalpi o'q otuvchi reaktiv minomyot, 132 mm li 16 ta snaryad.
+2922¦BM-21 Grad¦BM-21 “Grad”
+2925¦Forty rockets in twenty seconds.¦Yigirma soniyada qirqta raketa.
+2926¦BM-30 Smerch¦BM-30 “Smerch”
+2929¦A long-range 300 mm rocket system.¦300 mm kalibrli uzoqqa otar reaktiv tizim.
+2930¦9K72 Elbrus (Scud)¦9K72 “Elbrus” (Scud)
+2933¦A ballistic missile launcher on a MAZ-543 chassis.¦MAZ-543 shassisidagi ballistik raketa uchirgichi.
+2934¦S-125 Neva¦S-125 “Neva”
+2937¦An air defence system with four missiles on its launcher. Uzbekistan upgraded it to the Pechora-2M.¦Uchirgichida to'rtta raketa bo'lgan zenit majmuasi. O'zbekiston uni “Pechora-2M” darajasiga modernizatsiya qilgan.
+2938¦S-200 Vega¦S-200 “Vega”
+2941¦A long-range air defence system. A missile almost eleven metres long is launched by four boosters. The length and mass given are those of the missile.¦Uzoq masofali zenit majmuasi. Uzunligi deyarli o'n bir metrli raketani to'rtta tezlatkich uchiradi. Raketaning uzunligi va massasi ko'rsatilgan.
+2942¦S-400 Triumf¦S-400 “Triumf”
+2945¦A long-range air defence missile system.¦Uzoq masofali zenit-raketa tizimi.
+2946¦Buk-M3¦“Buk-M3”
+2949¦A medium-range air defence system.¦O'rta masofali zenit majmuasi.
+2950¦Tor-M1¦“Tor-M1”
+2953¦A short-range air defence system on tracks.¦Zanjirli yurgichdagi yaqin masofali zenit majmuasi.
+2954¦Pantsir-S1¦“Pansir-S1”
+2957¦Missiles and 30 mm guns on one vehicle for close air defence.¦Yaqin havo mudofaasi uchun bitta mashinada raketalar va 30 mm li to'plar.
+2960¦An air defence system known from the Gulf War.¦Fors ko'rfazi urushidan ma'lum zenit majmuasi.
+2963¦An interceptor of short-range rockets.¦Yaqin masofali raketalarni tutib oluvchi.
+2966¦A light rocket system on a truck chassis.¦Yuk mashinasi shassisidagi yengil reaktiv tizim.
+2968¦A tracked multiple rocket launcher.¦Zanjirli yalpi o'q otuvchi reaktiv tizim.
+2969¦Iskander-M¦“Iskander-M”
+2972¦A tactical ballistic missile system.¦Operativ-taktik raketa majmuasi.
+2973¦Kinzhal¦“Kinjal”
+2976¦An air-launched ballistic missile carried by the MiG-31K.¦Aeroballistik raketa, tashuvchisi MiG-31K.
+2977¦Kalibr¦“Kalibr”
+2980¦A sea-launched cruise missile.¦Dengizda joylashtiriladigan qanotli raketa.
+2981¦Hwasong-17¦“Xvason-17”
+2984¦An intercontinental ballistic missile on an eleven-axle carrier. One of the largest road-mobile missiles in the world.¦O'n bir o'qli tyagachdagi qit'alararo ballistik raketa. Dunyodagi eng katta ko'chma raketalardan biri.
+2987¦A Chinese long-range air defence system, the backbone of Uzbekistan's air defence.¦Xitoyning uzoq masofali zenit majmuasi, O'zbekiston havo mudofaasining asosi.
+2988¦Tochka-U¦“Tochka-U”
+2991¦A tactical missile system. According to open sources, Uzbekistan has five Tochka launchers.¦Taktik raketa majmuasi. Ochiq manbalarga ko'ra, O'zbekistonda beshta “Tochka” uchirgichi bor.
+2992¦Ulugh Beg Madrasa¦Ulug'bek madrasasi
+2993¦Registan¦Registon
+2994¦1417–1420, Samarkand¦1417–1420-yillar, Samarqand
+2995¦minarets 33 m¦minoralari 33 m
+2996¦The oldest building of the Registan. The stars on the portal honour its owner: Ulugh Beg was both a ruler and an astronomer, and he lectured here himself. “Registan” means “sandy place”.¦Registonning eng qadimiy binosi. Peshtoqdagi yulduzlar — egasiga hurmat: Ulug'bek ham hukmdor, ham astronom bo'lgan va bu yerda o'zi dars bergan. “Registon” “qumloq joy” degani.
+2997¦Sher-Dor Madrasa¦Sherdor madrasasi
+2998¦1619–1636, Samarkand¦1619–1636-yillar, Samarqand
+2999¦portal over 30 m tall¦peshtoqi 30 m dan baland
+3000¦“Sher-Dor” means “adorned with lions”. Two striped lions chase deer, and behind the back of each rises a sun with a human face. The picture even made it onto a banknote.¦“Sherdor” — “sherlar bilan bezatilgan”. Ikki yo'l-yo'l sher ohularni quvmoqda, har birining orqasidan odam yuzli quyosh ko'tariladi. Bu surat pulga ham tushgan.
+3001¦Tilya-Kori Mosque¦Tillakori masjidi
+3002¦1646–1660, Samarkand¦1646–1660-yillar, Samarqand
+3003¦a gilded hall¦zarhal zal
+3004¦“Tilya-Kori” means “worked in gold”. The pattern was moulded in relief and covered with thin gold leaf. In the real mosque the ceiling is almost flat: it is the pattern, shrinking towards the centre, that makes it a dome.¦“Tillakori” — “tilla bilan ishlangan”. Naqsh bo'rttirib yasalib, yupqa tilla qog'oz bilan qoplangan. Haqiqiy masjidda shift deyarli tekis: uni markazga qarab maydalashadigan naqsh gumbazdek ko'rsatadi.
+3005¦Gur-e-Amir¦Go'ri Amir
+3006¦Mausoleum of Timur¦Amir Temur maqbarasi
+3007¦1404, Samarkand¦1404-yil, Samarqand
+3008¦about 32 m tall¦balandligi taxminan 32 m
+3009¦The “Tomb of the Emir”: here lie Timur, his sons and his grandson Ulugh Beg. In 1941 the tomb was opened, and the anthropologist Mikhail Gerasimov reconstructed Timur's face from the skull.¦Bu yerda Amir Temur, uning o'g'illari va nabirasi Ulug'bek yotadi. 1941-yilda qabr ochilgan va antropolog Mixail Gerasimov Temurning yuzini bosh suyagi bo'yicha tiklagan.
+3010¦Ulugh Beg's sextant¦Ulug'bek sekstanti
+3011¦Observatory¦Rasadxona
+3012¦1420s, Samarkand¦1420-yillar, Samarqand
+3013¦radius about 40 m¦radiusi taxminan 40 m
+3014¦A giant arc in a trench. At noon a ray of sunlight fell through an opening above and crept along the scale. This is how Ulugh Beg measured the sidereal year, with an error of less than a minute.¦Xandaqdagi ulkan yoy. Tushda quyosh nuri tepadagi teshikdan tushib, bo'linmalar bo'ylab siljigan. Ulug'bek yulduz yilini shunday o'lchagan va bir daqiqadan kam adashgan.
+3015¦Ulugh Beg¦Ulug'bek
+3016¦Mirza Muhammad Taraghay¦Mirzo Muhammad Tarag'ay
+3017¦1394–1449, Samarkand¦1394–1449-yillar, Samarqand
+3018¦a catalogue of 1,018 stars¦1018 yulduz katalogi
+3019¦Timur's grandson, who cared more for stars than for wars. European astronomers used his tables for another two hundred years. A crater on the Moon bears his name.¦Amir Temurning nabirasi, uni urushlardan ko'ra yulduzlar qiziqtirgan. Jadvallaridan Yevropa astronomlari yana ikki yuz yil foydalangan. Oydagi krater uning nomi bilan atalgan.
+3020¦Shah-i-Zinda¦Shohi Zinda
+3021¦Street of mausoleums¦Maqbaralar ko'chasi
+3022¦11th–15th centuries, Samarkand¦XI–XV asrlar, Samarqand
+3023¦more than 20 buildings¦20 dan ortiq bino
+3024¦The “Living King”. Every facade is its own carpet of tiles, and no two are alike. There is a belief: count the steps on the way up and on the way down. If the numbers match, your wish will come true.¦“Tirik shoh”. Har bir peshtoq — o'ziga xos koshin gilam, ikkita bir xili yo'q. Irim bor: zinalarni chiqishda va tushishda sanang. Mos kelsa, niyatingiz amalga oshadi.
+3025¦Hall of the Ambassadors¦Elchilar zali
+3026¦Afrasiab palace¦Afrosiyob saroyi
+3027¦about 660, Samarkand¦taxminan 660-yil, Samarqand
+3028¦walls 11 m long¦devorlari 11 m dan
+3029¦The Sogdian king Varkhuman receives guests: the Chinese bring silk, and the Koreans are known by the feathers on their hats. The mural was found in 1965 while a road was being built.¦Sug'd podshosi Varxuman mehmonlarni qabul qilmoqda: xitoyliklar ipak keltirgan, koreyslarni qalpog'idagi patlardan tanish mumkin. Rasm 1965-yilda yo'l qurilayotganda topilgan.
+3030¦Chorsu trading dome¦Chorsu savdo gumbazi
+3031¦Bazaar¦Bozor
+3032¦Samarkand, old town¦Samarqand, eski shahar
+3033¦four entrances¦to'rtta kirish
+3034¦“Chorsu” means “four ways”. A dome was built where trading streets met: under it the air is cool even at forty degrees, so the buyer is in no hurry.¦“Chorsu” — “to'rt tomon”. Gumbaz savdo ko'chalari tutashgan joyga qurilgan: uning ostida qirq daraja issiqda ham salqin, demak, xaridor ham shoshilmaydi.
+3035¦Samarkand bread¦Samarqand noni
+3036¦Non¦Non
+3037¦tandoor, old town¦tandir, eski shahar
+3038¦keeps for weeks¦haftalab saqlanadi
+3039¦The bread is stuck right onto the wall of a red-hot oven, and the pattern is made with the pins of a chekich stamp. They say an emir ordered the same bread baked in Bukhara, but without Samarkand air it did not turn out.¦Non qizigan tandir devoriga yopiladi, naqshi esa chekich bilan solinadi. Aytishlaricha, amir Buxoroda ham shunday non yopishni buyurgan, lekin Samarqand havosisiz non chiqmagan.
+3040¦Samarkand paper¦Samarqand qog'ozi
+3041¦Workshop by the river¦Daryo bo'yidagi ustaxona
+3042¦from the 8th century, Samarkand¦VIII asrdan, Samarqand
+3043¦from mulberry bark¦tut po'stlog'idan
+3044¦Water turns the wheel, the wheel lifts the hammers, the hammers beat the bark to a pulp. The finished sheet is polished with a shell or an agate: the pen glides and the ink does not run.¦Suv g'ildirakni aylantiradi, g'ildirak tokmoqlarni ko'taradi, tokmoqlar po'stloqni bo'tqa qiladi. Tayyor varaq chig'anoq yoki aqiq bilan silliqlanadi: qalam sirg'aladi, siyoh yoyilmaydi.
+3045¦Teahouse¦Choyxona
+3046¦A tapchan by the hauz¦Hovuz bo'yidagi so'ri
+3047¦Central Asia¦Markaziy Osiyo
+3048¦a bowl of green tea¦bir piyola ko'k choy
+3049¦A guest's bowl is not filled to the brim, and that is a sign of respect: the host is glad to pour again and again. The hauz, a pond in the courtyard, cools the air as well as any air conditioner.¦Mehmonga choy to'ldirib quyilmaydi va bu hurmat belgisi: demak, mezbon qayta-qayta quyishga xursand. Hovli o'rtasidagi hovuz havoni konditsionerdan yomon sovitmaydi.
+3050¦Ikat¦Ikat
+3051¦Abr fabric¦Abrli mato
+3052¦Samarkand, Bukhara, Margilan¦Samarqand, Buxoro, Marg'ilon
+3053¦silk and cotton¦ipak va paxta
+3054¦The threads are dyed before weaving: tied, dipped in dye and tied again. That is why the edges of the pattern blur like clouds. And “abr” does mean “cloud”.¦Iplar to'qishdan oldin bo'yaladi: bog'lanadi, bo'yoqqa botiriladi va yana bog'lanadi. Shuning uchun naqsh chetlari bulutdek yoyiladi. “Abr” ham “bulut” degani.
+3055¦Silk Road caravan¦Ipak yo'li karvoni
+3056¦Sogdian merchants¦Sug'd savdogarlari
+3057¦2nd century BC to 15th century¦mil. avv. II asr — XV asr
+3058¦about 30 km a day¦kuniga taxminan 30 km
+3059¦Samarkand stood halfway between China and the Mediterranean. Hardly anyone travelled the whole road: silk was sold on from city to city, and in each one its price went up.¦Samarqand Xitoy bilan O'rta yer dengizi oralig'ida, yo'lning yarmida turgan. Butun yo'lni deyarli hech kim bosib o'tmagan: ipak shahardan shaharga sotilib, har birida qimmatlashgan.
+3060¦Karnay¦Karnay
+3061¦Copper trumpet¦Mis truba
+3062¦Uzbekistan, Tajikistan¦O'zbekiston, Tojikiston
+3063¦2–3 m long¦uzunligi 2–3 m
+3064¦It has no valves; the notes are made with the lips alone. A karnay can be heard several kilometres away. It used to summon the army, and now it calls people to a wedding.¦Uning klapanlari yo'q, notalar faqat lab bilan olinadi. Karnay bir necha kilometrdan eshitiladi. Ilgari u qo'shinni yig'gan, endi esa to'yga chorlaydi.
+3065¦Blue ceramics¦Ko'k kulolchilik
+3066¦Ishkor glaze¦Ishqor siri
+3067¦ash and quartz¦kul va kvars
+3068¦Cobalt gives the blue and copper the turquoise. The glaze is made from the ash of steppe plants gathered in autumn. The same colours make all the blue of Samarkand's domes.¦Ko'k rangni kobalt, feruzani mis beradi. Sir kuzda yig'ilgan dasht giyohlari kulidan pishiriladi. Samarqand gumbazlarining butun ko'kligi ham shu bo'yoqlardan.
+3069¦Temple of Amun¦Amon ibodatxonasi
+3070¦Karnak¦Karnak
+3071¦from the 20th century BC, Thebes¦mil. avv. XX asrdan, Fiva
+3072¦built over about 2,000 years¦taxminan 2000 yil qurilgan
+3073¦The two towers of the pylon are mountains between which the sun rises. About thirty pharaohs had a hand in the temple. The hieroglyph for “god” looks like the flags that stood by these walls.¦Pilonning ikki minorasi — orasidan quyosh chiqadigan tog'lar. Ibodatxonaga o'ttizga yaqin fir'avn hissa qo'shgan. Iyerogliflardagi “xudo” belgisi shu devorlar yonidagi bayroqlarga o'xshaydi.
+3074¦Ramesses II¦Ramzes II
+3075¦Usermaatre¦Usermaatra
+3076¦13th century BC, Egypt¦mil. avv. XIII asr, Misr
+3077¦reigned for 66 years¦66 yil hukmronlik qilgan
+3078¦No other pharaoh put up so many statues of himself. He signed a peace treaty with the Hittites, and the records of both sides have survived. A copy hangs in the UN building.¦Hech bir fir'avn o'ziga bunchalik ko'p haykal qo'ymagan. U xettlar bilan tinchlik shartnomasi tuzgan, ikkala tomonning yozuvlari bizgacha yetib kelgan. Nusxasi BMT binosida osilgan.
+3079¦Aswan, Karnak¦Asvon, Karnak
+3080¦up to 30 m and hundreds of tonnes¦30 m gacha va yuzlab tonna
+3081¦A stone needle from a single piece of granite. The tip was sheathed in an alloy of gold and silver, and in the morning it was the first to flash. The largest obelisk cracked in the quarry and lies there to this day.¦Bir bo'lak granitdan tosh igna. Uchi oltin va kumush qotishmasi bilan qoplangan va tongda birinchi bo'lib yarqiragan. Eng katta obelisk tosh konida yorilgan va hozirgacha o'sha yerda yotibdi.
+3082¦Avenue of Rams¦Qo'chqorlar xiyoboni
+3083¦Criosphinx¦Kriosfinks
+3084¦Karnak, Thebes¦Karnak, Fiva
+3085¦a 2.7 km avenue of sphinxes¦sfinkslar yo'li 2,7 km
+3086¦A lion's body and the head of a ram, the sacred animal of Amun. Between the paws stands a little pharaoh: the god protects him. The avenue of sphinxes from Karnak to Luxor was reopened in 2021.¦Sher tanasi va Amonning muqaddas hayvoni — qo'chqor boshi. Panjalari orasida kichik fir'avn turibdi: xudo uni asraydi. Karnakdan Luksorgacha sfinkslar yo'li 2021-yilda qayta ochilgan.
+3087¦Hypostyle hall¦Ustunli zal
+3088¦13th century BC, Thebes¦mil. avv. XIII asr, Fiva
+3089¦134 columns, up to 21 m¦134 ustun, 21 m gacha
+3090¦A stone thicket of papyrus. In the middle of the hall the capitals are open like a flower in the sun; at the sides they are closed, for hardly any light reached there. All of it was once brightly painted.¦Papirusning tosh chakalakzori. Zal o'rtasida ustun boshlari quyoshdagi guldek ochilgan, yonlarda yopiq: u yerga yorug'lik deyarli tushmagan. Bir paytlar bularning bari yorqin bo'yalgan edi.
+3091¦Sacred barque¦Muqaddas qayiq
+3092¦The god's litter¦Xudoning taxtiravoni
+3093¦New Kingdom, Thebes¦Yangi podsholik, Fiva
+3094¦carried by dozens of priests¦o'nlab kohin ko'targan
+3095¦The god's statue lived in the sanctuary, and on feast days it sailed over the crowd in a golden barque on the shoulders of priests. An ordinary person could not see the statue itself: it was hidden by a curtain.¦Xudo haykali sajdagohda turgan, bayramda esa kohinlar yelkasidagi oltin qayiqda olomon ustida suzgan. Oddiy odam haykalning o'zini ko'ra olmagan: uni parda bilan yopishgan.
+3096¦Great scarab¦Katta skarabey
+3097¦Khepri¦Xepri
+3098¦14th century BC, Karnak¦mil. avv. XIV asr, Karnak
+3099¦granite¦granit
+3100¦The beetle rolls its ball as the sun rolls across the sky. That is why the scarab stands for morning and a new beginning. Amenhotep III put up the statue, and tourists walk around it for luck.¦Qo'ng'iz sharni quyosh osmonda yurganidek yumalatadi. Shuning uchun skarabey — tong va yangi boshlanish belgisi. Haykalni Amenxotep III qo'ygan, sayyohlar esa omad tilab uni aylanib chiqadi.
+3101¦Rock-cut tomb¦Qoyadagi maqbara
+3102¦Valley of the Kings¦Shohlar vodiysi
+3103¦16th–11th centuries BC, Thebes¦mil. avv. XVI–XI asrlar, Fiva
+3104¦more than 60 tombs¦60 dan ortiq maqbara
+3105¦The murals are a guidebook for the dead: at night the sun sails through twelve gates, and the pharaoh with it. The temples stood on the east bank of the Nile, the tombs on the west. Here the banks have been moved together.¦Rasmlar — marhum uchun yo'l ko'rsatkich: kechasi quyosh o'n ikki darvozadan suzib o'tadi, fir'avn ham u bilan. Ibodatxonalar Nilning sharqiy, maqbaralar g'arbiy qirg'og'ida turgan. Bizda qirg'oqlar yaqinlashtirilgan.
+3106¦Mask of Tutankhamun¦Tutanxamon niqobi
+3107¦Tomb KV62¦KV62 maqbarasi
+3108¦about 1323 BC¦taxminan mil. avv. 1323-yil
+3109¦54 cm, 10 kg of gold¦54 sm, 10 kg oltin
+3110¦The pharaoh died at about eighteen. Howard Carter found his tomb in 1922, almost untouched. The vulture and the cobra on the forehead stand for Upper and Lower Egypt.¦Fir'avn taxminan o'n sakkiz yoshida vafot etgan. Uning maqbarasini Govard Karter 1922-yilda deyarli tegilmagan holda topgan. Peshonadagi kalxat va kobra — Yuqori va Quyi Misr.
+3111¦Canopic jars¦Kanoplar
+3112¦The four sons of Horus¦Gorning to'rt o'g'li
+3113¦Ancient Egypt¦Qadimgi Misr
+3114¦four vessels¦to'rtta idish
+3115¦The human kept the liver, the baboon the lungs, the jackal the stomach, the falcon the intestines. The heart was left in the body: at the judgement it would be weighed against the feather of truth.¦Odam jigarni, pavian o'pkani, chiyabo'ri oshqozonni, lochin ichaklarni saqlagan. Yurak tanada qoldirilgan: sudda u haqiqat patiga qarshi tarozida tortiladi.
+3116¦Anubis¦Anubis
+3117¦Inpu¦Inpu
+3118¦the guide god¦yo'lboshchi xudo
+3119¦He embalms the dead and leads them to the judgement. Black here is not the colour of death but the colour of the Nile mud from which everything grows anew.¦U marhumlarni balzamlaydi va sudga boshlab boradi. Bu yerda qora — o'lim rangi emas, hamma narsa qaytadan unib chiqadigan Nil loyqasining rangi.
+3120¦Nefertiti¦Nefertiti
+3121¦Workshop of Thutmose¦Tutmos ustaxonasi
+3122¦about 1345 BC, Amarna¦taxminan mil. avv. 1345-yil, Amarna
+3123¦about 50 cm¦taxminan 50 sm
+3124¦The name means “The beautiful one has come”. The bust was found in 1912 in a sculptor's workshop: it was probably a model for pupils. That is why the second eye has no inlay.¦Ismi “Go'zal keldi” degani. Byust 1912-yilda haykaltarosh ustaxonasida topilgan: chamasi, bu shogirdlar uchun namuna bo'lgan. Shuning uchun ikkinchi ko'zi qo'yilmasiz qolgan.
+3125¦Rosetta Stone¦Rozetta toshi
+3126¦Decree of Ptolemy V¦Ptolemey V farmoni
+3127¦196 BC¦mil. avv. 196-yil
+3128¦112 cm, about 760 kg¦112 sm, taxminan 760 kg
+3129¦One decree written three times: in hieroglyphs, in cursive script and in Greek. With it Jean-François Champollion deciphered hieroglyphs in 1822. He began with the names in oval frames.¦Uch marta yozilgan bitta farmon: iyerogliflarda, tezyozuvda va yunoncha. Jan-Fransua Shampolyon 1822-yilda iyerogliflarni shu tosh yordamida o'qigan. U oval ramkadagi ismlardan boshlagan.
+3130¦Mud-brick house¦Xom g'ishtdan uy
+3131¦Deir el-Medina¦Dayr al-Madina
+3132¦bricks of mud and straw¦loyqa va somondan g'isht
+3133¦Thick walls keep the cool, small windows hide under the ceiling, and in summer people slept on the roof. Stone was for gods and the dead, so the temples have come down to us but almost no houses.¦Qalin devorlar salqinni ushlaydi, darchalar shift ostida, yozda esa tomda uxlashgan. Toshdan xudolar va marhumlarga qurishgan, shuning uchun ibodatxonalar bizgacha yetib kelgan, uylar esa deyarli yo'q.
+3134¦Shaduf¦Shaduf
+3135¦Well sweep¦Quduq turnasi
+3136¦from the 15th century BC, the Nile¦mil. avv. XV asrdan, Nil
+3137¦more than 2 tonnes of water a day¦kuniga 2 tonnadan ko'p suv
+3138¦A bucket at one end, a clay weight at the other, and the full bucket rises almost by itself. In some places on the Nile shadufs are still at work.¦Bir uchida chelak, ikkinchisida loy yuk — to'la chelak deyarli o'zi ko'tariladi. Nilda shaduflar ba'zi joylarda hozirgacha ishlaydi.
+3139¦Papyrus¦Papirus
+3140¦Nile Delta¦Nil deltasi
+3141¦stem up to 5 m¦poyasi 5 m gacha
+3142¦The pith is cut into strips, laid crosswise and beaten: its own sap serves as glue. The oldest inscribed papyrus is the diary of a crew that carried stone for the Pyramid of Cheops.¦O'zagi tilimlarga kesilib, ko'ndalang qo'yiladi va uriladi: yelim o'rnida o'z shirasi. Eng qadimgi yozuvli papirus — Xeops piramidasiga tosh tashigan brigadaning kundaligi.
+3143¦Nilometer¦Nilometr
+3144¦Steps to the river¦Daryoga tushadigan zina
+3145¦Elephantine, Memphis¦Elefantina, Memfis
+3146¦16 cubits: abundance¦16 tirsak — mo'l-ko'lchilik
+3147¦It was used to foretell the harvest and set the tax. Pliny wrote: 12 cubits mean hunger, 13 want, 14 joy, 15 peace of mind, 16 abundance.¦Unga qarab hosilni bashorat qilib, soliq belgilashgan. Pliniy yozgan: 12 tirsak — ochlik, 13 — tanqislik, 14 — quvonch, 15 — xotirjamlik, 16 — mo'l-ko'lchilik.
+3148¦Nile boat¦Nil qayig'i
+3149¦With a square sail¦To'g'ri yelkanli
+3150¦south is upstream¦janub — oqimga qarshi
+3151¦The current carries you down the Nile, and the north wind drives you up it. So “to sail south” was written with the sign of a boat with a sail, and “to sail north” with a boat without one.¦Nil bo'ylab pastga oqim, yuqoriga shimol shamoli olib boradi. Shuning uchun “janubga suzish” yelkanli qayiq belgisi bilan, “shimolga suzish” esa yelkansiz qayiq bilan yozilgan.
+3152¦Construction ramp¦Qurilish ko'tarmasi
+3153¦Pyramids of Giza¦Giza piramidalari
+3154¦26th century BC¦mil. avv. XXVI asr
+3155¦a block weighs about 2.5 tonnes¦blok taxminan 2,5 tonna
+3156¦The blocks were pulled on sledges, and water was poured on the sand in front of the runners: wet sand makes it twice as easy. The workers were not slaves but rotating crews. They were fed bread, beer and meat. Climb to the top!¦Bloklar chanada tortilgan, chana oldidagi qumga suv sepilgan: nam qumda ikki barobar yengil. Qullar emas, almashib turadigan brigadalar ishlagan. Ularga non, pivo va go'sht berishgan. Tepaga chiqing!
+3157¦Colosseum¦Kolizey
+3158¦Flavian Amphitheatre¦Flaviylar amfiteatri
+3159¦AD 80, Rome¦80-yil, Rim
+3160¦188 × 156 m, 48 m tall¦188 × 156 m, balandligi 48 m
+3161¦Fifty thousand spectators left through eighty arches in a matter of minutes: the ticket carried the number of the entrance. Sailors rigged the awning against the sun. Our Colosseum is five times smaller.¦Ellik ming tomoshabin sakson ark orqali bir necha daqiqada tarqalgan: chiptada kirish raqami bo'lgan. Quyoshdan soyabonni dengizchilar tortgan. Bizda Kolizey besh barobar kichik.
+3162¦Beneath the arena¦Arena yerto'lasi
+3163¦Hypogeum¦Gipogey
+3164¦late 1st century, Colosseum¦I asr oxiri, Kolizey
+3165¦two floors under the sand¦qum ostida ikki qavat
+3166¦The cage with the animal was raised by a winch, the hatch opened, and a lion appeared as if from under the ground. “Arena” is Latin for “sand”: it covered the boards. Stand by the fence and wait.¦Yirtqichli qafas chig'ir bilan ko'tarilgan, qopqoq ochilib, sher go'yo yer ostidan chiqqan. “Arena” lotinchada “qum” degani: u taxtalarga sepilgan. Panjara yonida turing va kuting.
+3167¦Pantheon¦Panteon
+3168¦Temple of all the gods¦Barcha xudolar ibodatxonasi
+3169¦about AD 126, Rome¦taxminan 126-yil, Rim
+3170¦dome 43.3 m¦gumbazi 43,3 m
+3171¦For almost nineteen centuries it has been the largest dome of unreinforced concrete. It has one window, a nine-metre hole open to the sky, and drains in the floor for the rain. A perfect sphere would fit inside.¦Deyarli o'n to'qqiz asrdan beri bu armaturasiz betondan qurilgan eng katta gumbaz. Derazasi bitta — osmonga ochilgan to'qqiz metrli teshik, yomg'ir uchun esa polda oqovalar bor. Ichiga tekis shar sig'gan bo'lardi.
+3172¦Trajan's Column¦Trayan ustuni
+3173¦Apollodorus of Damascus¦Damashqlik Apollodor
+3174¦AD 113, Rome¦113-yil, Rim
+3175¦38 m, frieze about 200 m¦38 m, tasma taxminan 200 m
+3176¦A film in stone about the war with the Dacians: more than two and a half thousand figures. A spiral staircase is hidden inside. Trajan stood on top, and since the 16th century it has been the Apostle Peter.¦Daklar bilan urush haqida tosh film: ikki yarim mingdan ortiq shakl. Ichida burama zina yashiringan. Tepada Trayan turgan, XVI asrdan esa havoriy Pyotr.
+3177¦Temple of Vesta¦Vesta ibodatxonasi
+3178¦Roman Forum¦Rim forumi
+3179¦the fire burned for centuries¦olov asrlar davomida o'chmagan
+3180¦Round, like an ancient hut. There was no statue of the goddess inside, only fire. Six Vestals guarded it: they served for thirty years, and even a consul gave way to them.¦Qadimgi kulbadek dumaloq. Ichida ma'buda haykali yo'q, faqat olov bo'lgan. Uni olti vestal asragan: ular o'ttiz yil xizmat qilgan, hatto konsul ham ularga yo'l bergan.
+3181¦Aqueduct¦Akveduk
+3182¦from 312 BC, Rome¦mil. avv. 312-yildan, Rim
+3183¦eleven aqueducts¦o'n bitta suv yo'li
+3184¦The water ran by itself, without pumps, for tens of kilometres: the channel dropped only a few centimetres every hundred metres. One of Rome's aqueducts still works and feeds the Trevi Fountain.¦Suv nasossiz, o'nlab kilometr o'zi oqqan: o'zan har yuz metrda bor-yo'g'i bir necha santimetr pasaygan. Rim suv yo'llaridan biri hozir ham ishlaydi va Trevi favvorasini ta'minlaydi.
+3185¦Thermopolium¦Termopoliy
+3186¦Street food bar¦Ko'cha oshxonasi
+3187¦1st century, Pompeii¦I asr, Pompey
+3188¦soup straight from the counter¦sho'rva peshtaxtaning o'zidan
+3189¦Pots of food are built into the stone counter, and ducks and a cockerel are painted on it. The cramped flats had no hearth, so townspeople ate in the street. Fast food is older than it seems.¦Ovqatli xumlar tosh peshtaxtaga o'rnatilgan, unda esa o'rdaklar va xo'roz chizilgan. Tor kvartiralarda o'choq bo'lmagan, shaharliklar ko'chada ovqatlangan. Tez ovqatlanish o'ylagandan qadimiyroq.
+3190¦Bakery¦Novvoyxona
+3191¦a millstone of lava¦lavadan tegirmon toshi
+3192¦A donkey walks in a circle and turns the upper millstone. Round loaves scored into eight pieces were found in the ovens of Pompeii: they had lain under the ash since AD 79.¦Eshak aylanib yurib, ustki tegirmon toshini aylantiradi. Sakkiz bo'lakka kertilgan dumaloq nonlar Pompey tandirlaridan topilgan: ular 79-yildan beri kul ostida yotgan.
+3193¦Underfloor heating¦Issiq pol
+3194¦Hypocaust¦Gipokaust
+3195¦from the 1st century BC, Rome¦mil. avv. I asrdan, Rim
+3196¦pillars 60–80 cm high¦ustunchalari 60–80 sm
+3197¦The floor stands on little brick pillars, and hot air from the furnace flows beneath it. Entry to the baths cost a small coin. Instead of soap people used oil and a scraper.¦Pol g'isht ustunchalarda turadi, ostida o'choqdan chiqqan issiq havo yuradi. Hammomga kirish bir mayda tanga turgan. Sovun o'rniga moy va qirg'ich ishlatishgan.
+3198¦Mosaic¦Mozaika
+3199¦Opus tessellatum¦Opus tessellatum
+3200¦a stone about 1 cm across¦toshchasi taxminan 1 sm
+3201¦The octopus and fish are made of coloured cubes. By the threshold is a black dog with the words “Beware of the dog”: one like it met guests in Pompeii, and the message is still clear today.¦Sakkizoyoq va baliqlar rangli kubiklardan terilgan. Ostonada qora it va “Itdan ehtiyot bo'l” yozuvi: Pompeyda shunga o'xshashi mehmonlarni kutib olgan va yozuv hozir ham tushunarli.
+3202¦Quadriga¦Kvadriga
+3203¦Rome, Circus Maximus¦Rim, Katta sirk
+3204¦four horses abreast¦bir qatorda to'rt ot
+3205¦In a chariot like this a general rode into the city in triumph, and in the circus they raced. The charioteer Diocles won 1,462 races and became richer than many senators.¦Sarkarda shaharga shunday aravada g'alaba bilan kirgan, sirkda esa poyga qilishgan. Aravakash Diokl 1462 poygada yutib, ko'p senatorlardan boy bo'lgan.
+3206¦Legionaries¦Legionerlar
+3207¦early 2nd century¦II asr boshi
+3208¦Segmented armour, a shield half a person high, a sword and a javelin. Plus the baggage that earned the soldiers the nickname “mules”. And every evening they built a camp with a rampart and a palisade.¦Plastinkali sovut, yarim bo'yli qalqon, qilich va nayza. Ustiga-ustak yuk — u uchun askarlarni “xachirlar” deb atashgan. Har oqshom esa marza va qoziq devorli qarorgoh qurishgan.
+3209¦Ballista¦Ballista
+3210¦Stone thrower¦Tosh otar
+3211¦from the 3rd century BC¦mil. avv. III asrdan
+3212¦a ball flies up to 400 m¦yadrosi 400 m gacha uchadi
+3213¦It is not a bow that throws but two springs of tightly twisted sinew. The builders knew a formula: from the weight of the ball they worked out the thickness of the skeins, and for that they had to extract a cube root.¦Uni kamon emas, qattiq buralgan paylardan ikki prujina otadi. Ustalar formulani bilishgan: yadro og'irligidan eshma qalinligini hisoblashgan, buning uchun kub ildiz chiqarishga to'g'ri kelgan.
+3214¦Octavian Augustus¦Oktavian Avgust
+3215¦The first emperor¦Birinchi imperator
+3216¦63 BC – AD 14¦mil. avv. 63-yil — mil. 14-yil
+3217¦ruled for 41 years¦41 yil hukmronlik qilgan
+3218¦He said that he had found Rome a city of brick and left it a city of marble. The month of August is named after him. He avoided titles and simply called himself “first among equals”.¦Rimni g'ishtin holda qabul qilib, marmar holda qoldiryapman, degan. Avgust oyi uning sharafiga atalgan. Unvonlardan qochib, o'zini shunchaki “tenglar orasida birinchi” deb atagan.
+3219¦Capitoline Wolf¦Kapitoliy bo'risi
+3220¦Capitoline Museums, Rome¦Kapitoliy muzeylari, Rim
+3221¦bronze, 75 cm¦bronza, 75 sm
+3222¦She nursed Romulus and Remus, the founders of the city. The twins were added to the statue only in the 15th century, so here the wolf is alone. And whether the bronze itself is ancient, scholars still argue.¦U shahar asoschilari Romul va Remni emizgan. Egizaklar haykalga faqat XV asrda qo'shilgan, shuning uchun bizda bo'ri yolg'iz. Bronzaning o'zi antikmi — olimlar bahslashadi.
+3223¦Roman road¦Rim yo'li
+3224¦from 312 BC¦mil. avv. 312-yildan
+3225¦about 80,000 km of roads¦taxminan 80 000 km yo'l
+3226¦Four layers: large stones, gravel, fine mortar and slabs. The post marks a mile: a thousand double paces, a kilometre and a half. People still walk the Appian Way today.¦To'rt qatlam: yirik tosh, shag'al, mayda qorishma va plitalar. Ustun milyani belgilaydi — ming qo'sh qadam, bir yarim kilometr. Appiy yo'lida bugun ham yurishadi.
+3227¦Treadwheel crane¦G'ildirakli kran
+3228¦1st–2nd centuries, Rome¦I–II asrlar, Rim
+3229¦lifted several tonnes¦bir necha tonna ko'targan
+3230¦The engine here is people: they walk inside the wheel like squirrels. Such a crane is carved on the tomb of the Haterii family, and in the Middle Ages cathedrals were built with the same kind.¦Bu yerda motor — odamlar: ular g'ildirak ichida olmaxondek qadam tashlaydi. Bunday kran Gateriylar oilasi maqbarasida o'yilgan, O'rta asrlarda esa soborlar shunday kranlar bilan qurilgan.
+3231¦Street fountain¦Ko'cha favvorasi
+3232¦Rome¦Rim
+3233¦more than a thousand in the city¦shaharda mingdan ortiq
+3234¦Only the rich had water at home; the rest went to the fountain. It ran day and night and washed the streets at the same time. The pipes were made of lead, plumbum, which gave English the word “plumber”.¦Uyda suv faqat boylarda bo'lgan, qolganlar favvoraga borgan. Suv kechayu kunduz oqib, ko'chalarni ham yuvgan. Quvurlar qo'rg'oshindan — plumbum — yasalgan, inglizcha “plumber” (santexnik) so'zi shundan.
+3235¦file not found¦fayl yo'q
+3236¦fur: vertices do not match¦mo'yna: uchlari mos kelmadi
+3237¦Low¦Past
+3238¦Medium¦O'rta
+3239¦High¦Yuqori
+3240¦Ultra¦Ultra
+3241¦Whale fall¦Kit qoldig'i
+3242¦An oasis on the seabed¦Dengiz tubidagi voha
+3243¦When a whale dies, its body sinks to the bottom and feeds hundreds of species for another 50–100 years. Some worms live only on whale bones and nowhere else in the world.¦Kit o'lganda tanasi tubga cho'kadi va yana 50–100 yil yuzlab turni boqadi. Ba'zi chuvalchanglar faqat kit suyaklarida yashaydi — dunyoda boshqa hech qayerda.
+3244¦Read¦O'qish
+3245¦Bathyscaphe¦Batiskaf
+3246¦Descent to the bottom of the world¦Dunyo tubiga tushish
+3247¦In 1960 Jacques Piccard and Don Walsh went down in the bathyscaphe Trieste to the bottom of the Mariana Trench, almost 11 kilometres deep. The pressure there is as if a hundred elephants stood on your palm.¦1960-yilda Jak Pikkar va Don Uolsh “Triyest” batiskafida Mariana cho'kmasi tubiga — deyarli 11 kilometrga tushgan. U yerdagi bosim kaftingizga yuzta fil qo'yilgandek.
+3248¦The first tanks¦Ilk tanklar
+3249¦1930s¦1930-yillar
+3250¦Faster and stronger¦Tezroq va mustahkamroq
+3251¦Second World War¦Ikkinchi jahon urushi
+3252¦1950s–1970s¦1950–1970-yillar

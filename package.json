@@ -1,9 +1,9 @@
 {
-  "name": "biome-museum",
+  "name": "muzei-zemli",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Музей биомов планеты Земля — прогулка по 3D-музею в браузере",
+  "description": "Музей Земли имени Ёкубова — прогулка по 3D-музею в браузере",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

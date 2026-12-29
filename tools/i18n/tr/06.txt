@@ -1,0 +1,253 @@
+2545¦Uzbekistan, 1973¦O'zbekiston, 1973-yil
+2546¦9.5 m, 41 t¦9,5 m, 41 t
+2549¦Uzbekistan, 2013¦O'zbekiston, 2013-yil
+2550¦7.7 m, 15 t¦7,7 m, 15 t
+2553¦Uzbekistan, 1986¦O'zbekiston, 1986-yil
+2554¦7.7 m, 13.6 t¦7,7 m, 13,6 t
+2557¦Uzbekistan, 1971¦O'zbekiston, 1971-yil
+2558¦7.4 m, 15.7 t¦7,4 m, 15,7 t
+2561¦Uzbekistan, 1975¦O'zbekiston, 1975-yil
+2562¦13.2 m, 45 t¦13,2 m, 45 t
+2565¦Uzbekistan, 1963¦O'zbekiston, 1963-yil
+2566¦7.8 m, 3.2 t¦7,8 m, 3,2 t
+2569¦9.6 m, 20 t¦9,6 m, 20 t
+2572¦7.8 m, 27.5 t¦7,8 m, 27,5 t
+2575¦Uzbekistan, 1969¦O'zbekiston, 1969-yil
+2576¦5.4 m, 7.2 t¦5,4 m, 7,2 t
+2579¦Uzbekistan, 1985¦O'zbekiston, 1985-yil
+2580¦10.2 m, 43.7 t¦10,2 m, 43,7 t
+2582¦Uzbekistan, 2014¦O'zbekiston, 2014-yil
+2583¦5.9 m, 14 t¦5,9 m, 14 t
+2586¦Uzbekistan, 2021¦O'zbekiston, 2021-yil
+2587¦5.8 m, 7 t¦5,8 m, 7 t
+2590¦Uzbekistan, 1974¦O'zbekiston, 1974-yil
+2591¦5.9 m, 8 t¦5,9 m, 8 t
+2594¦Uzbekistan, 1981¦O'zbekiston, 1981-yil
+2595¦6 m, 8 t¦6 m, 8 t
+2598¦Uzbekistan, 1976¦O'zbekiston, 1976-yil
+2599¦9 m, 27.5 t¦9 m, 27,5 t
+2601¦Uzbekistan, 2009¦O'zbekiston, 2009-yil
+2602¦6.3 m, 12.5 t¦6,3 m, 12,5 t
+2605¦Uzbekistan, 2005¦O'zbekiston, 2005-yil
+2606¦21.6 m, 10.9 t¦21,6 m, 10,9 t
+2608¦Uzbekistan, 1990¦O'zbekiston, 1990-yil
+2609¦15.5 m, 9 t¦15,5 m, 9 t
+2612¦15.4 m, 14.6 t¦15,4 m, 14,6 t
+2615¦Uzbekistan, 1983¦O'zbekiston, 1983-yil
+2616¦17.3 m, 14.9 t¦17,3 m, 14,9 t
+2619¦Uzbekistan, 1980¦O'zbekiston, 1980-yil
+2620¦18.7 m, 16.4 t¦18,7 m, 16,4 t
+2622¦12.1 m, 4.7 t¦12,1 m, 4,7 t
+2625¦Uzbekistan, 1970¦O'zbekiston, 1970-yil
+2626¦29.2 m, 24 t¦29,2 m, 24 t
+2628¦Uzbekistan, 2001¦O'zbekiston, 2001-yil
+2629¦27.6 m, 23.2 t¦27,6 m, 23,2 t
+2631¦Uzbekistan, 2010¦O'zbekiston, 2010-yil
+2632¦17.5 m, 1.7 t¦17,5 m, 1,7 t
+2634¦14 m, 1.1 t¦14 m, 1,1 t
+2636¦Uzbekistan, 2022¦O'zbekiston, 2022-yil
+2637¦3.5 m¦3,5 m
+2639¦2.6 m¦2,6 m
+2641¦Uzbekistan, 2003¦O'zbekiston, 2003-yil
+2642¦11.4 m, 5.4 t¦11,4 m, 5,4 t
+2644¦8.8 m, 1.2 t¦8,8 m, 1,2 t
+2647¦Uzbekistan, 1987¦O'zbekiston, 1987-yil
+2648¦9.6 m, 39.7 t¦9,6 m, 39,7 t
+2651¦Uzbekistan, 1982¦O'zbekiston, 1982-yil
+2652¦9.6 m, 44.5 t¦9,6 m, 44,5 t
+2654¦United Kingdom, 1917¦Buyuk Britaniya, 1917-yil
+2655¦8.1 m, 28 t¦8,1 m, 28 t
+2657¦France, 1917¦Fransiya, 1917-yil
+2658¦5 m, 6.5 t¦5 m, 6,5 t
+2660¦Germany, 1918¦Germaniya, 1918-yil
+2661¦7.3 m, 30 t¦7,3 m, 30 t
+2664¦USSR, 1931¦SSSR, 1931-yil
+2665¦4.6 m, 10 t¦4,6 m, 10 t
+2668¦USSR, 1935¦SSSR, 1935-yil
+2669¦5.7 m, 13.8 t¦5,7 m, 13,8 t
+2671¦United Kingdom, 1939¦Buyuk Britaniya, 1939-yil
+2672¦5.6 m, 26.9 t¦5,6 m, 26,9 t
+2674¦France, 1937¦Fransiya, 1937-yil
+2675¦6.4 m, 28 t¦6,4 m, 28 t
+2678¦USSR, 1939¦SSSR, 1939-yil
+2679¦6.8 m, 47 t¦6,8 m, 47 t
+2682¦USSR, 1940¦SSSR, 1940-yil
+2683¦7 m, 52 t¦7 m, 52 t
+2686¦USSR, 1944¦SSSR, 1944-yil
+2687¦8.1 m, 32 t¦8,1 m, 32 t
+2689¦USA, 1944¦AQSH, 1944-yil
+2690¦7.5 m, 33.7 t¦7,5 m, 33,7 t
+2692¦Germany, 1942¦Germaniya, 1942-yil
+2693¦8.4 m, 57 t¦8,4 m, 57 t
+2695¦Germany, 1943¦Germaniya, 1943-yil
+2696¦8.7 m, 44.8 t¦8,7 m, 44,8 t
+2698¦Germany, 1940¦Germaniya, 1940-yil
+2699¦6.8 m, 23.9 t¦6,8 m, 23,9 t
+2701¦Germany, 1944¦Germaniya, 1944-yil
+2702¦10.2 m, 188 t¦10,2 m, 188 t
+2705¦USSR, 1945¦SSSR, 1945-yil
+2706¦9.8 m, 46.5 t¦9,8 m, 46,5 t
+2709¦USSR, 1958¦SSSR, 1958-yil
+2710¦9 m, 36 t¦9 m, 36 t
+2712¦USA, 1953¦AQSH, 1953-yil
+2713¦9.3 m, 49 t¦9,3 m, 49 t
+2715¦USA, 1960¦AQSH, 1960-yil
+2716¦9.4 m, 52.6 t¦9,4 m, 52,6 t
+2719¦USSR, 1961¦SSSR, 1961-yil
+2720¦9.5 m, 37 t¦9,5 m, 37 t
+2723¦USSR, 1985¦SSSR, 1985-yil
+2724¦9.4 m, 42.4 t¦9,4 m, 42,4 t
+2727¦USSR, 1973¦SSSR, 1973-yil
+2728¦9.5 m, 41.5 t¦9,5 m, 41,5 t
+2730¦Germany, 1974¦Germaniya, 1974-yil
+2731¦9.5 m, 42.4 t¦9,5 m, 42,4 t
+2733¦USA, 1985¦AQSH, 1985-yil
+2734¦9.8 m, 57 t¦9,8 m, 57 t
+2736¦United Kingdom, 1998¦Buyuk Britaniya, 1998-yil
+2737¦11.5 m, 62.5 t¦11,5 m, 62,5 t
+2739¦France, 1993¦Fransiya, 1993-yil
+2740¦9.9 m, 56.3 t¦9,9 m, 56,3 t
+2742¦Germany, 2001¦Germaniya, 2001-yil
+2743¦11 m, 62 t¦11 m, 62 t
+2745¦Israel, 2004¦Isroil, 2004-yil
+2746¦8.2 m, 65 t¦8,2 m, 65 t
+2748¦South Korea, 2014¦Janubiy Koreya, 2014-yil
+2749¦10.8 m, 55 t¦10,8 m, 55 t
+2751¦Türkiye, 2025¦Turkiya, 2025-yil
+2752¦10.3 m, 65 t¦10,3 m, 65 t
+2755¦Russia, 2020¦Rossiya, 2020-yil
+2756¦9.6 m, 48 t¦9,6 m, 48 t
+2759¦Russia, 2015¦Rossiya, 2015-yil
+2761¦China, 2011¦Xitoy, 2011-yil
+2762¦10.9 m, 55 t¦10,9 m, 55 t
+2764¦8.5 m, 660 kg¦8,5 m, 660 kg
+2766¦Germany, 1917¦Germaniya, 1917-yil
+2767¦7.2 m, 600 kg¦7,2 m, 600 kg
+2770¦USSR, 1934¦SSSR, 1934-yil
+2771¦9 m, 1.9 t¦9 m, 1,9 t
+2773¦United Kingdom, 1937¦Buyuk Britaniya, 1937-yil
+2774¦12.2 m, 3.5 t¦12,2 m, 3,5 t
+2776¦Germany, 1937¦Germaniya, 1937-yil
+2777¦9.9 m, 2.7 t¦9,9 m, 2,7 t
+2779¦Japan, 1940¦Yaponiya, 1940-yil
+2780¦11 m, 2.7 t¦11 m, 2,7 t
+2782¦USA, 1942¦AQSH, 1942-yil
+2783¦11.3 m, 4.2 t¦11,3 m, 4,2 t
+2786¦USSR, 1941¦SSSR, 1941-yil
+2787¦14.6 m, 6.1 t¦14,6 m, 6,1 t
+2790¦USSR, 1942¦SSSR, 1942-yil
+2791¦9.7 m, 3.1 t¦9,7 m, 3,1 t
+2793¦Germany, 1936¦Germaniya, 1936-yil
+2794¦13.8 m, 4.3 t¦13,8 m, 4,3 t
+2796¦12.6 m, 6.4 t¦12,6 m, 6,4 t
+2798¦USA, 1938¦AQSH, 1938-yil
+2799¦31.2 m, 24.5 t¦31,2 m, 24,5 t
+2802¦USSR, 1949¦SSSR, 1949-yil
+2803¦10.1 m, 5 t¦10,1 m, 5 t
+2805¦USA, 1949¦AQSH, 1949-yil
+2806¦11.4 m, 6.9 t¦11,4 m, 6,9 t
+2809¦USSR, 1959¦SSSR, 1959-yil
+2810¦14.7 m, 8.7 t¦14,7 m, 8,7 t
+2812¦USA, 1958¦AQSH, 1958-yil
+2813¦16.7 m, 9.4 t¦16,7 m, 9,4 t
+2815¦19.2 m, 18.8 t¦19,2 m, 18,8 t
+2817¦United Kingdom, 1969¦Buyuk Britaniya, 1969-yil
+2818¦14 m, 10 t¦14 m, 10 t
+2820¦USA, 1966¦AQSH, 1966-yil
+2821¦32.7 m, 69 t¦32,7 m, 69 t
+2823¦USA, 1983¦AQSH, 1983-yil
+2824¦20.1 m, 23.8 t¦20,1 m, 23,8 t
+2826¦USA, 1974¦AQSH, 1974-yil
+2827¦19.6 m, 27.7 t¦19,6 m, 27,7 t
+2830¦21.9 m, 23.4 t¦21,9 m, 23,4 t
+2832¦USA, 2015¦AQSH, 2015-yil
+2833¦15.7 m, 22.5 t¦15,7 m, 22,5 t
+2835¦China, 2017¦Xitoy, 2017-yil
+2836¦21.2 m, 25 t¦21,2 m, 25 t
+2838¦Sweden, 1996¦Shvetsiya, 1996-yil
+2839¦14.1 m, 8.5 t¦14,1 m, 8,5 t
+2841¦France, 2001¦Fransiya, 2001-yil
+2842¦15.3 m, 15 t¦15,3 m, 15 t
+2844¦USA, 1959¦AQSH, 1959-yil
+2845¦17.4 m, 4.1 t¦17,4 m, 4,1 t
+2848¦USSR, 1972¦SSSR, 1972-yil
+2849¦21.4 m, 11.5 t¦21,4 m, 11,5 t
+2852¦Russia, 2011¦Rossiya, 2011-yil
+2853¦16 m, 10.4 t¦16 m, 10,4 t
+2855¦USA, 1986¦AQSH, 1986-yil
+2856¦17.7 m, 8 t¦17,7 m, 8 t
+2858¦USA, 2007¦AQSH, 2007-yil
+2859¦25.8 m, 21.5 t¦25,8 m, 21,5 t
+2861¦USA, 1962¦AQSH, 1962-yil
+2862¦30.1 m, 22.7 t¦30,1 m, 22,7 t
+2864¦Türkiye, 2014¦Turkiya, 2014-yil
+2865¦12 m, 700 kg¦12 m, 700 kg
+2868¦USSR, 1983¦SSSR, 1983-yil
+2869¦40 m, 49.6 t¦40 m, 49,6 t
+2871¦United Kingdom, 1778. Model 1:12¦Buyuk Britaniya, 1778-yil. Maket 1:12
+2872¦69 m, 3,500 t¦69 m, 3 500 t
+2875¦Germany, 1936. Model 1:12¦Germaniya, 1936-yil. Maket 1:12
+2876¦67 m, 770 t¦67 m, 770 t
+2878¦United Kingdom, 1937. Model 1:12¦Buyuk Britaniya, 1937-yil. Maket 1:12
+2879¦153 m, 5,270 t¦153 m, 5 270 t
+2882¦USSR, 1981. Model 1:12¦SSSR, 1981-yil. Maket 1:12
+2883¦173 m, 48,000 t¦173 m, 48 000 t
+2886¦USA, 1981. Model 1:12¦AQSH, 1981-yil. Maket 1:12
+2887¦170 m, 18,750 t¦170 m, 18 750 t
+2889¦USA, 1991. Model 1:12¦AQSH, 1991-yil. Maket 1:12
+2890¦154 m, 8,900 t¦154 m, 8 900 t
+2893¦China, 2020. Model 1:12¦Xitoy, 2020-yil. Maket 1:12
+2894¦180 m, 12,000 t¦180 m, 12 000 t
+2896¦United Kingdom, 1920. Model 1:12¦Buyuk Britaniya, 1920-yil. Maket 1:12
+2897¦262 m, 47,000 t¦262 m, 47 000 t
+2899¦Germany, 1940. Model 1:12¦Germaniya, 1940-yil. Maket 1:12
+2900¦251 m, 50,300 t¦251 m, 50 300 t
+2902¦Japan, 1941. Model 1:12¦Yaponiya, 1941-yil. Maket 1:12
+2903¦263 m, 72,800 t¦263 m, 72 800 t
+2905¦USA, 1941. Model 1:12¦AQSH, 1941-yil. Maket 1:12
+2906¦251 m, 29,000 t¦251 m, 29 000 t
+2908¦USA, 1944. Model 1:12¦AQSH, 1944-yil. Maket 1:12
+2909¦270 m, 57,500 t¦270 m, 57 500 t
+2911¦USA, 1975. Model 1:12¦AQSH, 1975-yil. Maket 1:12
+2912¦333 m, 100,000 t¦333 m, 100 000 t
+2914¦France, 2001. Model 1:12¦Fransiya, 2001-yil. Maket 1:12
+2915¦262 m, 42,500 t¦262 m, 42 500 t
+2917¦14 m, 12.5 t¦14 m, 12,5 t
+2920¦6.6 m, 7.2 t¦6,6 m, 7,2 t
+2923¦USSR, 1963¦SSSR, 1963-yil
+2924¦7.3 m, 13.7 t¦7,3 m, 13,7 t
+2927¦Russia, 1987¦Rossiya, 1987-yil
+2928¦12.4 m, 43.7 t¦12,4 m, 43,7 t
+2931¦USSR, 1962¦SSSR, 1962-yil
+2932¦13.4 m, 37 t¦13,4 m, 37 t
+2935¦Uzbekistan, 1961¦O'zbekiston, 1961-yil
+2936¦6.1 m, 950 kg¦6,1 m, 950 kg
+2939¦Uzbekistan, 1967¦O'zbekiston, 1967-yil
+2940¦7.9 m, 7.1 t¦7,9 m, 7,1 t
+2943¦Russia, 2007¦Rossiya, 2007-yil
+2944¦16 m, 42 t¦16 m, 42 t
+2947¦Russia, 2016¦Rossiya, 2016-yil
+2948¦9 m, 35 t¦9 m, 35 t
+2951¦USSR, 1991¦SSSR, 1991-yil
+2952¦7.5 m, 34 t¦7,5 m, 34 t
+2955¦Russia, 2012¦Rossiya, 2012-yil
+2956¦10.5 m, 30 t¦10,5 m, 30 t
+2958¦USA, 1984¦AQSH, 1984-yil
+2959¦17 m, 38 t¦17 m, 38 t
+2961¦Israel, 2011¦Isroil, 2011-yil
+2962¦10.5 m, 25 t¦10,5 m, 25 t
+2964¦USA, 2005¦AQSH, 2005-yil
+2965¦7 m, 16.3 t¦7 m, 16,3 t
+2967¦6.8 m, 24 t¦6,8 m, 24 t
+2970¦Russia, 2006¦Rossiya, 2006-yil
+2971¦13.1 m, 42.3 t¦13,1 m, 42,3 t
+2974¦Russia, 2018¦Rossiya, 2018-yil
+2975¦7.2 m, 4.3 t¦7,2 m, 4,3 t
+2978¦Russia, 1994¦Rossiya, 1994-yil
+2979¦8.2 m, 2.3 t¦8,2 m, 2,3 t
+2982¦North Korea, 2022¦KXDR, 2022-yil
+2983¦27 m, 100 t¦27 m, 100 t
+2985¦Uzbekistan, 2019¦O'zbekiston, 2019-yil
+2986¦12 m, 30 t¦12 m, 30 t
+2989¦Uzbekistan, 1989¦O'zbekiston, 1989-yil
+2990¦9.5 m, 18.2 t¦9,5 m, 18,2 t

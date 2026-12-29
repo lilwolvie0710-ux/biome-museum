@@ -73,6 +73,6 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 /** Подпись под табличкой: чей это голос и кто его записал. */
 export function voiceNote(n) {
   const w = VOICE[n]; if (!w) return ''; const c = CL.clips[w.s]; if (!c) return w.t + '.';
-  const S = c.c.map(i => CL.src[i]), mix = c.w ? `Голос ${S.length > 1 ? 'собран из настоящих' : 'сделан из настоящего'}: ${c.w}. ` : '';
+  const S = c.c.map(i => CL.src[i]), mix = c.w ? `Голос ${S.length > 1 ? 'собран из настоящих' : 'сделан из настоящего'}: ${__t(c.w)}. ` : '';
   return `${w.t ? w.t + '. ' : ''}${mix}${S.length > 1 ? 'Записали' : 'Записал'}: ${S.map(([f, a, l]) => `<a href="${page(f)}" target="_blank" rel="noopener">${esc(a)}, ${l}</a>`).join('; ')}.`;
 }

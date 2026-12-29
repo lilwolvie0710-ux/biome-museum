@@ -874,7 +874,7 @@ def write_glb(path, name, bones, prims, mats, meta):
             g["extras"] = m["extras"]
         gm.append(g)
     nodes, roots = [], []
-    js = dict(asset=dict(version="2.0", generator="biome-museum sculpt"), scene=0)
+    js = dict(asset=dict(version="2.0", generator="muzei-zemli sculpt"), scene=0)
     if bones:
         ix = {b["name"]: i for i, b in enumerate(bones)}
         for b in bones:

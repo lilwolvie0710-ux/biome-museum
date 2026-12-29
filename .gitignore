@@ -7,3 +7,4 @@ __pycache__/
 *.nbi
 *.nbc
 .DS_Store
+tools/i18n/keys.json

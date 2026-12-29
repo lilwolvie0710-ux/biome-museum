@@ -1,0 +1,369 @@
+3253¦Cold War¦Sovuq urush
+3254¦Since the 1980s¦1980-yillardan
+3255¦Today¦Bizning davr
+3256¦To the parade ground¦Safmaydonga
+3257¦Way out to the parade ground¦Safmaydonga chiqish
+3258¦bullet¦o'q
+3259¦37 mm shell¦37 mm snaryad
+3260¦76 mm shell¦76 mm snaryad
+3261¦122 mm shell¦122 mm snaryad
+3262¦mm¦mm
+3263¦{0}: {1}¦{0}-yil: {1}
+3264¦How much armour is enough¦Qancha zirh yetarli
+3265¦Four plates at their real thickness¦Haqiqiy qalinlikdagi to'rt plita
+3266¦The first tanks protected the crew only from bullets: 8 millimetres of steel. Thirty years later the plate was as thick as a palm is wide, and then as thick as a brick.¦Ilk tanklar ekipajni faqat o'qdan himoya qilgan: 8 millimetr po'lat. O'ttiz yildan keyin plita kaftdek, keyin esa g'ishtdek qalin bo'ldi.
+3267¦Solid steel soon became too heavy. So today armour is layered: steel, ceramics, air, and each layer absorbs the blow in its own way. The slope helps the shell slide off.¦Yaxlit po'lat tezda haddan tashqari og'irlashdi. Shuning uchun hozir zirh qatlamli: po'lat, keramika, havo — har qatlam zarbani o'zicha so'ndiradi. Qiyalik esa snaryadning sirg'alib ketishiga yordam beradi.
+3268¦To the plaza¦Maydonga
+3269¦Way out to the plaza¦Maydonga chiqish
+3270¦Enter the hall¦Zalga kirish
+3271¦MILITARY WING¦HARBIY KORPUS
+3272¦Festive salute¦Bayram mushagi
+3273¦Press the button¦Tugmani bosish
+3274¦Fireworks!¦Mushak!
+3275¦Real ones are fired from cannons: a blank shot and a rocket full of lights¦Haqiqiysi to'plardan otiladi: salyut o'qi va chiroqli raketa
+3276¦Entrance to the sietch¦Sietchga kirish
+3277¦Refuge of the Fremen¦Fremenlar boshpanasi
+3278¦Inspired by Dune. Whole cities hide in the rocks, and beneath them are lakes of water gathered drop by drop. The door is shut tight: every breath let out is lost moisture.¦“Dyuna” asosida. Qoyalarda butun shaharlar yashiringan, ular ostida esa tomchilab yig'ilgan suv ko'llari. Eshik zich yopiladi: tashqariga chiqqan har nafas — yo'qotilgan namlik.
+3279¦Flies like a dragonfly¦Ninachidek uchadi
+3280¦Inspired by Dune. The machine flaps its wings instead of spinning rotors. Engineers have long been building real ornithopters: in 2010 the Canadian Snowbird flew for almost 20 seconds on the power of its pilot's legs.¦“Dyuna” asosida. Mashina parrak aylantirmaydi, qanot qoqadi. Muhandislar haqiqiy qanot qoquvchi apparatlarni anchadan beri quradi: 2010-yilda Kanadaning “Snouberd”i uchuvchining oyoq kuchi bilan deyarli 20 soniya uchgan.
+3281¦Thumper¦To'qillatgich
+3282¦Switch on: it thumps like footsteps¦Yoqish: qadamdek taqillaydi
+3283¦The thumper is beating¦To'qillatgich taqillamoqda
+3284¦Step well back: the sound will bring a worm¦Uzoqroqqa boring: tovushga chuvalchang keladi
+3285¦Melange, or the spice¦Melanj, ya'ni ziravor
+3286¦The most precious substance in the Universe¦Koinotdagi eng qimmat modda
+3287¦Inspired by Dune. The spice prolongs life and helps navigators steer ships. It is made by sandworms, or rather by their larvae. On Earth too there is a substance from a whale once valued above gold: ambergris.¦“Dyuna” asosida. Ziravor umrni uzaytiradi va shturmanlarga kemalarni boshqarishda yordam beradi. Uni qum chuvalchanglari, aniqrog'i, ularning lichinkalari hosil qiladi. Yerda ham kitdan olinadigan va oltindan qimmat baholangan modda bor: ambra.
+3288¦COFFEE¦QAHVA
+3289¦BOOKS¦KITOBLAR
+3290¦PET SHOP¦ZOODO'KON
+3291¦FLOWERS¦GULLAR
+3292¦CLOCKS¦SOATLAR
+3293¦BAKERY¦NOVVOYXONA
+3294¦METRO¦METRO
+3295¦A whole ecosystem underfoot¦Oyoq ostidagi butun ekotizim
+3296¦The London Underground has its own mosquito: in a hundred years below ground it became a separate form that does not hibernate and does not interbreed with the one outside.¦London metrosida o'z chivini yashaydi: yer ostida yuz yil ichida alohida shaklga aylangan, qishki uyquga ketmaydi va ko'chadagisi bilan chatishmaydi.
+3297¦Pigeons ride the trains there too: they board at one station and get off at another where there are more crumbs.¦U yerda kaptarlar ham poyezdda yuradi: bir bekatda vagonga kirib, ushoq ko'proq boshqa bekatda tushadi.
+3298¦Entrance to the metro¦Metroga kirish
+3299¦Closed for the night¦Tunda yopiq
+3300¦Waterfall¦Sharshara
+3301¦Where the Amazon begins¦Amazonka boshlanishi
+3302¦Where a river comes from¦Daryo qayerdan keladi
+3303¦The cloud forest is a sponge¦Bulutli o'rmon — shimgich
+3304¦Mosses and bromeliads comb moisture straight out of the fog: in a year such a forest gathers up to a third more water on top of the rain and gives it to the rivers even in the dry season. Cut down the forest on the ridge and you drain the valley.¦Yo'sinlar va bromeliyalar namlikni to'g'ridan-to'g'ri tumandan tarab oladi: bunday o'rmon yiliga yomg'irdan tashqari uchdan birgacha qo'shimcha suv yig'adi va uni qurg'oq mavsumda ham daryolarga beradi. Tizmadagi o'rmonni kesish — vodiyni quritish demak.
+3305¦Bridge¦Ko'prik
+3306¦Grass block¦O'tli tuproq
+3307¦Dirt¦Tuproq
+3308¦Stone¦Tosh
+3309¦Oak¦Eman
+3310¦Leaves¦Barglar
+3311¦Planks¦Taxtalar
+3312¦Sand¦Qum
+3313¦Cobblestone¦Qayroqtosh
+3314¦Glass¦Shisha
+3315¦Coal¦Ko'mir
+3316¦Gold ore¦Oltin rudasi
+3317¦Diamond ore¦Olmos rudasi
+3318¦Brick¦G'isht
+3319¦Glowstone¦Nurli tosh
+3320¦Bookshelf¦Kitob javoni
+3321¦Workbench¦Ishchi stol
+3322¦Bed¦Karavot
+3323¦Wool¦Jun
+3324¦Pumpkin¦Qovoq
+3325¦Poof!¦Puf!
+3326¦The museum hisser explodes only with confetti¦Muzey vishillog'i faqat konfetti bilan portlaydi
+3327¦You fell out of the world¦Siz olamdan tushib ketdingiz
+3328¦It happens to everyone. The island floats, and there is nothing below but clouds¦Hammada bo'ladi. Orol uchib turadi, ostida faqat bulutlar
+3329¦A world of cubes¦Kubiklar olami
+3330¦You can break and build¦Buzish va qurish mumkin
+3331¦Aim the crosshair at a block and click to break it. The R key places the last block you took. On a phone, tap a block to break it.¦Nishonni blokka to'g'rilab bosing — u sinadi. R tugmasi oxirgi olingan blokni qo'yadi. Telefonda blok tegish bilan sinadi.
+3332¦There is a cave under the hill: diamonds, gold and a golden seed are hidden there.¦Tepalik ostida g'or bor: u yerda olmoslar, oltin va oltin urug' yashiringan.
+3333¦Click breaks a block, R places one¦Bosish blokni buzadi, R qo'yadi
+3334¦The old castle¦Eski qasr
+3335¦School of magic¦Sehrgarlik maktabi
+3336¦Inspired by the Harry Potter books. The castle in the films is a model the size of a room: 86 people built it, and two and a half thousand tiny bulbs glowed in its windows.¦Garri Potter haqidagi kitoblar asosida. Filmlardagi qasr — xonadek maket: uni 86 kishi qurgan, derazalarida ikki yarim mingta mitti lampochka yongan.
+3337¦Floating candles¦Havodagi shamlar
+3338¦Dinner in the clearing¦O'tloqdagi kechki ovqat
+3339¦Inspired by the Harry Potter books. During filming they first hung hundreds of real candles on wires, but the flames burned through them and the candles fell onto the tables. They had to be drawn on a computer.¦Garri Potter haqidagi kitoblar asosida. Suratga olishda avval yuzlab haqiqiy shamlarni simga osishgan, lekin olov simni kuydirib, shamlar stollarga tushgan. Kompyuterda chizishga to'g'ri kelgan.
+3340¦The hippogriff is proud¦Gippogrif mag'rur
+3341¦Bow to it: hold the crouch button¦Unga ta'zim qiling: “cho'kkalash” tugmasini bosib turing
+3342¦Bow to it: crouch with the C key¦Unga ta'zim qiling: C tugmasi bilan cho'kkalang
+3343¦The hippogriff bows back¦Gippogrif ham ta'zim qildi
+3344¦Now you may come closer¦Endi unga yaqinlashish mumkin
+3345¦Not like that!¦Bunday bo'lmaydi!
+3346¦Bow first, it is easily offended¦Avval ta'zim qiling, u arazchan
+3347¦Magic wand¦Sehrli tayoqcha
+3348¦Lumos!¦Lumos!
+3349¦Nox.¦Noks.
+3350¦The wand shines where you look¦Tayoqcha siz qaragan tomonga nur sochadi
+3351¦The light went out¦Yorug'lik o'chdi
+3352¦Everything started bubbling¦Hammasi biqirlab ketdi
+3353¦Looks like it came out as pumpkin juice¦Chamasi, qovoq sharbati chiqdi
+3354¦It smells of roses¦Atirgul hidi keladi
+3355¦Or of fried potatoes: to each their own¦Yoki qovurilgan kartoshka: har kimga o'ziniki
+3356¦Potion of luck¦Omad damlamasi
+3357¦You are sure to be lucky today¦Bugun sizga albatta omad kulib boqadi
+3358¦Cauldron¦Qozon
+3359¦Stir the potion¦Damlamani aralashtirish
+3360¦Golden ball¦Oltin koptokcha
+3361¦Catch!¦Tutish!
+3362¦Caught it!¦Tutdingiz!
+3363¦A hundred and fifty points to the museum¦Muzeyga bir yuz ellik ochko
+3364¦abundance¦mo'l-ko'lchilik
+3365¦security¦xotirjamlik
+3366¦joy¦quvonch
+3367¦want¦tanqislik
+3368¦hunger¦ochlik
+3369¦Lighthouse¦Mayoq
+3370¦An address written in light¦Nur bilan yozilgan manzil
+3371¦Every lighthouse has its own signal: by the length of the flashes and pauses a sailor knows where they are. The beam is gathered by a Fresnel lens, a set of glass rings in place of a solid piece of glass weighing a tonne.¦Har bir mayoqning o'z miltillashi bor: chaqnash va tanaffuslar uzunligiga qarab dengizchi qayerdaligini biladi. Nurni Frenel linzasi yig'adi — bir tonnalik yaxlit shisha o'rniga shisha halqalar.
+3372¦In fog light does not help, so a foghorn was placed nearby. You can hear it here too.¦Tumanda yorug'lik yordam bermaydi, shuning uchun yoniga guvillagich qo'yishgan. U bu yerda ham eshitiladi.
+3373¦Anchor¦Langar
+3374¦It does not hold by weight¦Og'irligi bilan ushlamaydi
+3375¦An anchor digs its flukes into the seabed, and the heavy chain lies on the ground and pulls it sideways rather than up. That is why several times more chain is let out than the depth.¦Langar panjalari bilan tubga botadi, og'ir zanjir esa yerda yotib, uni yuqoriga emas, yonga tortadi. Shuning uchun zanjir chuqurlikdan bir necha barobar ko'p tushiriladi.
+3376¦gulls¦chag'alaylar
+3377¦Post barrel¦Pochta bochkasi
+3378¦In use since 1793¦1793-yildan ishlaydi
+3379¦Whalers invented a postal service without postmen: letters were dropped into a barrel on Floreana Island, and the crews of passing ships took the ones that were on their way.¦Kit ovchilari pochtachisiz pochtani o'ylab topgan: xatlarni Floreana orolidagi bochkaga solishgan, o'tayotgan kemalar ekipaji esa yo'l-yo'lakay bo'lganlarini olib ketgan.
+3380¦The barrel is still in use. There is one rule: if you find a postcard to your town, take it and deliver it in person.¦Bochka hozirgacha ishlaydi. Qoida bitta: o'z shahringizga otkritka topsangiz — olib borib, shaxsan qo'liga bering.
+3381¦A ship at anchor¦Langardagi kema
+3382¦The year 1835?¦1835-yilmi?
+3383¦The Beagle¦“Bigl”
+3384¦September 1835¦1835-yil sentabr
+3385¦Twenty-six-year-old Charles Darwin spent only five weeks on the islands. He collected finches without writing down which bird came from which island, and later deeply regretted it: it was the different beaks on different islands that gave him the idea of natural selection.¦Yigirma olti yoshli Charlz Darvin orollarda bor-yo'g'i besh hafta bo'lgan. U vyuroklarni yig'gan, lekin qaysi qush qaysi oroldan ekanini yozmagan — keyin bundan juda afsuslangan: aynan turli orollardagi turli tumshuqlar unga tabiiy tanlanish g'oyasini bergan.
+3386¦Stone Age¦Tosh asri
+3387¦17,000 years ago¦17 000 yil oldin
+3388¦2500 BC¦mil. avv. 2500-yil
+3389¦Egypt¦Misr
+3390¦2560 BC¦mil. avv. 2560-yil
+3391¦Greece¦Yunoniston
+3392¦438 BC¦mil. avv. 438-yil
+3393¦AD 315¦315-yil
+3394¦China¦Xitoy
+3395¦210 BC¦mil. avv. 210-yil
+3396¦Vikings¦Vikinglar
+3397¦AD 890¦890-yil
+3398¦Knights¦Ritsarlar
+3399¦1350¦1350-yil
+3400¦Renaissance¦Uyg'onish davri
+3401¦1450–1500¦1450–1500-yillar
+3402¦Easter Island¦Pasxa oroli
+3403¦1250–1500¦1250–1500-yillar
+3404¦FROM THE SENATE AND PEOPLE OF ROME¦RIM SENATI VA XALQIDAN
+3405¦B¦B
+3406¦the Vitruvian Man¦Vitruviy odami
+3407¦aerial screw, 1489¦havo vinti, 1489
+3408¦I write from right to left¦o'ngdan chapga yozaman
+3409¦Mammoth-bone house¦Mamontdan uy
+3410¦A camp 15,000 years ago¦Manzilgoh, 15 000 yil oldin
+3411¦At Mezhyrich and Kostenki houses made of mammoth bones were excavated: a single one took up to 95 jaws and hundreds of tusks. Hides were stretched over the top, and a hearth burned bones inside.¦Mejirich va Kostyonkida mamont suyaklaridan qurilgan uylar qazib topilgan: bittasiga 95 tagacha jag' va yuzlab qoziq tish ketgan. Ustiga teri tortilgan, ichida suyak yoqiladigan o'choq yongan.
+3412¦Torii¦Torii
+3413¦Gate¦Darvoza
+3414¦A gate without doors¦Eshiksiz darvoza
+3415¦The red gate marks the border between the ordinary world and a sacred place. It is customary to walk along the edge of the path, for the middle is for the gods. The Fushimi Inari shrine has more than ten thousand such gates, and each was somebody's gift.¦Qizil darvoza oddiy dunyo bilan muqaddas joy chegarasini belgilaydi. Yo'lak chetidan yurish odat: o'rtasi xudolar uchun. Fusimi Inari ibodatxonasida bunday darvozalar o'n mingdan ortiq va har birini kimdir hadya qilgan.
+3416¦Five-storey pagoda¦Besh qavatli pagoda
+3417¦Why does it not fall?¦Nega u yiqilmaydi?
+3418¦It stands without a single nail¦Bitta ham mixsiz turadi
+3419¦In fourteen centuries only two wooden pagodas in Japan have collapsed in earthquakes. The storeys are not fastened together and sway in different directions during a tremor, while a pillar hung inside like a pendulum dampens the shocks. Skyscrapers are built this way today.¦O'n to'rt asr ichida Yaponiyada zilziladan bor-yo'g'i ikkita yog'och pagoda qulagan. Qavatlari bir-biriga mahkamlanmagan va silkinishda har tomonga tebranadi, ichiga osilgan mayatnik-ustun esa zarbalarni so'ndiradi. Hozir osmono'par binolar shunday quriladi.
+3420¦DINOSAUR PARK¦DINOZAVRLAR BOG'I
+3421¦DANGER¦XAVFLI
+3422¦10,000 VOLTS¦10 000 VOLT
+3423¦Amber with a mosquito¦Chivinli qahrabo
+3424¦Where the park came from¦Bog' qayerdan paydo bo'lgan
+3425¦In the book and the film dinosaurs were brought back using blood from a mosquito stuck in resin. In life this will not work: DNA falls apart, and the oldest ever read is about two million years old. The insects themselves, though, are preserved in amber for 100 million years.¦Kitob va filmda dinozavrlar smolaga yopishgan chivin qonidan tiriltirilgan. Hayotda bunday bo'lmaydi: DNK parchalanadi, o'qilgan eng qadimgisi taxminan ikki million yoshda. Hasharotlarning o'zi esa qahraboda 100 million yil saqlanadi.
+3426¦Otter hunters' anchor¦Ovchilar langari
+3427¦Why the forest almost vanished¦Nega o'rmon yo'qolib ketishiga oz qolgan
+3428¦In the 18th and 19th centuries sea otters were almost wiped out for their fur. Without them sea urchins multiplied and ate the kelp down to nothing: the forests turned into bare “urchin barrens”.¦XVIII–XIX asrlarda kalanlar mo'ynasi uchun deyarli butunlay qirilgan. Ularsiz dengiz tipratikanlari ko'payib, laminariyani butunlay yeb bitirgan: o'rmonlar yalang'och “tipratikan cho'llari”ga aylangan.
+3429¦When the hunting was banned and the otters came back, so did the forest. A species on which everything rests is called a keystone species, like the stone at the top of an arch.¦Ov taqiqlanib, kalanlar qaytgach, o'rmon ham qaytdi. Hamma narsa unga tayanadigan turni olimlar kalit tur deyishadi — ark tepasidagi tosh kabi.
+3430¦You are swimming¦Siz suzyapsiz
+3431¦Look down and move forward to dive¦Sho'ng'ish uchun pastga qarab oldinga yuring
+3432¦To dive press C or look down, to surface press space¦Sho'ng'ish — C yoki pastga qarash, chiqish — probel
+3433¦Baikal¦Baykal
+3434¦1,642 metres to the bottom¦Tubigacha 1642 metr
+3435¦The deepest and oldest lake on Earth: it is about 25 million years old. It holds a fifth of all the unfrozen fresh water on the planet.¦Yerdagi eng chuqur va eng qadimiy ko'l: yoshi taxminan 25 million yil. Bu yerda sayyoradagi muzlamagan chuchuk suvning beshdan biri bor.
+3436¦The water is so clear that a white disc can be seen at a depth of forty metres: it is filtered by Epischura, a crustacean the size of a poppy seed. You can jump off the end of the pier and see for yourself.¦Suv shu qadar tiniqki, oq disk qirq metr chuqurlikda ham ko'rinadi: uni ko'knori donidek epishura qisqichbaqachasi filtrlaydi. Pirs uchidan sakrab, o'zingiz ko'rishingiz mumkin.
+3437¦Edge of the pier¦Pirs cheti
+3438¦You can dive in¦Sho'ng'ish mumkin
+3439¦Beaver lodge¦Qunduz kulbasi
+3440¦The entrance is under water¦Kirish — suv ostida
+3441¦A house with an underwater entrance¦Kirishi suv ostida bo'lgan uy
+3442¦Outside it is a pile of branches, inside a dry room with bedding. The only way in is to dive, so neither wolf nor wolverine will drop by. In winter steam from the air hole shows that the owners are at home.¦Tashqaridan — shox-shabba uyumi, ichida to'shamali quruq xona. Faqat sho'ng'ib kirish mumkin, shuning uchun na bo'ri, na rosomaxa mehmonga keladi. Qishda teshikdan chiqqan bug' egalari uydaligini bildiradi.
+3443¦Elephant bird egg¦Filqush tuxumi
+3444¦Aepyornis, extinct for about a thousand years¦Epiornis, taxminan ming yil oldin qirilgan
+3445¦The largest egg any bird has ever laid, with the volume of 150 hen's eggs. Bits of shell are still found in the sand in the south of Madagascar.¦Qush qo'ygan eng katta tuxum: hajmi 150 ta tovuq tuxumidek. Po'choqlarini Madagaskar janubidagi qumdan hozirgacha topishadi.
+3446¦Aepyornis itself was three metres tall and weighed up to 700 kilograms. Perhaps the stories about it grew into the legend of the Roc, the bird that carried elephants in its talons.¦Epiornisning o'zi uch metrli bo'lib, 700 kilogrammgacha kelgan. Ehtimol, u haqdagi hikoyalar changalida fil ko'targan Ruh qushi afsonasiga aylangandir.
+3447¦Listen through a stethoscope¦Stetoskop orqali eshiting
+3448¦Real recordings made by doctors¦Shifokorlarning haqiqiy yozuvlari
+3449¦The stethoscope was invented by the Frenchman René Laennec in 1816: he rolled a notebook into a tube and put it to a patient's chest. The sound was louder than with the bare ear. Press the buttons one by one and compare.¦Stetoskopni 1816-yilda fransuz Rene Laennek o'ylab topgan: daftarni naycha qilib o'rab, bemorning ko'kragiga qo'ygan. Tovush quloqning o'zidan ko'ra balandroq eshitilgan. Tugmalarni navbat bilan bosib, solishtiring.
+3450¦Heart at rest¦Tinch holatdagi yurak
+3451¦After a run¦Yugurgandan keyin
+3452¦Valve murmur¦Klapan shovqini
+3453¦Asthma wheeze¦Astmadagi hushtak
+3454¦Pneumonia¦Zotiljam
+3455¦Stethoscope¦Stetoskop
+3456¦Listen to the heart and lungs¦Yurak va o'pkani eshitish
+3457¦pulse¦puls
+3458¦breaths¦nafas
+3459¦MRI · slice¦MRT · kesim
+3460¦a living brain, layer by layer¦tirik miya, qatlam-baqatlam
+3461¦PHARMACY · 1886¦DORIXONA · 1886
+3462¦The circle of blood¦Qon aylanishi
+3463¦William Harvey proved that blood runs in a circle and that the heart pushes it.¦Uilyam Garvey isbotladi: qon aylana bo'ylab yuradi, uni yurak haydaydi.
+3464¦The first vaccination¦Birinchi emlash
+3465¦Edward Jenner gave a boy cowpox, and real smallpox did not touch him.¦Edvard Jenner bir bolaga sigir chechagini emladi — haqiqiysi unga yuqmadi.
+3466¦Surgery without pain¦Og'riqsiz operatsiya
+3467¦Ether anaesthesia: the patient fell asleep and woke up already cured.¦Efir narkozi: bemor uxlab qoldi va sog'aygan holda uyg'ondi.
+3468¦Wash your hands!¦Qo'lingizni yuving!
+3469¦Ignaz Semmelweis made doctors wash their hands, and deaths fell several times over.¦Ignats Zemmelveys shifokorlarni qo'l yuvishga majbur qildi va o'lim bir necha barobar kamaydi.
+3470¦Blood groups¦Qon guruhlari
+3471¦Karl Landsteiner worked out why some blood saves and other blood kills.¦Karl Landshteyner nega bir qon qutqarib, boshqasi halok qilishini tushundi.
+3472¦Insulin¦Insulin
+3473¦Fourteen-year-old Leonard Thompson was the first person saved by an insulin injection.¦O'n to'rt yoshli Leonard Tompson insulin ukoli qutqargan birinchi odam bo'ldi.
+3474¦A new heart¦Yangi yurak
+3475¦Christiaan Barnard was the first to transplant a heart from one person to another.¦Kristian Barnard ilk bor bir odamning yuragini boshqasiga ko'chirib o'tkazdi.
+3476¦Stupa¦Stupa
+3477¦Himalayas¦Himolay
+3478¦White turrets like this stand on the passes of Nepal and Tibet. The five colours of the flags stand for sky, wind, fire, water and earth: the wind is believed to carry the good wishes from the cloth all over the world.¦Bunday oq minorachalar Nepal va Tibet dovonlarida turadi. Bayroqchalarning besh rangi osmon, shamol, olov, suv va yerni bildiradi: shamol matodagi ezgu tilaklarni butun dunyoga taratadi deb ishoniladi.
+3479¦A pipe to the sky¦Osmonga quvur
+3480¦For the brave¦Jasurlar uchun
+3481¦Stand on top of the pipe and crouch: the C key, or the down arrow on a phone.¦Quvur ustiga chiqib cho'kkalang: C tugmasi, telefonda — pastga strelka.
+3482¦Climb in¦Kirish
+3483¦All the coins collected!¦Barcha tangalar yig'ildi!
+3484¦{0} of {1}¦{0} / {1}
+3485¦Coins¦Tangalar
+3486¦Flagpole¦Bayroq ustuni
+3487¦Lower the flag¦Bayroqni tushirish
+3488¦Level complete!¦Bosqich o'tildi!
+3489¦And the princess, as usual, is in another castle¦Malika esa, odatdagidek, boshqa qasrda
+3490¦Jump on the mushrooms and hit the blocks with your head¦Qo'ziqorinlarga sakrang va bloklarga boshingiz bilan uring
+3491¦Tree of Voices¦Ovozlar daraxti
+3492¦Sacred place¦Muqaddas joy
+3493¦Inspired by the film Avatar. The glowing threads keep the voices of ancestors: touch them and you can hear them. On Earth trees also “talk”, through the fungal threads over which they pass sugars and alarm signals.¦“Avatar” filmi asosida. Nurli iplar ajdodlar ovozini saqlaydi: tegsangiz, eshitish mumkin. Yerda ham daraxtlar “gaplashadi” — zamburug' tolalari orqali, ular bo'ylab shakar va xavf signallarini uzatadi.
+3494¦Touch¦Tegish
+3495¦Enter the Military Wing¦Harbiy korpusga kirish
+3496¦ANCIENT CITIES¦QADIMIY SHAHARLAR
+3497¦SAMARKAND¦SAMARQAND
+3498¦EGYPT¦MISR
+3499¦ROME¦RIM
+3500¦Enter the city¦Shaharga kirish
+3501¦YOKUBOV MUSEUM OF THE EARTH¦YOQUBOV NOMIDAGI YER MUZEYI
+3502¦lawn¦maysazor
+3503¦Antarctica¦Antarktika
+3504¦Polar station¦Qutb stansiyasi
+3505¦In 1983 Vostok Station measured −89.2 °C, the lowest air temperature on Earth. Under the station, almost four kilometres down, lies a lake that has not seen light for millions of years.¦1983-yilda “Vostok” stansiyasida −89,2 °C o'lchangan — Yerdagi eng past havo harorati. Stansiya ostida, deyarli to'rt kilometr chuqurlikda, millionlab yil yorug'lik ko'rmagan ko'l yotibdi.
+3506¦Amphorae¦Amforalar
+3507¦Ancient cargo¦Antik yuk
+3508¦Ships sink, but pottery remains: from the shape of an amphora archaeologists tell the city and the century. In time the cargo turns into a reef, and octopuses love living in the necks.¦Kemalar cho'kadi, sopol esa qoladi: amfora shakliga qarab arxeologlar shahar va asrni biladi. Vaqt o'tib yuk rifga aylanadi — bo'yinlarida sakkizoyoqlar yashashni yaxshi ko'radi.
+3509¦Shipwreck¦Cho'kkan kema
+3510¦A house with a thousand windows¦Ming derazali uy
+3511¦For a reef a shipwreck is a gift: in a few years sponges and corals cover the planks and iron, and moray eels and octopuses settle in the hold.¦Rif uchun kema halokati — sovg'a: bir necha yilda taxta va temirni shimgichlar va marjonlar qoplaydi, tryumga esa murenalar va sakkizoyoqlar joylashadi.
+3512¦So retired vessels are now cleaned of fuel and sunk on purpose to grow a new reef.¦Shuning uchun xizmatini o'tagan kemalar endi ataylab yoqilg'idan tozalanib, yangi rif o'sishi uchun cho'ktiriladi.
+3513¦Chest¦Sandiq
+3514¦Locked with a rusty lock¦Zanglagan qulf bilan berk
+3515¦The captain's chest¦Kapitan sandig'i
+3516¦The lock has rusted shut¦Qulf zanglab qolgan
+3517¦Something is clinking inside. Everyone who tried to open it heard an annoyed gurgle from under the lid: octopuses like cramped rooms with a door and shut them from the inside with a stone.¦Ichida nimadir jiringlaydi. Ochishga uringan har bir kishi qopqoq ostidan norozi biqirlashni eshitgan: sakkizoyoqlar eshikli tor xonalarni yaxshi ko'radi va ularni ichidan tosh bilan o'zi yopadi.
+3518¦Radar¦Radar
+3519¦An echo instead of eyes¦Ko'z o'rniga aks-sado
+3520¦The antenna sends out a short radio pulse and listens for the echo. The wave travels at the speed of light: if the answer comes back in a millisecond, the target is 150 kilometres away.¦Antenna qisqa radioimpuls yuborib, aks-sadoni tinglaydi. To'lqin yorug'lik tezligida uchadi: javob bir millisoniyada kelsa, nishongacha 150 kilometr.
+3521¦A stealth aircraft reflects the wave too, only off to the side, like a tilted mirror. And bats have used the same trick for millions of years, but with sound.¦“Ko'rinmas” samolyot ham to'lqinni qaytaradi, faqat og'dirilgan ko'zgudek chetga. Ko'rshapalak esa bu usuldan millionlab yildan beri tovush bilan foydalanadi.
+3522¦Control panel¦Pult
+3523¦Launch the fireworks¦Mushak otish
+3524¦Rockets away!¦Raketalar osmonga!
+3525¦The most peaceful thing gunpowder can do: it was invented in China for festivals and medicine¦Poroxning eng tinch ishi: uni Xitoyda bayramlar va dorilar uchun o'ylab topishgan
+3526¦grass¦o't
+3527¦stones¦toshlar
+3528¦SUMMER¦YOZ
+3529¦EQUINOX¦TENG KUNLIK
+3530¦WINTER¦QISH
+3531¦Afrasiab¦Afrosiyob
+3532¦ancient Samarkand¦qadimgi Samarqand
+3533¦Hobbit hole¦Xobbit uyasi
+3534¦With a round door, like all respectable hobbits have¦Barcha munosib xobbitlarnikidek dumaloq eshikli
+3535¦Inspired by The Lord of the Rings. A house under a hill is no invention: for centuries people in Iceland and Norway lived in turf-roofed dugouts. Earth keeps the warmth in winter and the cool in summer.¦“Uzuklar hukmdori” asosida. Tepalik ostidagi uy to'qima emas: Islandiya va Norvegiyada asrlar davomida tomi chimli yerto'lalarda yashashgan. Yer qishda issiqni, yozda salqinni saqlaydi.
+3536¦Knock¦Taqillatish
+3537¦Heart of the Mountain¦Tog' yuragi
+3538¦The gem of the Lonely Mountain¦Yolg'iz tog' javohiri
+3539¦Inspired by The Hobbit. A gem that glows by itself. It happens in nature: some fluorite crystals glow after heating or sunlight. That is where the word “fluorescence” comes from.¦“Xobbit” asosida. O'zi nur sochadigan javohir. Tabiatda bunday bo'ladi: ba'zi flyuorit kristallari qizdirilgach yoki quyoshda turgach nurlanadi. “Flyuoressensiya” so'zi ham shundan.
+3540¦Pick up¦Qo'lga olish
+3541¦A table in the open air¦Ochiq osmon ostidagi stol
+3542¦Second breakfast¦Ikkinchi nonushta
+3543¦On a halfling's timetable¦Pakanaxon jadvali bo'yicha
+3544¦Breakfast, second breakfast, elevenses, luncheon, afternoon tea, dinner and supper. That is a lot, but just try carrying a ring across half the world on an empty stomach.¦Nonushta, ikkinchi nonushta, o'n birdagi choy, tushlik, peshin choyi, kechki ovqat va kech kechki ovqat. Ko'p — lekin och qoringa uzukni yarim dunyo osha olib borib ko'ring-chi.
+3545¦The Ring¦Uzuk
+3546¦Put on¦Taqish
+3547¦You have become invisible¦Siz ko'rinmas bo'ldingiz
+3548¦The world of shadows will let you go in a few seconds¦Soyalar olami bir necha soniyada qo'yib yuboradi
+3549¦Control tower¦Dispetcher minorasi
+3550¦Who is in charge of the sky¦Osmonda kim boshliq
+3551¦The controller keeps planes apart by height and time. All the world's pilots talk to them in one language and in the same set phrases, so as not to make a mistake.¦Dispetcher samolyotlarni balandlik va vaqt bo'yicha ajratadi. Dunyoning barcha uchuvchilari adashmaslik uchun u bilan bir tilda va bir xil iboralar bilan gaplashadi.
+3552¦Letters are spoken as words: Alfa, Bravo, Charlie. That way B is not mistaken for P even through the noise.¦Harflar so'z bilan aytiladi: “Alfa”, “Bravo”, “Charli”. Shunda “B” shovqinda ham “P” bilan adashmaydi.
+3553¦Speed 7.66 km/s¦Tezlik 7,66 km/s
+3554¦Orbit: 92 minutes¦Aylanish: 92 daqiqa
+3555¦Sounds of the Earth¦Yer tovushlari
+3556¦Gravity here is six times weaker. Jump!¦Bu yerda tortishish olti barobar kuchsiz. Sakrang!
+3557¦Stone figure¦Tosh haykal
+3558¦Cumans, 11th–13th centuries¦Qipchoqlar, XI–XIII asrlar
+3559¦Nomads set such statues on burial mounds in memory of their ancestors. The figure holds a vessel in its hands. Hundreds of them still stand in the steppes from Mongolia to the Danube.¦Ko'chmanchilar bunday haykallarni ajdodlar xotirasi uchun qo'rg'onlarga qo'ygan. Haykal qo'lida idish ushlab turadi. Yuzlab shundaylari Mo'g'ulistondan Dunaygacha bo'lgan dashtlarda hozirgacha turibdi.
+3560¦Yurt¦O'tov
+3561¦The home of the steppe¦Dasht uyi
+3562¦A home that can be put up in an hour and carried away on two camels. Felt keeps the warmth in frost and the cool in heat, and through the round opening at the top the smoke goes out and the sun tells the time.¦Bir soatda yig'ib, ikki tuyada olib ketsa bo'ladigan uy. Kigiz sovuqda issiqni, jaziramada salqinni saqlaydi, tepadagi dumaloq tuynukdan — chang'aroqdan esa tutun chiqadi va quyoshga qarab vaqt bilinadi.
+3563¦Raised storehouse¦Labaz
+3564¦The taiga larder¦Tayga ombori
+3565¦Hunters hide supplies in a hut on tall posts so that a bear cannot reach them. Some believe this is where the fairy-tale hut on chicken legs came from.¦Ovchilar oziq-ovqatni ayiq yetolmasligi uchun baland ustunlardagi uychaga yashiradi. Kimdir ertakdagi tovuq oyoqli kulba aynan shundan paydo bo'lgan deb hisoblaydi.
+3566¦Lamp post¦Chiroq ustuni
+3567¦In the middle of a forest?¦O'rmon o'rtasida-ya?
+3568¦Nobody knows how it got here¦Bu yerga qayerdan kelgani noma'lum
+3569¦It is always lit, and no wires lead to it. The keeper swears the post grew here by itself, like a tree.¦Doim yonib turadi, unga sim tortilmagan. Qorovulning aytishicha, ustun daraxtdek o'zi o'sib chiqqan.
+3570¦If someone with an umbrella and parcels walks by, say hello. And if you find a wardrobe nearby, please close its door: there is a draught.¦Yonidan soyabon va tugunlar ko'targan kimdir o'tsa — salomlashing. Yaqin atrofda kiyim javoni topsangiz, iltimos, eshigini yopib qo'ying: shamol kiryapti.
+3571¦A domed house¦Gumbazli uy
+3572¦As in real Tunisia¦Haqiqiy Tunisdagidek
+3573¦Inspired by Star Wars. Whitewashed domes and pit houses were invented by the Berbers: thick clay walls stay cool by day. The house where the film was shot in 1976 is a working hotel in Matmata.¦“Yulduzlar jangi” asosida. Oqlangan gumbazlar va chuqur uylarni barbarlar o'ylab topgan: loydan qalin devorlar kunduzi salqin turadi. 1976-yilda film olingan uy — Matmatadagi ishlab turgan mehmonxona.
+3574¦Moisture vaporator¦Namlik yig'gich
+3575¦Water from the air¦Havodan suv
+3576¦Inspired by Star Wars. Such a thing is not fantasy: in the dry mountains of Chile and Morocco nets collect fog, and a single one gives up to a hundred litres of water a day.¦“Yulduzlar jangi” asosida. Bunday narsa fantastika emas: Chili va Marokashning qurg'oqchil tog'larida to'rlar tuman yig'adi, bittasi kuniga yuz litrgacha suv beradi.
+3577¦Hovering speeder¦Havodagi spider
+3578¦Wheels? What wheels?¦G'ildirak? Qanaqa g'ildirak?
+3579¦Inspired by Star Wars. In the film the hovering was done with mirrors under the body and a little three-wheeled car. Today only magnetic levitation trains travel without wheels.¦“Yulduzlar jangi” asosida. Filmda havoda suzishni tubidagi ko'zgular va uch g'ildirakli mashinacha bilan ko'rsatishgan. Hozir g'ildiraksiz faqat magnit yostiqli poyezdlar yuradi.
+3580¦Beep-boop!¦Bip-bup!
+3581¦Fweee-ip?¦Fyuu-ip?
+3582¦Weee-oop.¦Viii-up.
+3583¦Trrr-beep!¦Tr-r-r-bip!
+3584¦The sand is slipping away underfoot¦Oyoq ostidan qum sirg'alyapti
+3585¦Better step back from the pit¦Chuqurdan uzoqroq turgan ma'qul
+3586¦Skeleton of a desert dragon¦Cho'l ajdari skeleti
+3587¦19 metres long¦Uzunligi 19 metr
+3588¦Inspired by Star Wars. The prop makers left a similar skeleton right there in the Tunisian desert, and pieces of it were found for decades.¦“Yulduzlar jangi” asosida. Rekvizitchilar shunga o'xshash skeletni Tunis cho'lida qoldirib ketgan, uning bo'laklari yana o'nlab yil topilgan.
+3589¦Tracks in single file¦Bir qator izlar
+3590¦How many were there?¦Ular nechta edi?
+3591¦Inspired by Star Wars. The Sand People walk in single file, each in the other's footsteps, to hide their numbers. Wolves do the same in deep snow, but not out of cunning: it is simply easier to walk.¦“Yulduzlar jangi” asosida. Qum xalqi sonini yashirish uchun bir qator bo'lib, izma-iz yuradi. Bo'rilar ham qalin qorda shunday qiladi, lekin ayyorlikdan emas: shunday yurish osonroq.
+3592¦Take a closer look¦Ko'zdan kechirish
+3593¦B·1834¦B·1834
+3594¦Dear visitor!¦Aziz mehmon!
+3595¦This letter was struck¦Bu harfni temir
+3596¦by an iron type bar.¦richagcha urgan.
+3597¦It cannot be erased,¦Uni o'chirib bo'lmaydi,
+3598¦so people thought¦shuning uchun yozishdan
+3599¦longer than they typed.¦ko'ra ko'proq o'ylashgan.
+3600¦Chum¦Chum
+3601¦The home of reindeer herders¦Bug'uchilar uyi
+3602¦The Nenets and Dolgans still follow the reindeer today. A chum of poles and hides goes up in half an hour, with the entrance turned away from the wind. Inside, in −40 frost, you can sit in your shirt.¦Nenets va dolganlar bugun ham bug'ular ortidan ko'chib yuradi. Xoda va teridan chum yarim soatda tiklanadi, kirishi shamolga teskari qaratiladi. −40 sovuqda ichida ko'ylakda o'tirish mumkin.
+3603¦River of lava¦Lava daryosi
+3604¦1,150 degrees¦1150 daraja
+3605¦The basalt lava of Kamchatka is so runny that it can outpace a walker. On top it cools quickly and darkens, while under the crust it flows red-hot.¦Kamchatkaning bazalt lavasi shu qadar suyuqki, piyodadan o'zib ketishi mumkin. Usti tez soviydi va qorayadi, qobiq ostida esa cho'g'dek oqadi.
+3606¦Colour tells the temperature: dark red is about 700 °C, orange 900, and yellow more than a thousand.¦Rangi haroratni bildiradi: to'q qizil — taxminan 700 °C, to'q sariq — 900, sariq — mingdan ortiq.
+3607¦Do not come close¦Yaqinlashmang
+3608¦Rainbow lake¦Kamalak ko'l
+3609¦A living palette¦Tirik palitra
+3610¦The colour of the rings is bacteria. Each kind likes its own temperature: in the centre it is close to 90 degrees, almost nothing lives there and the water is pure blue; then come green, yellow and, at the coolest edge, orange ones.¦Halqalarning rangi — bu bakteriyalar. Har biriga o'z harorati yoqadi: markazda 90 darajaga yaqin, u yerda deyarli hech kim yashamaydi va suv tiniq ko'k; keyin yashil, sariq va eng salqin chetida to'q sariqlar keladi.
+3611¦In a spring like this a microbe was found whose protein made PCR tests possible.¦Shunday buloqda oqsili PZR testlarini mumkin qilgan mikrob topilgan.
+3612¦Why is it coloured?¦Nega u rangli?
+3613¦Velikan Geyser¦“Velikan” geyzeri
+3614¦It wakes up every minute and a half¦Har bir yarim daqiqada uyg'onadi
+3615¦Underground is a long narrow channel of water heated above a hundred degrees: the pressure of the water above keeps it from boiling. As soon as the top layer splashes out, everything below turns to steam in an instant.¦Yer ostida — yuz darajadan issiq suvli uzun tor kanal: qaynashiga tepadagi suv ustunining bosimi yo'l qo'ymaydi. Ustki qatlam sachrab chiqishi bilan pastdagi hamma narsa bir zumda bug'ga aylanadi.
+3616¦The real Valley of Geysers in Kamchatka has more than twenty of them, and each keeps its own timetable.¦Kamchatkadagi haqiqiy Geyzerlar vodiysida ular yigirmadan ortiq va har birining o'z jadvali bor.
+3617¦Wait for the eruption¦Otilishini kutish
+3618¦Basalt columns¦Bazalt ustunlar
+3619¦Lava that cooled the right way¦To'g'ri sovigan lava
+3620¦When a thick layer of lava cools slowly, it shrinks and cracks in an even hexagonal net, like a honeycomb. The cracks run deep, and the result is columns that look as if they were turned on a lathe.¦Lavaning qalin qatlami sekin soviganda qisqaradi va asalari katagidek tekis oltiburchak to'r bo'lib yoriladi. Yoriqlar ichkariga ketadi — natijada dastgohda yo'nilgandek ustunlar hosil bo'ladi.
+3621¦// steep slopes: the texture is projected from the side¦// steep slopes: the texture is projected from the side

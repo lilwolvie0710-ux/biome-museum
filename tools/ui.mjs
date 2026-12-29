@@ -6,7 +6,7 @@ const save = { seen: Object.fromEntries([...new Set(Object.values(cen).flat())].
 const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), c = await b.newContext(V), p = await c.newPage(), E = []; p.setDefaultTimeout(60000);
 p.on('pageerror', e => E.push('ERR ' + (e.stack || e.message).slice(0, 400))); p.on('response', r => { if (r.status() >= 400) E.push(r.status() + ' ' + r.url().slice(-50)); });
 await p.addInitScript(s => { if (!localStorage.getItem('museum-of-biomes-1')) localStorage.setItem('museum-of-biomes-1', s); }, JSON.stringify(save));
-await p.goto((process.env.URL || 'http://127.0.0.1:5173/') + (list.startsWith('title') ? '?q=low' : `?hall=${hall}&q=low&ui`)); const F = [], dir = fs.mkdtempSync('/tmp/ui-'); let n = 0;
+await p.goto((process.env.URL || 'http://127.0.0.1:5174/') + (list.startsWith('title') ? '?q=low' : `?hall=${hall}&q=low&ui&lang=${process.env.L || 'ru'}`)); const F = [], dir = fs.mkdtempSync('/tmp/ui-'); let n = 0;
 const shot = async () => { const f = `${dir}/${n++}.png`; await p.screenshot({ path: f }); F.push(f); };
 if (list.startsWith('title')) { await p.waitForFunction(() => window.__museum?.state === 'title', null, { timeout: 60000 }); await p.waitForTimeout(1500); await shot(); } else {
   await p.waitForFunction(() => window.ready, null, { timeout: 60000 }); await p.evaluate(() => { document.querySelector('#dev')?.remove(); });
