@@ -80,6 +80,7 @@ export class Audio {
     if (S.stream) { const g = this.gain(0), n = []; for (const [f, q, v] of [[600, 1.2, .8], [1500, 1.6, .5], [2900, 2, .28]]) { const s = this.src('white'), x = this.filt('bandpass', f, q), m = this.gain(v); this.chain(s, x, m, g); const a = this.lfo(rr(.5, 1.6), f * .22, x.frequency), b = this.lfo(rr(1, 3), v * .4, m.gain); s.start(); n.push(s, a, b); } g.connect(this.amb); L(g, ...n); fade(g, S.stream * .16); }
     if (S.surf) { const s = this.src('pink'), f = this.filt('lowpass', 900, .5), m = this.gain(.5), g = this.gain(0); this.chain(s, f, m, g, this.amb); const a = this.lfo(.12, .45, m.gain), b = this.lfo(.12, 500, f.frequency); s.start(); L(g, s, a, b); fade(g, S.surf * .5); }
     if (S.rain) { const s = this.src('white'), f = this.filt('highpass', 1400, .4), s2 = this.src('brown'), g = this.gain(0); this.chain(s, f, this.gain(.35), g); this.chain(s2, this.gain(.5), g); g.connect(this.amb); s.start(); s2.start(); L(g, s, s2); fade(g, S.rain * .22); }
+    if (S.rumble) { const s = this.src('brown'), f = this.filt('lowpass', 95, .9), m = this.gain(.6), g = this.gain(0); this.chain(s, f, m, g, this.amb); const a = this.lfo(.07, .4, m.gain); s.start(); L(g, s, a); fade(g, S.rumble * 1.6); }
     if (S.under) { const s = this.src('brown'), f = this.filt('lowpass', S.under > 1 ? 160 : 340, .8), g = this.gain(0); this.chain(s, f, g, this.amb); const a = this.lfo(.08, 90, f.frequency); s.start(); L(g, s, a); fade(g, Math.min(1, S.under) * .5); }
     if (S.fire) { const s = this.src('pink'), f = this.filt('bandpass', 520, .6), g = this.gain(0); this.chain(s, f, g, this.amb); s.start(); L(g, s); fade(g, S.fire * .3); }
     if (S.hum) { const g = this.gain(0), n = []; for (const f of [55, 82.4, 110.3]) { const o = c.createOscillator(); o.type = 'triangle'; o.frequency.value = f * (S.humF || 1); const m = this.gain(.3); this.chain(o, m, g); n.push(o, this.lfo(rr(.05, .15), .15, m.gain)); o.start(); } g.connect(this.amb); L(g, ...n); fade(g, S.hum * .22); }
@@ -126,6 +127,8 @@ export class Audio {
     if (SYN[w.s]) { const o = this.gain(w.v || 1); o.connect(this.at3(pos, w.far || 4.5)); an?.call(SYN[w.s](this, o, T)); return; }
     const e = await this.clip(w.s); if (!e || this.c.currentTime - T > 2.5) return; const k = (w.r || 1) * rr(.97, 1.03), p = this.at3(pos, w.far || 4.5); this.on.push(Object.assign(this.play(e.b, p, w.v || 1, k), { who, p, pos })); an?.call(e.b.duration / k, e.env, k);
   }
+  /** Громкое событие в зале: гейзер, разряд, выстрел требушета. */
+  event(k, pos) { const c = this.c; if (!c || c.state !== 'running') return; const o = this.at3(pos, k === 'treb' ? 14 : 9); SYN[k]?.(this, o, c.currentTime); }
   // ------------------------------------------------------------- интерфейс и шаги
   step(s, run) {
     if (!this.c) return; const v = (run ? .15 : .09) * rr(.8, 1.2);
@@ -140,6 +143,9 @@ export class Audio {
 }
 /** Голоса, которых в природе нет. Возвращают длительность. */
 const SYN = {
+  tesla(A, o, T) { let t = 0; while (t < 2.9) { const d = rr(.05, .32), g = A.gain(rr(.5, 1)); g.connect(o); A.tone({ type: 'sawtooth', fr: [[0, rr(96, 124)], [d, rr(90, 130)]], dur: d, vol: .22, at: .002, rel: .02, out: g, t0: T + t, q: ['highpass', 700, .6] }); for (let i = 0; i < d * 90; i++) A.hiss({ type: 'highpass', f: rr(1800, 5200), q: .8, dur: rr(.004, .02), vol: rr(.1, .55), at: .001, out: g, t0: T + t + R() * d }); t += d + rr(.01, .09); } return t; },
+  geyser(A, o, T) { A.hiss({ kind: 'brown', type: 'lowpass', f: 420, f1: 130, dur: 14, vol: 1.1, at: 1.2, out: o }); A.hiss({ kind: 'pink', f: 700, f1: 2400, q: .4, dur: 13, vol: .55, at: 1.6, out: o }); A.hiss({ type: 'highpass', f: 2600, q: .4, dur: 12, vol: .13, at: 2.2, out: o }); return 14; },
+  treb(A, o, T) { for (let i = 0; i < 7; i++) A.tone({ type: 'sawtooth', fr: [[0, rr(150, 230)], [.05, rr(80, 120)]], dur: .06, vol: .12, out: o, t0: T + i * .06, q: ['bandpass', rr(500, 900), 5] }); A.hiss({ kind: 'pink', f: 300, f1: 1300, q: .8, dur: .75, vol: .55, at: .4, out: o, t0: T + .1 }); A.tone({ fr: [[0, 92], [.3, 38]], dur: .5, vol: .9, at: .004, out: o, t0: T + .62 }); A.hiss({ kind: 'brown', type: 'lowpass', f: 700, f1: 90, dur: .5, vol: .7, out: o, t0: T + .62 }); return 1.4; },
   ent(A, o) { for (let i = 0; i < 4; i++) A.growl(o, { f: [62, 78, 55], dur: 1.1, vol: .5, form: [200, 460], trem: 9, noise: .25, t: i }); return 4.2; },
   droid(A, o, T) { let t = 0; for (let i = 0; i < 9; i++) { const f = rr(500, 2600), d = rr(.05, .2); A.tone({ type: pick(['sine', 'square']), fr: [[0, f], [d, f * rr(.5, 2)]], dur: d, vol: .18, out: o, t0: T + t }); t += d + rr(0, .05); } return t; },
   shroom(A, o, T) { for (let i = 0; i < 3; i++) A.growl(o, { f: [150, 210, 130], dur: .24, vol: .4, form: [500, 1100], trem: 30, noise: .3, t: i * .3, at: .03 }); return 1; },

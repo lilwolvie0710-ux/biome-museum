@@ -13,7 +13,7 @@ export default {
   sun: { dir: [.62, .40, .36], col: '#fff6e8', i: 4.4 }, amb: { sky: '#8a94a8', gr: '#6c6862', i: .62 }, sky: { top: '#000002', mid: '#020308', hor: '#05060c', bot: '#2a2826', cloud: 0, stars: 1.7, sunI: 14, sunR: .012, halo: .25 }, envGround: '#8a867e',
   fog: { d: .0001, h: .01, col: '#0a0a0e', max: .2 }, wind: [0, 0, 0, 0], exposure: .8, look: { bloom: .6, thr: 1.2, sat: 1.05, con: 1.08, vig: .3 },
   ground: { layers: [{ t: 'snow', size: 2.4, tint: '#8c8a86', rough: 1.4, bump: 1.6 }, { t: 'gravel', size: 2.2, tint: '#a8a8aa' }, { t: 'sand', size: 2.8, tint: '#d8763e' }, { t: 'gravel', size: 2.2, tint: '#b86238' }], w: (x, z, y, sl) => { const m = mars(x, z) < 0, n = noise(x * .3, z * .3), k = noise(x * .8 + 5, z * .8); return m ? [0, 0, 2, Math.max(0, .5 + k)] : [2, Math.max(0, -.1 + n * .9 + sl * 5), 0, 0]; } },
-  sound: { hum: .12, humF: .8, life: [['radio_moon', .45]], every: 16, bed: 'deep', reverb: .12 }, voice: 1,
+  sound: { hum: .12, humF: .8, life: [['apollo_day', .45]], every: 16, bed: 'deep', reverb: .12 }, voice: 1,
   async build(h) {
     const r = h.r, conc = await h.tex('concrete2');
     { // Земля в небе: свой глобус, день и ночь

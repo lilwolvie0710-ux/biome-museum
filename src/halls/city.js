@@ -11,7 +11,7 @@ export default {
   sky: { top: '#070a18', mid: '#141a34', hor: '#4a3a4e', bot: '#1a1626', cloud: .55, cloudSharp: .3, cloudA: '#5a4a5c', cloudB: '#141626', stars: .5, moon: [-.35, .55, -.6, .035], moonI: 2.4, sunI: 0, halo: .2 }, envGround: '#1a1a24',
   fog: { d: .012, h: .05, col: '#2c2a44', sun: '#5a5a80', max: .9 }, wind: [.5, .5, .2, .7], exposure: 1.05, look: { bloom: 1.05, thr: .85, shafts: 0, sat: 1.12, vig: .35, con: 1.04 },
   ground: { layers: [{ t: 'asphalt', size: 3, tint: '#8a8c98' }, { t: 'cobble', size: 2.4, tint: '#a8a4a8' }, { t: 'meadow', size: 2.4, tint: '#8a9a78' }, { t: 'gravel', size: 2, tint: '#a8a090' }], w: (x, z, y, sl, h) => { const c = curb(x, z), p = park(x, z) ? 1 : 0; return [(1 - c) * 2, c * (1 - p) * 2, p * 2 * (1 - ss(.3, -.3, h.pathD(x, z))), p * ss(.3, -.3, h.pathD(x, z)) * 3]; } },
-  sound: { wind: .08, loop: [['traffic', .32]], life: [['cat', .4], ['owl', .15], ['subway', .3], ['siren', .22], ['carhorn', .25], ['raccoon', .3], ['pigeon', .3]], every: 7, bed: 'night', reverb: .35 }, voice: 1,
+  sound: { wind: .08, loop: [['traffic', .32]], life: [['cat', .4], ['tawny', .12], ['subway', .3], ['siren', .22], ['carhorn', .25], ['pigeon', .3]], every: 7, bed: 'night', reverb: .35 }, voice: 1,
   async build(h) {
     const R = h.r, tx = {}; for (const n of ['brick', 'concrete2', 'plaster', 'planks', 'corrugated', 'cobble']) tx[n] = await h.tex(n); const neonG = [], glow = [];
     { // дома: кирпич и штукатурка, окна с занавесками и светом

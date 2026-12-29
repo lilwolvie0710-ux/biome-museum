@@ -11,7 +11,7 @@ export default {
   sky: { top: '#a8c4cc', mid: '#ccdcdc', hor: '#e4ecea', bot: '#a8bcb0', cloud: .85, cloudSharp: .2, sunI: 4, halo: 2.4 }, envGround: '#46583a',
   fog: { d: .026, h: .07, y: -1, col: '#d0dedb', sun: '#fff0d4', max: .97 }, wind: [.6, .8, .22, .8], exposure: .76, look: { bloom: .75, shafts: .35, sat: 1.16, vig: .32 },
   ground: { layers: [{ t: 'moss', size: 2.4 }, { t: 'jungle', size: 2.4 }, { t: 'mud', size: 2.6 }, { t: 'rock_dark', size: 3.4, tint: '#c8d0c0' }], w: (x, z, y, sl, h) => { const n = fbm(x * .16, z * .16, 3), p = h.pathD(x, z); return [1 + ss(.0, .4, n) * .5, ss(-.2, .3, -n), ss(.4, -.5, p + n * .4) * 1.6, ss(.34, .7, sl) * 2.4 + ss(-1.2, -2.0, y) * 1.8]; } },
-  sound: { stream: .55, drip: .35, wind: .15, life: [['quetzal', .45], ['toucan', .3], ['howler', .22], ['bellbird', .4], ['solitaire', .5], ['hummingbird', .3], ['frog_tink', .4]], every: 5, bed: 'forest' }, voice: 1,
+  sound: { stream: .55, drip: .35, wind: .15, life: [['quetzal', .45], ['toucan', .3], ['howler', .22], ['piha', .3], ['solitaire', .5], ['hummingbird', .3], ['treefrog', .4]], every: 5, bed: 'forest' }, voice: 1,
   async build(h) {
     const R = h.r, land = (x, z) => rav(x, z) > 5.4 && h.pathD(x, z) > .9, S = { col: '#6f8f34', amt: .72, soft: .3 }, slope = (x, z) => rav(x, z) > 3 && rav(x, z) < 7;
     // стволы во мху, на ветвях сады

@@ -13,7 +13,7 @@ export default {
   sky: { top: '#3c4a70', mid: '#8a8ca4', hor: '#e8b89c', bot: '#6a5a58', cloud: .62, cloudScale: .9, cloudSharp: .3, cloudA: '#f0dcd0', cloudB: '#5a5468', sunI: 6, halo: 1.2, ridge: [.08, .012, 0, 0], ridgeC: '#5c5868', ridgeC2: '#6f6874', ridgeSnow: 1 }, envGround: '#3a3030',
   fog: { d: .0085, h: .04, col: '#c0a8a4', sun: '#ffcfa8', max: .88 }, wind: [.8, .3, .4, 1], exposure: .78, look: { bloom: .85, shafts: .15, sat: 1.12, vig: .3 },
   ground: { layers: [{ t: 'rock_dark', size: 3, tint: '#8a848a' }, { t: 'gravel', size: 2.4, tint: '#7a7074' }, { t: 'moss', size: 2.4, tint: '#d0dc90' }, { t: 'mud', size: 2.6, tint: '#f0b070' }], w: (x, z, y, sl, h) => { const n = fbm(x * .13, z * .13, 3), l = Math.abs(x - lavX(z)), p = h.pathD(x, z), q = pd(x, z), g = Math.hypot(x - GEY[0], z - GEY[1]); return [1 + ss(5, 2.5, l) * 3, ss(.5, -.6, p + n * .5) * 2 + ss(6, 3, Math.abs(z - rivZ(x))) * 1.5, ss(-.02, .24, n) * ss(6, 11, l) * ss(1.3, 1.8, q) * ss(3, 6, g) * 1.9, ss(1.6, 1.0, q + n * .3) * 2.6 + ss(4.4, 2, g + n * 2) * 2]; } },
-  sound: { wind: .30, stream: .16, rumble: .35, life: [['bear', .14], ['sea_eagle', .3], ['puffin', .35], ['thunder', .12]], every: 8, bed: 'cold' }, voice: 1,
+  sound: { wind: .30, stream: .16, rumble: .35, life: [['brown_bear', .14], ['sea_eagle', .3], ['puffin', .35], ['thunder', .12]], every: 8, bed: 'cold' }, voice: 1,
   async build(h) {
     h.wetLimit = -.55; const R = h.r, cold = (x, z) => Math.abs(x - lavX(z)) > 6 && pd(x, z) > 1.7 && Math.hypot(x - GEY[0], z - GEY[1]) > 5 && Math.abs(z - rivZ(x)) > 4.4, MS = { col: '#8a9a48', amt: .55, soft: .35 }, vis = [];
     { // лавовая река: корка трескается и плывёт

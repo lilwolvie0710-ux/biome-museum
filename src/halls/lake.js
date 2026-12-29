@@ -14,7 +14,7 @@ export default {
   sky: { top: '#2a68b8', mid: '#86bce4', hor: '#dceaf0', bot: '#7a98a0', cloud: .50, cloudScale: 1.0, cloudSharp: .32, sunI: 8, halo: .8, ridge: [.13, .009, 0, 0], ridgeC: '#5f7f9c', ridgeC2: '#82a0b8', ridgeSnow: 1 }, envGround: '#4f6a68',
   fog: { d: .0052, h: .04, col: '#c8dce6', sun: '#fff0d8', max: .86 }, wind: [.7, .5, .3, .9], caus: 0, causY: 0, exposure: .68, look: { bloom: .5, shafts: .22, sat: 1.12 },
   ground: { caus: 1, layers: [{ t: 'meadow', size: 2.6 }, { t: 'needles', size: 2.6 }, { t: 'gravel', size: 2.4, tint: '#e8e6e0' }, { t: 'rock', size: 3.4 }], w: (x, z, y, sl, h) => { const d = z - shoreZ(x), n = fbm(x * .14, z * .14, 3), p = h.pathD(x, z); return [ss(3, 6, d + n * 4) * 1.4, ss(.0, .34, n) * ss(4, 8, d) * 1.5, ss(5.5, 3, d + n * 3) * 1.6 + ss(.3, -.4, p) * 1.6, ss(.3, .55, sl) * 2 + ss(-3, -7, y) * ss(-.1, .3, n) * 1.6]; } },
-  sound: { waves: .22, wind: .18, life: [['cuckoo', .35], ['mallard', .4], ['nuthatch', .3], ['woodpecker', .15], ['gull', .25], ['seal', .2]], every: 6.5, bed: 'forest' }, voice: 1,
+  sound: { waves: .22, wind: .18, life: [['cuckoo', .35], ['mallard', .4], ['chaffinch', .3], ['woodpecker', .15], ['gull', .25], ['seal', .2]], every: 6.5, bed: 'forest' }, voice: 1,
   async build(h) {
     h.wetLimit = -.12; const R = h.r, land = (x, z) => z - shoreZ(x) > 5 && h.pathD(x, z) > 1.4, up = (x, z) => z - shoreZ(x) > 1.6, deep = (x, z) => h0(x, z) < -2.2, h0 = h.h.bind(h), S = { col: '#6f8a3c', amt: .5, soft: .35 }; h.above = []; h.below = [];
     await Promise.all([

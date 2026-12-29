@@ -11,7 +11,7 @@ export default {
   sky: { top: '#2268b8', mid: '#74b4e0', hor: '#d4ecf2', bot: '#5a9aa8', cloud: .46, cloudScale: 1.2, cloudSharp: .35, sunI: 9, halo: .9, ridge: [.05, .010, 0, 0], ridgeC: '#6a8f98', ridgeC2: '#557a80' }, envGround: '#6a7a74',
   fog: { d: .0042, h: .04, col: '#cfe6ec', sun: '#fff0d4', max: .85 }, wind: [.9, .4, .6, 1.1], exposure: .68, look: { bloom: .5, shafts: .15, sat: 1.12 },
   ground: { layers: [{ t: 'sand', size: 3, tint: '#fff2dc' }, { t: 'rock_dark', size: 3, tint: '#7a7478' }, { t: 'dirt', size: 3, tint: '#d8b090' }, { t: 'sand_sea', size: 3 }], w: (x, z, y, sl) => { const n = fbm(x * .15, z * .15, 3), d = x - shoreX(z); return [1.1, lava(x, z) * 5 + ss(.28, .5, sl) * 2 + ss(.28, .46, n) * 1.2, ss(-7, -12, d + n * 5) * 2.2, ss(-2, 1, d) * 1.6]; } },
-  sound: { waves: .55, wind: .28, life: [['sea_lion', .6], ['finch', .5], ['frigate', .35], ['gull', .2], ['mocking', .4]], every: 5.5, bed: 'sea' }, voice: 1,
+  sound: { waves: .55, wind: .28, life: [['sea_lion', .6], ['gull', .2]], every: 5.5, bed: 'sea' }, voice: 1,
   async build(h) {
     h.wetLimit = -.55; const R = h.r, up = (x, z) => x - shoreX(z) < -7 && lava(x, z) < .1, rk = await h.tex('rock_dark'), dark = '#6a666c';
     const op = [2, 5, 9].map(s => cactusGeo('opuntia', s)), cm = surfMat(null, { rough: .7, id: 'cact' }), bark = await h.tex('bark_pine');

@@ -12,7 +12,7 @@ export default {
   paths: [], sun: { dir: [.52, .62, .42], col: '#fff0d4', i: 3.4 }, amb: { sky: '#bcd6f4', gr: '#8a7c60', i: 1.4 }, sky: { top: '#2a6cc4', mid: '#86b8e8', hor: '#e2ecf0', cloud: .5, ridge: [.10, .035, 0, 0], ridgeC: '#8aa4b0', ridgeC2: '#6f8c86' }, envGround: '#8a8070',
   fog: { d: .0035, h: .04, col: '#d0dfe8' }, wind: [.6, .5, .25, .8], exposure: .92, look: { bloom: .5 },
   ground: { layers: [{ t: 'cobble', size: 2.6, tint: '#f4eadc' }, { t: 'meadow', size: 2.6, tint: '#a8b88a' }, { t: 'terrazzo', size: 3, tint: '#e8ddc8' }, { t: 'gravel', size: 2, tint: '#cbbfa8' }], w: (x, z) => { const d = paved(x, z), k = Math.hypot(x - FX[0], z - FX[1]), ring = k < 11.2 && k > 9.6 || k > 4.6 && k < 5.4 ? 1 : 0; return [ss(.05, -.05, d) * 2 * (1 - ring), ss(.05, .3, d) * 2, ring * 2, ss(-.05, .05, d) * ss(.5, .2, d) * 2]; } },
-  sound: { wind: .12, stream: .5, birds: .5, life: [['pigeon', .4], ['bird_eu', .35]], every: 7, bed: 'warm', reverb: .28 }, voice: 1,
+  sound: { wind: .12, stream: .5, birds: .5, life: [['pigeon', .4], ['chaffinch', .3], ['robin', .3]], every: 7, bed: 'warm', reverb: .28 }, voice: 1,
   async build(h) {
     const r = h.r, st = await h.tex('limestone'), sand = await h.tex('sandstone'), conc = await h.tex('concrete2'), mar = await h.tex('marble'), roof = await h.tex('rooftile');
     { // фонтан: три чаши

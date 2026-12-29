@@ -16,7 +16,7 @@ export default {
   sky: { top: '#3a5fa8', mid: '#c0a8c0', hor: '#ffcf98', bot: '#c07848', cloud: .50, cloudScale: .8, cloudSharp: .3, cloudA: '#ffe8d0', cloudB: '#b08a98', sunI: 9, halo: 1.8, ridge: [.035, .012, 0, 0], ridgeC: '#a87c80', ridgeC2: '#8d6468' }, envGround: '#8a5236',
   fog: { d: .0055, h: .05, col: '#f0bc90', sun: '#ffc880', max: .86 }, wind: [.8, .5, .45, 1], exposure: .72, look: { bloom: .6, shafts: .28, sat: 1.12 },
   ground: { layers: [{ t: 'grass_dry', size: 2.4, tint: '#ecdcb4' }, { t: 'clay', size: 3, tint: '#e8a888' }, { t: 'dirt', size: 3, tint: '#f0a880' }, { t: 'mud', size: 3, tint: '#d89070' }], w: (x, z, y, sl, h) => { const p = h.pathD(x, z), n = fbm(x * .12, z * .12, 3), d = pond(x, z), t = Math.hypot(x - TS[0], z - TS[1]); return [1 - ss(.6, -.3, p + n * .7), ss(.5, -.6, p + n * .8) * 1.8, ss(.12, .42, n) * .9 + ss(9, 5, t), ss(6.8, 5, d) * 3]; } },
-  sound: { wind: .28, loop: [['crickets', .30]], life: [['lemur', .5], ['indri', .35], ['hornbill', .2], ['guinea', .3], ['oriole_af', .4], ['frogs_mada', .2]], every: 7, bed: 'savanna' }, voice: 1,
+  sound: { wind: .28, loop: [['crickets', .30]], life: [['lemur', .5], ['indri', .35], ['hornbill', .2], ['treefrog', .2]], every: 7, bed: 'savanna' }, voice: 1,
   async build(h) {
     h.wetLimit = -.7; const R = h.r, dry = (x, z) => pond(x, z) > 9 && Math.hypot(x - TS[0], z - TS[1]) > 9.5;
     const row = []; for (let i = 0; i < 6; i++) { row.push([-7.4 - R() * 1.6, 25 - i * 9.6 + (R() - .5) * 2.4, .95 + R() * .28]); row.push([7.6 + R() * 1.6, 22 - i * 9.4 + (R() - .5) * 2.4, .95 + R() * .28]); }

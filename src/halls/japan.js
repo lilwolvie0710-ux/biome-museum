@@ -9,7 +9,7 @@ export default {
   sky: { top: '#5f8fc8', mid: '#a8c4e0', hor: '#f4e0dc', bot: '#c8c8d0', cloud: .48, cloudScale: .9, cloudSharp: .25, cloudB: '#c0b8cc', sunI: 7, halo: 1.3, ridge: [.10, .010, 0, 0], ridgeC: '#8a9cb8', ridgeC2: '#a0b0c8', ridgeSnow: 1 }, envGround: '#b8b4bc',
   fog: { d: .0085, h: .05, col: '#e4dce4', sun: '#ffe8d8', max: .9 }, wind: [.7, .5, .22, .8], exposure: .62, look: { bloom: .65, shafts: .2, sat: 1.12 },
   ground: { layers: [{ t: 'snow', size: 3.2 }, { t: 'moss', size: 2.2 }, { t: 'gravel', size: 2.0, tint: '#e8e4e0' }, { t: 'rock_dark', size: 3, tint: '#b8b4b0' }], w: (x, z, y, sl, h) => { const n = fbm(x * .13, z * .13, 3), p = h.pathD(x, z), o = e2(x, z, ON), k = e2(x, z, KO); return [1.1, ss(.02, .3, n) * 1.5 + ss(1.7, 1.2, k) * 1.2, ss(.2, -.4, p) * 2.6 + ss(1.1, .9, k) * 2, ss(1.7, 1.1, o) * 3 + ss(.4, .6, sl)]; } },
-  sound: { wind: .15, stream: .18, drip: .12, life: [['macaque', .5], ['bush_warbler', .7], ['sika', .3], ['crow', .2], ['templebell', .3], ['cuckoo_jp', .3]], every: 6.5, bed: 'cold' }, voice: 1,
+  sound: { wind: .15, stream: .18, drip: .12, life: [['macaque', .5], ['bush_warbler', .7], ['sika', .3], ['crow', .2], ['rin', .3], ['cuckoo', .25]], every: 6.5, bed: 'cold' }, voice: 1,
   async build(h) {
     h.wetLimit = -.25; const R = h.r, S = { col: '#f2f5ff', amt: .55, soft: .22, rough: .8 }, free = (x, z) => e2(x, z, ON) > 1.5 && e2(x, z, KO) > 1.35 && Math.hypot(x, z + 27) > 7.5, bam = (x, z) => x < -15 && z > 2;
     await Promise.all([

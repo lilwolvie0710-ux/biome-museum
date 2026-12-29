@@ -2682,5 +2682,817 @@
    0.06,
    0.3
   ]
+ },
+ "lemur": {
+  "who": "Кошачий лемур",
+  "src": [
+   [
+    "Lemur catta--late-high wails1.ogg",
+    0.12,
+    1.12
+   ],
+   [
+    "Lemur catta--late-high wails1.ogg",
+    0.12,
+    1.12,
+    {
+     "at": 1.7,
+     "rate": 0.94,
+     "db": -3
+    }
+   ]
+  ],
+  "lo": 260,
+  "fade": [
+   0.06,
+   0.2
+  ]
+ },
+ "indri": {
+  "who": "Индри",
+  "src": [
+   [
+    "Roep Indri Indri.ogg",
+    3.4,
+    13.2
+   ]
+  ],
+  "lo": 250,
+  "dn": 10,
+  "fade": [
+   0.1,
+   0.5
+  ]
+ },
+ "hummingbird": {
+  "who": "Калиопа",
+  "src": [
+   [
+    "Calliope Hummingbird Grand Teton National Park.ogg",
+    0,
+    2.9
+   ]
+  ],
+  "lo": 3000,
+  "dn": 14,
+  "fade": [
+   0.08,
+   0.3
+  ]
+ },
+ "quetzal": {
+  "who": "Квезаль",
+  "src": [
+   [
+    "Resplendent Quetzal song (Pharomachrus mocinno).ogg",
+    6.9,
+    14.6
+   ]
+  ],
+  "lo": 500,
+  "dn": 10
+ },
+ "frog_red": {
+  "who": "Красноглазая квакша",
+  "src": [
+   [
+    "Rotaugenlaubfrosch Paarungsruf.ogg",
+    12.1,
+    15.2
+   ],
+   [
+    "Rotaugenlaubfrosch Paarungsruf.ogg",
+    20.2,
+    21.6,
+    {
+     "at": 3.2
+    }
+   ]
+  ],
+  "lo": 500,
+  "dn": 16
+ },
+ "sika": {
+  "who": "Пятнистый олень",
+  "src": [
+   [
+    "Sika Deer (Cervus nippon) (W1CDR0001426 BD2).ogg",
+    2.55,
+    6.0
+   ],
+   [
+    "Sika Deer (Cervus nippon) (W1CDR0001426 BD2).ogg",
+    16.3,
+    20.6,
+    {
+     "at": 4.4,
+     "db": 2
+    }
+   ]
+  ],
+  "lo": 220,
+  "dn": 14,
+  "fade": [
+   0.06,
+   0.5
+  ]
+ },
+ "crow": {
+  "who": "Чёрная ворона",
+  "src": [
+   [
+    "Carrion Crow (Corvus corone) (W1CDR0001425 BD18).ogg",
+    20.55,
+    24.4
+   ]
+  ],
+  "lo": 300,
+  "dn": 14
+ },
+ "cat": {
+  "who": "Кошка",
+  "src": [
+   [
+    "Meow of a Siamese cat - freemaster2.wav",
+    0.15,
+    1.3
+   ]
+  ],
+  "lo": 200,
+  "fade": [
+   0.05,
+   0.2
+  ]
+ },
+ "falcon": {
+  "who": "Сапсан",
+  "src": [
+   [
+    "Halcón peregrino.ogg",
+    10.1,
+    14.2
+   ]
+  ],
+  "lo": 700,
+  "dn": 14
+ },
+ "mallard": {
+  "who": "Кряква",
+  "src": [
+   [
+    "Mallard (Anas platyrhynchos) (W1CDR0001518 BD17).ogg",
+    13.75,
+    20.5
+   ]
+  ],
+  "lo": 300,
+  "dn": 14,
+  "fade": [
+   0.03,
+   0.6
+  ]
+ },
+ "puffin": {
+  "who": "Тупик",
+  "src": [
+   [
+    "Atlantic Puffin (Fratercula arctica) (W1CDR0001416 BD3).ogg",
+    26.5,
+    33.5
+   ]
+  ],
+  "lo": 150,
+  "dn": 12,
+  "fade": [
+   0.2,
+   0.6
+  ]
+ },
+ "hyena": {
+  "who": "Пятнистая гиена",
+  "src": [
+   [
+    "Spotted Hyaena (Crocuta crocuta) (W1CDR0000381 BD12).ogg",
+    11.3,
+    18.9
+   ]
+  ],
+  "lo": 170,
+  "dn": 14,
+  "fade": [
+   0.1,
+   0.5
+  ]
+ },
+ "orangutan": {
+  "who": "Орангутан",
+  "src": [
+   [
+    "Call-Cultures-in-Orang-Utans?-pone.0036180.s001.ogg",
+    0,
+    3.5
+   ]
+  ],
+  "lo": 350,
+  "dn": 14,
+  "fade": [
+   0.1,
+   0.2
+  ]
+ },
+ "roadrunner": {
+  "who": "Калифорнийская кукушка-подорожник",
+  "src": [
+   [
+    "Roadrunner Clatter.ogg",
+    0.45,
+    0.95
+   ],
+   [
+    "Roadrunner Clatter.ogg",
+    2.75,
+    3.25,
+    {
+     "at": 0.95
+    }
+   ],
+   [
+    "Roadrunner Clatter.ogg",
+    6.05,
+    6.55,
+    {
+     "at": 1.9
+    }
+   ],
+   [
+    "Roadrunner Clatter.ogg",
+    9.35,
+    9.85,
+    {
+     "at": 2.85
+    }
+   ]
+  ],
+  "lo": 900,
+  "dn": 10
+ },
+ "pelican": {
+  "who": "Розовый пеликан",
+  "src": [
+   [
+    "Great White Pelican (Pelecanus onocrotalus) sounds.ogg",
+    5.6,
+    9.4
+   ]
+  ],
+  "lo": 170,
+  "dn": 14,
+  "fade": [
+   0.1,
+   0.4
+  ]
+ },
+ "goose": {
+  "who": "Серый гусь",
+  "src": [
+   [
+    "Anser anser - Greylag Goose XC436358.mp3",
+    8.1,
+    10.6
+   ],
+   [
+    "Anser anser - Greylag Goose XC436358.mp3",
+    21.6,
+    24.0,
+    {
+     "at": 2.7
+    }
+   ]
+  ],
+  "lo": 300,
+  "dn": 14
+ },
+ "blue_whale": {
+  "who": "Синий кит",
+  "src": [
+   [
+    "Blue whale atlantic1.ogg",
+    1.2,
+    14.4
+   ]
+  ],
+  "lo": 30,
+  "fade": [
+   0.6,
+   1.0
+  ]
+ },
+ "macaque": {
+  "who": "Японский макак",
+  "src": [
+   [
+    "Role-of-vocal-tract-characteristics-in-individual-discrimination-by-Japanese-macaques-(Macaca-srep32042-s2.oga",
+    1.75,
+    6.0
+   ]
+  ],
+  "lo": 250
+ },
+ "bush_warbler": {
+  "who": "Японская камышевка",
+  "src": [
+   [
+    "Uguisu5707.ogg",
+    0,
+    1.15
+   ],
+   [
+    "Uguisu5707.ogg",
+    9.8,
+    11.7,
+    {
+     "at": 1.6
+    }
+   ]
+  ],
+  "lo": 900,
+  "dn": 14
+ },
+ "solitaire": {
+  "who": "Рыжий солитер",
+  "src": [
+   [
+    "Cichlopsis leucogenys - Rufous-brown Solitaire XC242403.mp3",
+    6.4,
+    16.6
+   ]
+  ],
+  "lo": 1300,
+  "dn": 14,
+  "fade": [
+   0.2,
+   0.5
+  ]
+ },
+ "loco": {
+  "who": "Паровоз",
+  "src": [
+   [
+    "WWS SteamWhistle.ogg",
+    0.5,
+    6.9,
+    {
+     "db": -6,
+     "fade": [
+      0.05,
+      0.3
+     ]
+    }
+   ],
+   [
+    "WWS Steamlocomotive.ogg",
+    3.0,
+    14.6,
+    {
+     "at": 5.6,
+     "fade": [
+      1.2,
+      0.8
+     ]
+    }
+   ]
+  ],
+  "lo": 40
+ },
+ "steamwhistle": {
+  "who": "Паровой свисток",
+  "src": [
+   [
+    "WWS SteamWhistle.ogg",
+    0.5,
+    6.9
+   ]
+  ],
+  "lo": 300
+ },
+ "beam": {
+  "who": "Паровая машина с насосом, 1846 год",
+  "src": [
+   [
+    "WWS TheGrandJunction90inchengine.ogg",
+    23.8,
+    36.2
+   ]
+  ],
+  "lo": 35,
+  "fade": [
+   0.1,
+   0.6
+  ]
+ },
+ "modelt": {
+  "who": "«Форд-Т» заводят рукояткой",
+  "src": [
+   [
+    "Ford Model T \"Tin Lizzy\" - Starting the Engine.webm",
+    4.6,
+    14.6
+   ]
+  ],
+  "lo": 50,
+  "fade": [
+   0.1,
+   1.0
+  ]
+ },
+ "beetle": {
+  "who": "Фольксваген-«жук»",
+  "src": [
+   [
+    "WWS VolkswagenBeetle8211engine.ogg",
+    29.5,
+    38.5
+   ]
+  ],
+  "lo": 45,
+  "fade": [
+   0.4,
+   1.0
+  ]
+ },
+ "carhorn": {
+  "who": "Гудок «Ситроена»",
+  "src": [
+   [
+    "WWS CITROEN2CV6Charlestonhorn.ogg",
+    17.9,
+    20.95
+   ]
+  ],
+  "lo": 300
+ },
+ "jet": {
+  "who": "Реактивный самолёт «Дракен» пролетает мимо",
+  "src": [
+   [
+    "WWS SaabJ35DDraken8211passingtwotimes.ogg",
+    27.8,
+    39.5
+   ]
+  ],
+  "lo": 40,
+  "fade": [
+   1.0,
+   1.6
+  ]
+ },
+ "prop": {
+  "who": "Винтовой самолёт",
+  "src": [
+   [
+    "Propeller plane and birds singing.ogg",
+    20.5,
+    34.0
+   ]
+  ],
+  "lo": 60,
+  "fade": [
+   1.4,
+   1.8
+  ]
+ },
+ "typewriter": {
+  "who": "Пишущая машинка",
+  "src": [
+   [
+    "WWS Typewriter.ogg",
+    6.7,
+    14.2
+   ]
+  ],
+  "lo": 90
+ },
+ "teleprinter": {
+  "who": "Телетайп",
+  "src": [
+   [
+    "WWS Teleprintertyping.ogg",
+    26.0,
+    34.0
+   ]
+  ],
+  "lo": 90,
+  "fade": [
+   0.05,
+   0.4
+  ]
+ },
+ "telephone": {
+  "who": "Дисковый телефон",
+  "src": [
+   [
+    "WWS Telephone8211ringing.ogg",
+    30.9,
+    38.4
+   ]
+  ],
+  "lo": 250,
+  "dn": 10
+ },
+ "press": {
+  "who": "Тигельная печатная машина",
+  "src": [
+   [
+    "WWS Heidelbergplatenpress.ogg",
+    9.8,
+    19.4
+   ]
+  ],
+  "lo": 60,
+  "fade": [
+   0.2,
+   0.8
+  ]
+ },
+ "loom": {
+  "who": "Ткацкий станок",
+  "src": [
+   [
+    "WWS Loom.ogg",
+    14.2,
+    23.2
+   ]
+  ],
+  "lo": 60,
+  "fade": [
+   0.2,
+   0.8
+  ]
+ },
+ "projector": {
+  "who": "Кинопроектор",
+  "src": [
+   [
+    "WWS Projectorrunningwiththelighton.ogg",
+    44.0,
+    54.0
+   ]
+  ],
+  "lo": 80,
+  "fade": [
+   0.4,
+   0.8
+  ]
+ },
+ "cash": {
+  "who": "Кассовый аппарат",
+  "src": [
+   [
+    "WWS Cashregister.ogg",
+    20.6,
+    24.7
+   ]
+  ],
+  "lo": 120,
+  "dn": 10
+ },
+ "towerclock": {
+  "who": "Механизм башенных часов",
+  "src": [
+   [
+    "WWS Quarter-hourtowerclock.ogg",
+    6.8,
+    18.6
+   ]
+  ],
+  "lo": 90,
+  "dn": 8,
+  "fade": [
+   0.05,
+   0.4
+  ]
+ },
+ "turbine": {
+  "who": "Турбина гидростанции",
+  "src": [
+   [
+    "WWS FrancisTurbine.ogg",
+    0.2,
+    11.2
+   ]
+  ],
+  "lo": 40,
+  "fade": [
+   0.4,
+   1.2
+  ]
+ },
+ "springhammer": {
+  "who": "Механический молот в кузнице",
+  "src": [
+   [
+    "WWS SpringHammer.ogg",
+    20.35,
+    27.0
+   ]
+  ],
+  "lo": 50,
+  "fade": [
+   0.02,
+   0.5
+  ]
+ },
+ "watermill": {
+  "who": "Водяное колесо",
+  "src": [
+   [
+    "Otley waterwheel, Manchester Museum of Science and Industry - 2017-03-17 - Andy Mabbett.flac",
+    20.8,
+    30.8
+   ]
+  ],
+  "lo": 60,
+  "fade": [
+   0.4,
+   0.9
+  ]
+ },
+ "belltrial": {
+  "who": "Первый удар в новый колокол",
+  "src": [
+   [
+    "WWS Bellfoundry8211firsttrialofthebell.ogg",
+    0.5,
+    10.5
+   ]
+  ],
+  "lo": 60,
+  "fade": [
+   0.005,
+   1.6
+  ]
+ },
+ "saw": {
+  "who": "Пила тележника",
+  "src": [
+   [
+    "WWS Wheelwrightwoodsaw.ogg",
+    30.2,
+    37.2
+   ]
+  ],
+  "lo": 120
+ },
+ "tram": {
+  "who": "Трамвай",
+  "src": [
+   [
+    "WWS 102Ntramfrontofthecar.ogg",
+    62.6,
+    73.0
+   ]
+  ],
+  "lo": 50,
+  "fade": [
+   0.8,
+   1.4
+  ]
+ },
+ "motorcycle": {
+  "who": "Мотоцикл",
+  "src": [
+   [
+    "WWS MotorcycleTOMOSD-9.ogg",
+    28.6,
+    36.0
+   ]
+  ],
+  "lo": 60,
+  "fade": [
+   0.4,
+   1.0
+  ]
+ },
+ "foghorn": {
+  "who": "Туманный горн",
+  "src": [
+   [
+    "WWS Foghorn.ogg",
+    122.6,
+    130.6
+   ]
+  ],
+  "lo": 60
+ },
+ "firebell": {
+  "who": "Пожарный колокол",
+  "src": [
+   [
+    "WWS Firedepartmentbell.ogg",
+    7.0,
+    14.5
+   ]
+  ],
+  "lo": 200,
+  "fade": [
+   0.01,
+   1.2
+  ]
+ },
+ "morse": {
+  "who": "Сигнал SOS азбукой Морзе",
+  "src": [
+   [
+    "SOS morse code.ogg",
+    0.8,
+    3.5
+   ]
+  ],
+  "lo": 200
+ },
+ "helicopter": {
+  "who": "Вертолёт",
+  "src": [
+   [
+    "Helicopter over a lake.ogg",
+    5.5,
+    17.5
+   ]
+  ],
+  "lo": 50,
+  "fade": [
+   1.5,
+   2.0
+  ]
+ },
+ "subway": {
+  "who": "Метро",
+  "src": [
+   [
+    "TTC Subway Line 1 Ambience - Museum to Union (Freesound).ogg",
+    160.0,
+    172.0
+   ]
+  ],
+  "lo": 50,
+  "fade": [
+   1.2,
+   1.8
+  ]
+ },
+ "traffic": {
+  "who": "Поток машин",
+  "src": [
+   [
+    "Autoroute traffic1.wav",
+    20.0,
+    37.0
+   ]
+  ],
+  "lo": 50,
+  "loop": 14,
+  "lufs": -24
+ },
+ "siren": {
+  "who": "Полицейская сирена",
+  "src": [
+   [
+    "American police siren i.ogg",
+    9.0,
+    18.0
+   ]
+  ],
+  "lo": 350,
+  "dn": 8,
+  "fade": [
+   0.8,
+   1.4
+  ]
+ },
+ "punch": {
+  "who": "Штамповочный пресс",
+  "src": [
+   [
+    "WWS Punchingpress.ogg",
+    60.2,
+    67.2
+   ]
+  ],
+  "lo": 50,
+  "fade": [
+   0.02,
+   0.5
+  ]
+ },
+ "gagarin": {
+  "who": "Юрий Гагарин: «Поехали!»",
+  "src": [
+   [
+    "Gagarin-Poyekhali.ogg",
+    0,
+    1.48
+   ]
+  ],
+  "lo": 150
  }
 }
