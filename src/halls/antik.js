@@ -42,7 +42,7 @@ export function domeGeo(R, H, { ribs = 0, k = .05, seg = 96, rows = 28, bulge = 
 }
 export const put = (h, g, mat, m, sh = true) => { const o = new THREE.Mesh(g, mat); o.applyMatrix4(m); o.castShadow = sh; o.receiveShadow = true; return h.add(o); };
 /** Каннелированный ствол высотой H. */
-export function shaft(r, H, { top = .85, fl = 20, seg = fl * 4, k = .055, rows = 6 } = {}) { const g = new THREE.CylinderGeometry(r * top, r, H, seg, rows, true), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const a = Math.atan2(p.getZ(i), p.getX(i)), u = p.getY(i) / H + .5, e = 1 + .02 * Math.sin(u * PI), q = fl ? 1 - k * (.5 + .5 * Math.cos(a * fl)) : 1; p.setX(i, p.getX(i) * q * e); p.setZ(i, p.getZ(i) * q * e); } g.computeVertexNormals(); return g; }
+export function shaft(r, H, { top = .85, fl = 20, seg = (fl || 9) * 4, k = .055, rows = 6 } = {}) { const g = new THREE.CylinderGeometry(r * top, r, H, seg, rows, true), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const a = Math.atan2(p.getZ(i), p.getX(i)), u = p.getY(i) / H + .5, e = 1 + .02 * Math.sin(u * PI), q = fl ? 1 - k * (.5 + .5 * Math.cos(a * fl)) : 1; p.setX(i, p.getX(i) * q * e); p.setZ(i, p.getZ(i) * q * e); } g.computeVertexNormals(); return g; }
 /** Колонна целиком: order — doric, ionic, corinth, tuscan. Низ в начале осей m, H — с базой и капителью. */
 export function column(G, m, H, r, { order = 'corinth', col = '#ffffff', sc = col, uvs = .4, fl = 20 } = {}) {
   const T = q => m.clone().multiply(q), hb = order === 'doric' ? 0 : r * .95, hc = { doric: r * .9, tuscan: r * .9, ionic: r * 1.0, corinth: r * 2.3 }[order], hs = H - hb - hc;
