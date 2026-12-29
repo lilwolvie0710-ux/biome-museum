@@ -3494,5 +3494,389 @@
    ]
   ],
   "lo": 150
+ },
+ "armstrong": {
+  "who": "Нил Армстронг на Луне",
+  "src": [
+   [
+    "Armstrong Small Step.ogg",
+    15.2,
+    23.9
+   ]
+  ],
+  "lo": 320,
+  "dn": 14,
+  "fade": [
+   0.08,
+   0.4
+  ]
+ },
+ "tereshkova": {
+  "who": "Радио Москвы о полёте Валентины Терешковой",
+  "src": [
+   [
+    "Radio Moscow announcement of Valentina Tereshkova space flight.ogg",
+    3.6,
+    13.6
+   ]
+  ],
+  "lo": 220,
+  "dn": 8,
+  "fade": [
+   0.1,
+   0.5
+  ]
+ },
+ "eagle": {
+  "who": "«Орёл» сел на Луну",
+  "src": [
+   [
+    "Apollo 11 Eagle Has Landed.mp3",
+    0,
+    5.2
+   ]
+  ],
+  "lo": 250,
+  "dn": 8
+ },
+ "sputnik": {
+  "who": "Сигнал первого спутника",
+  "src": [
+   [
+    "Sputnik beep.ogg",
+    0,
+    4.4
+   ]
+  ],
+  "lo": 400,
+  "dn": 12,
+  "fade": [
+   0.05,
+   0.2
+  ]
+ },
+ "golden": {
+  "who": "Приветствия на золотой пластинке «Вояджера»",
+  "src": [
+   [
+    "Voyager Golden Record - Greetings In 55 Languages.mp3",
+    186,
+    199.6
+   ]
+  ],
+  "lo": 120,
+  "fade": [
+   0.05,
+   0.5
+  ]
+ },
+ "apollo_day": {
+  "who": "Переговоры в день старта «Аполлона-11»",
+  "src": [
+   [
+    "Apollo 11 launch day communication relayed through Canary Station.ogg",
+    0.4,
+    13.4
+   ]
+  ],
+  "lo": 300,
+  "dn": 8,
+  "fade": [
+   0.3,
+   0.8
+  ]
+ },
+ "dingo": {
+  "who": "Новогвинейские поющие собаки, родня динго",
+  "src": [
+   [
+    "New Guinea Singing Dogs vocalizations.wav",
+    8.0,
+    20.6
+   ]
+  ],
+  "lo": 280,
+  "dn": 10,
+  "fade": [
+   0.1,
+   0.6
+  ]
+ },
+ "tasdevil": {
+  "who": "Тасманийские дьяволы",
+  "src": [
+   [
+    "Tasmanian devils making noise 2018.webm",
+    3.9,
+    9.9
+   ]
+  ],
+  "lo": 250,
+  "dn": 8,
+  "fade": [
+   0.1,
+   0.5
+  ]
+ },
+ "monitor": {
+  "who": "Кардиомонитор",
+  "src": [
+   [
+    "Heart Monitor Beep--freesound.org.oga",
+    0.3,
+    7.6
+   ]
+  ],
+  "lo": 300,
+  "fade": [
+   0.02,
+   0.2
+  ]
+ },
+ "cough": {
+  "who": "Кашель",
+  "src": [
+   [
+    "Cough 1.ogg",
+    6.0,
+    8.4
+   ]
+  ],
+  "lo": 120,
+  "fade": [
+   0.03,
+   0.3
+  ]
+ },
+ "wheeze": {
+  "who": "Хрипы в лёгких через стетоскоп",
+  "src": [
+   [
+    "Wheeze2O.ogg",
+    1.2,
+    8.2
+   ]
+  ],
+  "lo": 60,
+  "fade": [
+   0.2,
+   0.5
+  ]
+ },
+ "crackles": {
+  "who": "Пневмония: треск в лёгких через стетоскоп",
+  "src": [
+   [
+    "Crackles pneumoniaO.ogg",
+    2.4,
+    9.4
+   ]
+  ],
+  "lo": 60,
+  "fade": [
+   0.2,
+   0.5
+  ]
+ },
+ "lungs": {
+  "who": "Дыхание",
+  "src": [
+   [
+    "Breathing man.ogg",
+    3.6,
+    11.4
+   ]
+  ],
+  "lo": 120,
+  "dn": 18,
+  "fade": [
+   0.2,
+   0.5
+  ]
+ },
+ "heart": {
+  "who": "Человеческое сердце, 61 удар в минуту",
+  "src": [
+   [
+    "Human heart beating at 61 bpm (Cc-by-3.0).ogg",
+    0.3,
+    12.6
+   ]
+  ],
+  "lo": 30,
+  "fade": [
+   0.05,
+   0.3
+  ]
+ },
+ "hrun": {
+  "who": "Сердце после бега",
+  "src": [
+   [
+    "Laura's heartbeat after exercise.wav",
+    0.8,
+    6.8
+   ]
+  ],
+  "lo": 30,
+  "fade": [
+   0.05,
+   0.3
+  ]
+ },
+ "murmur": {
+  "who": "Шум в сердце через стетоскоп",
+  "src": [
+   [
+    "MurmurO.ogg",
+    0,
+    5.4
+   ]
+  ],
+  "lo": 30,
+  "fade": [
+   0.05,
+   0.3
+  ]
+ },
+ "geiger": {
+  "who": "Счётчик Гейгера",
+  "src": [
+   [
+    "Geiger calm.ogg",
+    0,
+    3.4
+   ]
+  ],
+  "lo": 300,
+  "fade": [
+   0.005,
+   0.05
+  ]
+ },
+ "dentist": {
+  "who": "Бормашина",
+  "src": [
+   [
+    "WWS Dentaldrill.ogg",
+    2,
+    7
+   ]
+  ],
+  "lo": 250,
+  "fade": [
+   0.1,
+   0.4
+  ]
+ },
+ "thunder": {
+  "who": "Гром",
+  "src": [
+   [
+    "Booming Thunder 2023-10-09 2-07-34 am.ogg",
+    10.4,
+    26.0
+   ]
+  ],
+  "lo": 30,
+  "fade": [
+   0.05,
+   2.5
+  ]
+ },
+ "steamhiss": {
+  "who": "Вода на раскалённых камнях",
+  "src": [
+   [
+    "Water vaporizing on hot stones.ogg",
+    0.1,
+    7.4
+   ]
+  ],
+  "lo": 150,
+  "fade": [
+   0.05,
+   2.0
+  ]
+ },
+ "helens": {
+  "who": "Извержение Сент-Хеленс, слышное за 225 километров",
+  "src": [
+   [
+    "Eruption of Mount St. Helens, heard from 140 miles away.wav",
+    13.0,
+    27.5
+   ]
+  ],
+  "lo": 28,
+  "dn": 8,
+  "fade": [
+   0.4,
+   1.5
+  ]
+ },
+ "gulls": {
+  "who": "Чайки над городом на рассвете",
+  "src": [
+   [
+    "Gulls above the street at dawn.ogg",
+    32.4,
+    45.4
+   ]
+  ],
+  "lo": 600,
+  "dn": 10,
+  "fade": [
+   0.6,
+   1.2
+  ]
+ },
+ "sea_eagle": {
+  "who": "Белоголовый орлан",
+  "src": [
+   [
+    "Yellowstone sound library - Bald Eagle - 001.mp3",
+    80.0,
+    92.0
+   ]
+  ],
+  "lo": 1800,
+  "dn": 16,
+  "fade": [
+   0.1,
+   0.5
+  ]
+ },
+ "exchange": {
+  "who": "Автоматическая телефонная станция",
+  "src": [
+   [
+    "WWS Automatictelephoneexchange8211operating.ogg",
+    22.6,
+    30.6
+   ]
+  ],
+  "lo": 120,
+  "dn": 6,
+  "fade": [
+   0.1,
+   0.5
+  ]
+ },
+ "bigben": {
+  "who": "Биг-Бен, запись 1890 года",
+  "src": [
+   [
+    "Big Ben recorded in 1890.ogg",
+    88.0,
+    104.0
+   ]
+  ],
+  "lo": 150,
+  "dn": 6,
+  "fade": [
+   0.2,
+   1.5
+  ]
  }
 }
